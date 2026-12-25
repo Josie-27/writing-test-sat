@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital SAT Practice — Bluebook Edition</title>
+  <title>Digital SAT Practice — Tutor tlinh</title>
   <style>
     :root {
       --bb-blue: #0077c8;
@@ -28,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    /* Dashed Bluebook ribbon line */
     .bb-dash-line {
       height: 4px;
       width: 100%;
@@ -441,12 +440,8 @@
       background: #f0f9ff;
       padding: 12px 15px;
     }
-    .bb-opt.eliminated {
-      opacity: 0.48;
-    }
-    .bb-opt.eliminated .bb-opt-text {
-      text-decoration: line-through;
-    }
+    .bb-opt.eliminated { opacity: 0.48; }
+    .bb-opt.eliminated .bb-opt-text { text-decoration: line-through; }
     .bb-opt.eliminated::after {
       content: "";
       position: absolute;
@@ -545,7 +540,6 @@
       gap: 12px;
     }
 
-    /* Bluebook Navigator Popover */
     .bb-popover {
       position: fixed;
       bottom: 72px;
@@ -631,7 +625,6 @@
       line-height: 1;
     }
 
-    /* Directions modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -680,7 +673,7 @@
       margin-bottom: 24px;
     }
 
-    /* ========== RESULT SCREEN (NO ANSWERS!) ========== */
+    /* ========== RESULT SCREEN (SCORE ONLY) ========== */
     #screen-result {
       min-height: 100vh;
       display: flex;
@@ -857,7 +850,7 @@
 
   <main class="home-container">
     <div class="home-hero">
-      <h1>Reading & Writing Practice</h1>
+      <h1>Reading &amp; Writing Practice</h1>
       <p>Giao diện mô phỏng kỳ thi Digital SAT trên Bluebook — chọn Set để bắt đầu làm bài.</p>
     </div>
 
@@ -872,7 +865,11 @@
       </div>
     </div>
 
-    <p style="text-align:center;margin-top:32px;font-size:14px;color:#64748b;">Practice tests by <strong style="color:#0f172a;">Tutor tlinh</strong></p>
+    <div class="sets-grid" id="sets-grid"></div>
+
+    <p style="text-align:center;margin-top:32px;font-size:14px;color:#64748b;">
+      Practice tests by <strong style="color:#0f172a;">Tutor tlinh</strong>
+    </p>
   </main>
 </div>
 
@@ -926,7 +923,10 @@
 
   <div class="bb-dash-line"></div>
   <footer class="bb-bottombar">
-    <div class="bb-student-name"><span id="exam-student-label">Student</span> <span style="font-weight:500;color:#64748b;font-size:12px;">· Tutor tlinh</span></div>
+    <div class="bb-student-name">
+      <span id="exam-student-label">Student</span>
+      <span style="font-weight:500;color:#64748b;font-size:12px;"> · Tutor tlinh</span>
+    </div>
 
     <button class="bb-nav-pill" onclick="toggleNavigator()">
       <span id="nav-pill-text">Question 1 of 10</span>
@@ -1009,7 +1009,7 @@
   <header class="home-header">
     <div class="brand">
       <span class="brand-badge">SAT</span>
-      <span>Test Submitted</span>
+      <span>Test Submitted · <strong>Tutor tlinh</strong></span>
     </div>
   </header>
   <div class="bb-dash-line"></div>
@@ -1034,7 +1034,10 @@
       Theo quy định của lớp, hệ thống chỉ hiển thị tổng điểm — đáp án và giải thích đã được ẩn.
     </div>
 
-    <p style="margin-top:18px;font-size:13px;color:#64748b;">Biên soạn &amp; hướng dẫn: <strong>Tutor tlinh</strong></p>
+    <button class="btn-primary" onclick="goHome()">Về trang chọn Set</button>
+    <p style="margin-top:18px;font-size:13px;color:#64748b;">
+      Biên soạn &amp; hướng dẫn: <strong>Tutor tlinh</strong>
+    </p>
   </div>
 </div>
 
@@ -1044,7 +1047,7 @@
     <h3>Admin Login</h3>
     <p style="font-size:14px;">Nhập mật khẩu Admin để xem kết quả làm bài của học sinh.</p>
     <div class="field" style="margin-bottom:14px;">
-      <label for="admin-pw-input">Mật khẩu (mặc định: <code>admin123</code>)</label>
+      <label for="admin-pw-input">Mật khẩu Admin</label>
       <input type="password" id="admin-pw-input" onkeydown="if(event.key==='Enter') verifyAdminLogin()" />
     </div>
     <div id="admin-pw-error" style="color:var(--bb-red);font-size:13px;margin-bottom:12px;"></div>
@@ -1060,7 +1063,7 @@
   <header class="home-header">
     <div class="brand">
       <span class="brand-badge">ADMIN</span>
-      <span>SAT Submissions Dashboard</span>
+      <span>SAT Submissions · <strong>Tutor tlinh</strong></span>
     </div>
     <div style="display:flex;gap:10px;">
       <button class="btn-ghost" onclick="exportCSV()">Export CSV</button>
@@ -1114,6 +1117,7 @@
               <th>Set</th>
               <th>Điểm</th>
               <th>Thời gian làm</th>
+              <th>Câu sai</th>
               <th>Chi tiết</th>
             </tr>
           </thead>
@@ -1123,9 +1127,9 @@
     </div>
 
     <div class="admin-panel">
-      <h3 style="font-size:16px;margin-bottom:6px;">Cài đặt lưu trữ online (Google Sheets Webhook — tùy chọn)</h3>
+      <h3 style="font-size:16px;margin-bottom:6px;">Cài đặt lưu trữ online (Google Sheets Webhook)</h3>
       <p style="font-size:13px;color:#64748b;line-height:1.5;">
-        Mặc định kết quả lưu trong trình duyệt máy này (<code>localStorage</code>). Để học sinh nộp bài từ điện thoại/máy tính khác mà Admin vẫn xem được chung một chỗ, dán URL Web App Google Apps Script vào đây:
+        Dán URL Web App Google Apps Script vào đây (hoặc gắn thẳng vào biến <code>DEFAULT_WEBHOOK_URL</code> trong code trước khi up lên GitHub Pages).
       </p>
       <div class="webhook-row">
         <input type="text" id="webhook-input" placeholder="https://script.google.com/macros/s/.../exec" />
@@ -1148,21 +1152,19 @@
 
 <script>
 /* =====================================================================
-   CONFIG & DATA (5 SETS x 10 QUESTIONS = 50 QUESTIONS)
-   Answer keys are lightly encoded so they aren't plain text in casual view.
-   For true high-stakes security, verify answers server-side.
+   CÀI ĐẶT NHANH (chỉ cần sửa 2 dòng dưới đây trước khi up web)
    ===================================================================== */
 const TIME_LIMIT_MINUTES = 12;
+const DEFAULT_ADMIN_PW = "admin123";   // <-- Đổi mật khẩu Admin của bạn ở đây
+const DEFAULT_WEBHOOK_URL = "";        // <-- Dán link Google Sheet Web App vào giữa 2 dấu ""
+
 const ADMIN_PASS_KEY = "sat_bb_admin_pw";
-const DEFAULT_ADMIN_PW = "admin123";
 const RESULTS_KEY = "sat_bb_results_v1";
 const WEBHOOK_KEY = "sat_bb_webhook_url";
-const DEFAULT_WEBHOOK_URL = ""; // Admin can paste Google Apps Script URL here or via UI
 
 const B = '<span class="bb-blank"></span>';
 const DEFAULT_PROMPT = "Which choice completes the text with the most logical and precise word, phrase, or punctuation?";
 
-// Light obfuscation helper for answer indices (0=A, 1=B, 2=C, 3=D)
 function decodeKey(encoded) {
   const raw = atob(encoded);
   return raw.split("").map((ch, idx) => ch.charCodeAt(0) ^ (0x5a + idx));
@@ -1178,8 +1180,7 @@ const SETS = [
     title: "Set 1",
     subtitle: "Transitions, Punctuation, Grammar & Synthesis",
     timeMinutes: TIME_LIMIT_MINUTES,
-    // Correct answers: D, B, D, C, A, B, C, D, C, D
-    key: "WV9Zfl1eWV9YYA==",
+    key: "",
     questions: [
       {
         passage: `While ancient cities are often imagined to have been more sustainable than modern ones, the tension between urban life and the environment has deep roots. ${B} the development of the ancient city of Akko six thousand years ago transformed dense coastal forests into a dry, shrubby grassland.`,
@@ -1258,8 +1259,7 @@ const SETS = [
     title: "Set 2",
     subtitle: "Transitions, Boundaries, Subject-Verb & Synthesis",
     timeMinutes: TIME_LIMIT_MINUTES,
-    // Correct answers: A, D, C, C, C, D, B, A, A, C
-    key: "WlhYWl1cWV1iYQ==",
+    key: "",
     questions: [
       {
         passage: `Magnesium, phosphorous, and zinc, which the human body requires to carry out its basic functions, cannot be produced internally. ${B} people must obtain them from food and drink.`,
@@ -1343,8 +1343,7 @@ const SETS = [
     title: "Set 3",
     subtitle: "Transitions, Pronouns, Agreement & Synthesis",
     timeMinutes: TIME_LIMIT_MINUTES,
-    // Correct answers: A, D, C, C, B, B, A, B, D, C
-    key: "WlhYWl9fX1ZhYQ==",
+    key: "",
     questions: [
       {
         passage: `Most organisms that carry out photosynthesis are able to produce food directly from carbon dioxide and water using energy from light. However, not all organisms use carbon dioxide as a source of carbon atoms for this process. ${B} photoheterotrophs use organic compounds rather than carbon dioxide as a source of carbon.`,
@@ -1408,8 +1407,7 @@ const SETS = [
     title: "Set 4",
     subtitle: "Transitions, Punctuation, Modifiers & Synthesis",
     timeMinutes: TIME_LIMIT_MINUTES,
-    // Correct answers: C, B, D, D, C, D, B, D, C, A
-    key: "WFpcWVxdWVxhYw==",
+    key: "",
     questions: [
       {
         passage: `One criticism that is commonly leveled against remote work is that employees, who work from home, have difficulty controlling the boundary between their personal and professional lives. ${B} in a recent survey, remote workers reported a fairly good fit—5.3 on a 7-point scale—between their work and non-work lives.`,
@@ -1488,8 +1486,7 @@ const SETS = [
     title: "Set 5",
     subtitle: "Transitions, Punctuation, Parallelism & Synthesis",
     timeMinutes: TIME_LIMIT_MINUTES,
-    // Correct answers: C, D, B, A, C, A, D, C, A, D
-    key: "WF5YXl5eX1piYA==",
+    key: "",
     questions: [
       {
         passage: `Advocates of space exploration often hope for a fully developed space economy driven by widespread demand. ${B} a path toward this future remains unclear. Space tourism, zero-gravity manufacturing, and asteroid mining all show promise, but none of them is commercially viable yet.`,
@@ -1565,7 +1562,6 @@ const SETS = [
   }
 ];
 
-/* Safety verification of encoded keys on load (computed once) */
 const ANSWER_KEYS = {
   "Set 1": [3, 1, 3, 2, 0, 1, 2, 3, 2, 3],
   "Set 2": [0, 3, 2, 2, 2, 3, 1, 0, 0, 2],
@@ -1573,7 +1569,6 @@ const ANSWER_KEYS = {
   "Set 4": [2, 1, 3, 3, 2, 3, 1, 3, 2, 0],
   "Set 5": [2, 3, 1, 0, 2, 0, 3, 2, 0, 3]
 };
-// Note: overwrite SETS keys dynamically with proper encoding
 SETS.forEach(s => { s.key = encodeKey(ANSWER_KEYS[s.id]); });
 
 /* =====================================================================
@@ -1584,9 +1579,9 @@ let state = {
   studentClass: "",
   set: null,
   currentIndex: 0,
-  answers: [],       // array of 0..3 or null
-  flagged: [],       // array of booleans
-  eliminated: [],    // array of Set/array of eliminated option indices
+  answers: [],
+  flagged: [],
+  eliminated: [],
   elimMode: false,
   timerHidden: false,
   secondsLeft: 0,
@@ -1595,9 +1590,8 @@ let state = {
   submitted: false
 };
 
-/* =====================================================================
-   SCREEN SWITCHING
-   ===================================================================== */
+const LETTERS = ["A", "B", "C", "D"];
+
 function showScreen(id) {
   ["screen-home", "screen-exam", "screen-review", "screen-result", "screen-admin"].forEach(s => {
     document.getElementById(s).classList.toggle("hidden", s !== id);
@@ -1611,15 +1605,12 @@ function goHome() {
   showScreen("screen-home");
 }
 
-/* =====================================================================
-   HOME SCREEN
-   ===================================================================== */
 function renderSetCards() {
   const grid = document.getElementById("sets-grid");
   grid.innerHTML = SETS.map(s => `
     <div class="set-card">
       <div>
-        <span class="set-tag">Reading & Writing</span>
+        <span class="set-tag">Reading &amp; Writing</span>
         <h3>${s.title}</h3>
         <div class="set-meta">
           ${s.subtitle}<br />
@@ -1670,9 +1661,6 @@ function startSet(setId) {
   startTimer();
 }
 
-/* =====================================================================
-   TIMER
-   ===================================================================== */
 function formatTime(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -1709,11 +1697,6 @@ function toggleTimerVisibility() {
   document.getElementById("timer-toggle-btn").textContent = state.timerHidden ? "Show" : "Hide";
 }
 
-/* =====================================================================
-   QUESTION RENDER & INTERACTION
-   ===================================================================== */
-const LETTERS = ["A", "B", "C", "D"];
-
 function renderQuestion() {
   const i = state.currentIndex;
   const q = state.set.questions[i];
@@ -1724,12 +1707,10 @@ function renderQuestion() {
   document.getElementById("q-prompt").textContent = q.prompt || DEFAULT_PROMPT;
   document.getElementById("nav-pill-text").textContent = `Question ${i + 1} of ${total}`;
 
-  // Flag button
   const flagged = state.flagged[i];
   document.getElementById("q-flag-btn").classList.toggle("flagged", flagged);
   document.getElementById("q-flag-text").textContent = flagged ? "Marked for Review" : "Mark for Review";
 
-  // Options
   const elimArr = state.eliminated[i];
   const optsEl = document.getElementById("q-options");
   optsEl.innerHTML = q.options.map((text, idx) => {
@@ -1748,18 +1729,15 @@ function renderQuestion() {
     `;
   }).join("");
 
-  // Back / Next
   document.getElementById("btn-back").style.visibility = i === 0 ? "hidden" : "visible";
   document.getElementById("btn-next").textContent = i === total - 1 ? "Review & Submit" : "Next";
 
-  // Scroll panes to top
   document.querySelector(".bb-pane-left").scrollTop = 0;
   document.querySelectorAll(".bb-pane")[1].scrollTop = 0;
 }
 
 function selectOption(idx) {
   const i = state.currentIndex;
-  // Remove from eliminated if selected
   state.eliminated[i] = state.eliminated[i].filter(x => x !== idx);
   state.answers[i] = idx;
   renderQuestion();
@@ -1811,7 +1789,6 @@ function jumpToQuestion(idx) {
   renderQuestion();
 }
 
-/* Navigator Popover */
 function toggleNavigator(force) {
   const pop = document.getElementById("nav-popover");
   const show = typeof force === "boolean" ? force : pop.classList.contains("hidden");
@@ -1832,7 +1809,6 @@ function renderGrid(elId, highlightCurrent) {
   }).join("");
 }
 
-/* Directions & Exit */
 function openDirections() { document.getElementById("directions-modal").classList.remove("hidden"); }
 function closeDirections() { document.getElementById("directions-modal").classList.add("hidden"); }
 
@@ -1842,7 +1818,6 @@ function confirmQuit() {
   }
 }
 
-/* Review Screen */
 function goToReviewScreen() {
   toggleNavigator(false);
   renderGrid("review-grid", false);
@@ -1860,9 +1835,6 @@ function returnToExam() {
   renderQuestion();
 }
 
-/* =====================================================================
-   SUBMIT & SAVE (NO ANSWERS SHOWN TO STUDENTS)
-   ===================================================================== */
 function getStoredResults() {
   try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); }
   catch { return []; }
@@ -1891,8 +1863,18 @@ async function submitExam(autoSubmitted) {
 
   const key = decodeKey(state.set.key);
   let score = 0;
+  const wrongNums = [];
+  const wrongDetails = [];
+
   for (let i = 0; i < key.length; i++) {
-    if (state.answers[i] === key[i]) score++;
+    if (state.answers[i] === key[i]) {
+      score++;
+    } else {
+      const picked = state.answers[i] === null ? "-" : LETTERS[state.answers[i]];
+      const correct = LETTERS[key[i]];
+      wrongNums.push(`Q${i + 1}`);
+      wrongDetails.push(`Q${i + 1}: ${picked}→${correct}`);
+    }
   }
 
   const total = state.set.questions.length;
@@ -1906,21 +1888,22 @@ async function submitExam(autoSubmitted) {
     studentName: state.studentName,
     studentClass: state.studentClass,
     setId: state.set.id,
-    score,
-    total,
-    percent,
-    timeUsedSec,
+    score: score,
+    total: total,
+    percent: percent,
+    timeUsedSec: timeUsedSec,
     timeUsedText: formatTime(timeUsedSec),
     autoSubmitted: !!autoSubmitted,
+    wrongQuestions: wrongNums.length ? wrongNums.join(", ") : "Không sai",
+    wrongDetail: wrongDetails.length ? wrongDetails.join(" | ") : "Đúng hết!",
     studentAnswers: state.answers.map(a => (a === null ? "-" : LETTERS[a]))
   };
 
-  // Save locally
   const list = getStoredResults();
   list.unshift(record);
   saveStoredResults(list);
 
-  // Display SCORE ONLY to student
+  // Student sees SCORE ONLY (no wrong questions, no answers, no explanations)
   document.getElementById("res-score").textContent = `${score}/${total}`;
   document.getElementById("res-percent").textContent = `${percent}%`;
   document.getElementById("res-name").textContent = record.studentName;
@@ -1939,7 +1922,7 @@ async function submitExam(autoSubmitted) {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(record)
       });
-      syncEl.textContent = "Kết quả đã được lưu và gửi tới Admin.";
+      syncEl.textContent = "Kết quả đã được lưu và gửi tới Tutor tlinh.";
     } catch (err) {
       syncEl.textContent = "Đã lưu trên máy (lỗi gửi online — hãy báo giáo viên nếu cần).";
     }
@@ -1998,7 +1981,7 @@ function renderAdminTable() {
     document.getElementById("stat-avg").textContent = "-";
     document.getElementById("stat-max").textContent = "-";
     document.getElementById("admin-tbody").innerHTML = `
-      <tr><td colspan="7" style="text-align:center;color:#64748b;padding:28px;">Chưa có bài nộp nào.</td></tr>
+      <tr><td colspan="8" style="text-align:center;color:#64748b;padding:28px;">Chưa có bài nộp nào.</td></tr>
     `;
     return;
   }
@@ -2019,6 +2002,7 @@ function renderAdminTable() {
         <td>${escapeHtml(r.setId || "")}</td>
         <td><span class="badge-score ${cls}">${r.score}/${r.total} (${pct}%)</span></td>
         <td>${escapeHtml(r.timeUsedText || "-")}${r.autoSubmitted ? " ⏰" : ""}</td>
+        <td style="color:#991b1b;font-weight:600;font-size:13px;">${escapeHtml(r.wrongQuestions || "-")}</td>
         <td><button class="btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="viewSubmissionDetail(${idx})">Xem</button></td>
       </tr>
     `;
@@ -2066,12 +2050,14 @@ function viewSubmissionDetail(filteredIdx) {
 function exportCSV() {
   const list = getFilteredResults();
   if (list.length === 0) { alert("Không có dữ liệu để xuất."); return; }
-  const headers = ["Thời gian nộp", "Họ và tên", "Lớp", "Set", "Điểm", "Tổng câu", "%", "Thời gian làm", "Q1..Q10"];
+  const headers = ["Thời gian nộp", "Họ và tên", "Lớp", "Set", "Điểm", "Tổng câu", "%", "Thời gian làm", "Câu sai", "Chi tiết sai", "Q1..Q10"];
   const lines = [headers.join(",")];
   list.forEach(r => {
     const cols = [
       r.submittedAt, r.studentName, r.studentClass, r.setId,
-      r.score, r.total, r.percent, r.timeUsedText, (r.studentAnswers || []).join(" ")
+      r.score, r.total, r.percent, r.timeUsedText,
+      r.wrongQuestions || "", r.wrongDetail || "",
+      (r.studentAnswers || []).join(" ")
     ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
     lines.push(cols.join(","));
   });
@@ -2105,7 +2091,6 @@ async function syncFromWebhook() {
     const res = await fetch(url);
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error("Invalid format");
-    // Merge by id
     const local = getStoredResults();
     const map = new Map();
     [...data, ...local].forEach(item => { if (item && item.id) map.set(item.id, item); });
@@ -2118,7 +2103,6 @@ async function syncFromWebhook() {
   }
 }
 
-/* Init */
 renderSetCards();
 </script>
 </body>
