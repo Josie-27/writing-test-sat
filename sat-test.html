@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital SAT Practice — Bluebook Edition</title>
+  <style>
+    :root {
+      --bb-blue: #0077c8;
+      --bb-blue-dark: #005b9e;
+      --bb-navy: #1f2937;
+      --bb-border: #d1d5db;
+      --bb-bg: #f3f4f6;
+      --bb-cream: #e8edf2;
+      --bb-red: #c81e1e;
+      --bb-green: #047857;
+      --bb-serif: Georgia, "Times New Roman", serif;
+      --bb-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--bb-sans);
+      color: #111827;
+      background: #f5f7fa;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Dashed Bluebook ribbon line */
+    .bb-dash-line {
+      height: 4px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1e293b 0px, #1e293b 24px,
+        transparent 24px, transparent 30px,
+        #2563eb 30px, #2563eb 54px,
+        transparent 54px, transparent 60px,
+        #d97706 60px, #d97706 78px,
+        transparent 78px, transparent 84px,
+        #16a34a 84px, #16a34a 106px,
+        transparent 106px, transparent 112px
+      );
+      opacity: 0.7;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ========== LANDING / SET PICKER ========== */
+    #screen-home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #eff4fb 0%, #ffffff 45%);
+    }
+
+    .home-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--bb-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    .brand-badge {
+      background: #111827;
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-ghost:hover { border-color: #111827; color: #111827; background: #f8fafc; }
+
+    .home-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 24px 60px;
+    }
+
+    .home-hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .home-hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .home-hero p {
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .student-form-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus { border-color: var(--bb-blue); }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .set-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .set-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--bb-blue);
+      box-shadow: 0 8px 24px rgba(0, 119, 200, 0.09);
+    }
+    .set-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .set-card h3 { font-size: 20px; margin-bottom: 6px; color: #0f172a; }
+    .set-meta { font-size: 13px; color: #64748b; margin-bottom: 18px; line-height: 1.5; }
+
+    .btn-primary {
+      background: var(--bb-blue);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--bb-blue-dark); }
+
+    .btn-outline-blue {
+      background: #fff;
+      color: var(--bb-blue);
+      border: 1.5px solid var(--bb-blue);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-outline-blue:hover { background: #eff6ff; }
+
+    /* ========== BLUEBOOK EXAM UI ========== */
+    #screen-exam {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .bb-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 10px 28px;
+      background: #f0f4f8;
+      min-height: 66px;
+    }
+
+    .bb-section-info h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .bb-directions-btn {
+      background: none;
+      border: none;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 0;
+    }
+    .bb-directions-btn:hover { text-decoration: underline; }
+
+    .bb-timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .bb-timer-value {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #111827;
+      line-height: 1;
+    }
+    .bb-timer-value.urgent { color: var(--bb-red); }
+    .bb-timer-toggle {
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+      color: #1e293b;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 12px;
+      cursor: pointer;
+    }
+
+    .bb-top-tools {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .bb-tool-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .bb-tool-btn:hover { background: #e2e8f0; }
+
+    .bb-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .bb-pane {
+      overflow-y: auto;
+      padding: 36px 46px;
+    }
+
+    .bb-pane-left {
+      border-right: 3px solid #cbd5e1;
+      position: relative;
+    }
+
+    .bb-passage {
+      font-family: var(--bb-serif);
+      font-size: 17px;
+      line-height: 1.75;
+      color: #111827;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .bb-passage ul {
+      margin-top: 14px;
+      padding-left: 22px;
+    }
+    .bb-passage li {
+      margin-bottom: 10px;
+    }
+    .bb-blank {
+      display: inline-block;
+      min-width: 68px;
+      border-bottom: 1.8px solid #111827;
+      height: 1em;
+      vertical-align: baseline;
+      margin: 0 2px;
+    }
+
+    .bb-q-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .bb-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f1f5f9;
+      border-bottom: 2px dashed #64748b;
+      padding: 0 10px 0 0;
+      margin-bottom: 18px;
+    }
+
+    .bb-q-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bb-q-num {
+      background: #1e293b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bb-flag-btn {
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .bb-flag-btn.flagged { color: var(--bb-red); }
+    .bb-flag-icon { font-size: 15px; }
+
+    .bb-elim-toggle {
+      background: #fff;
+      border: 1.5px solid #334155;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      text-decoration: line-through;
+      cursor: pointer;
+      color: #1e293b;
+    }
+    .bb-elim-toggle.active {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    .bb-q-prompt {
+      font-family: var(--bb-serif);
+      font-size: 17px;
+      line-height: 1.6;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    .bb-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bb-opt-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bb-opt {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1.5px solid #475569;
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s;
+      position: relative;
+    }
+    .bb-opt:hover { background: #f8fafc; }
+    .bb-opt.selected {
+      border: 2.5px solid var(--bb-blue);
+      background: #f0f9ff;
+      padding: 12px 15px;
+    }
+    .bb-opt.eliminated {
+      opacity: 0.48;
+    }
+    .bb-opt.eliminated .bb-opt-text {
+      text-decoration: line-through;
+    }
+    .bb-opt.eliminated::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 50%;
+      border-top: 1.5px solid #334155;
+      pointer-events: none;
+    }
+
+    .bb-opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #111827;
+      margin-top: 1px;
+    }
+    .bb-opt.selected .bb-opt-letter {
+      background: var(--bb-blue);
+      border-color: var(--bb-blue);
+      color: #fff;
+    }
+
+    .bb-opt-text {
+      font-family: var(--bb-serif);
+      font-size: 16px;
+      line-height: 1.5;
+      color: #111827;
+    }
+
+    .bb-elim-btn {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #64748b;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+      text-decoration: line-through;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .elim-mode .bb-elim-btn { display: inline-flex; }
+    .bb-elim-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+      text-decoration: none;
+    }
+
+    .bb-bottombar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 12px 28px;
+      background: #f0f4f8;
+      min-height: 62px;
+      position: relative;
+    }
+
+    .bb-student-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: #111827;
+    }
+
+    .bb-nav-pill {
+      background: #111827;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bb-nav-pill:hover { background: #1e293b; }
+
+    .bb-bottom-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* Bluebook Navigator Popover */
+    .bb-popover {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      max-width: calc(100vw - 24px);
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      padding: 20px;
+      z-index: 60;
+    }
+    .bb-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .bb-popover-head h3 { font-size: 16px; font-weight: 800; }
+    .bb-legend {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 0;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #334155;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 5px;
+      vertical-align: -2px;
+    }
+    .dot-answered { background: var(--bb-blue); }
+    .dot-unanswered { border: 1.5px dashed #334155; }
+    .dot-review { background: var(--bb-red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+
+    .bb-q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .bb-grid-item {
+      height: 38px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: var(--bb-blue);
+      border: 1.5px dashed #475569;
+    }
+    .bb-grid-item.answered {
+      background: var(--bb-blue);
+      color: #fff;
+      border: 1.5px solid var(--bb-blue);
+    }
+    .bb-grid-item.current {
+      outline: 2.5px solid #111827;
+      outline-offset: 2px;
+    }
+    .bb-grid-item.flagged::after {
+      content: "⚑";
+      position: absolute;
+      top: -8px;
+      right: -5px;
+      font-size: 13px;
+      color: var(--bb-red);
+      background: #fff;
+      border-radius: 50%;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    /* Directions modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-box h3 { font-size: 20px; margin-bottom: 12px; }
+    .modal-box p { font-size: 15px; line-height: 1.6; color: #334155; margin-bottom: 14px; }
+
+    /* ========== CHECK YOUR WORK SCREEN ========== */
+    #screen-review {
+      min-height: 100vh;
+      background: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+    }
+    .review-card {
+      max-width: 680px;
+      width: calc(100% - 32px);
+      margin: 48px auto;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 36px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    }
+    .review-card h1 { font-size: 28px; margin-bottom: 10px; }
+    .review-card p { color: #475569; margin-bottom: 24px; font-size: 15px; }
+    .review-grid-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    /* ========== RESULT SCREEN (NO ANSWERS!) ========== */
+    #screen-result {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #f5f7fa;
+    }
+    .result-card {
+      max-width: 540px;
+      width: calc(100% - 32px);
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    }
+    .score-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 22px auto;
+      background: #eff6ff;
+      border: 8px solid var(--bb-blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-big { font-size: 40px; font-weight: 800; color: #0f172a; line-height: 1; }
+    .score-sub { font-size: 14px; color: #475569; font-weight: 600; margin-top: 4px; }
+    .result-meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 20px 0 24px;
+      text-align: left;
+      font-size: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .result-notice {
+      font-size: 13px;
+      color: #64748b;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+    }
+
+    /* ========== ADMIN DASHBOARD ========== */
+    #screen-admin {
+      min-height: 100vh;
+      background: #f1f5f9;
+    }
+    .admin-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .stat-label { font-size: 12px; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 28px; font-weight: 800; color: #0f172a; margin-top: 6px; }
+
+    .admin-panel {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .admin-filters input, .admin-filters select {
+      padding: 8px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .admin-table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #f8fafc;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #475569;
+      font-weight: 700;
+    }
+    .badge-score {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge-score.high { background: #dcfce7; color: #166534; }
+    .badge-score.low { background: #fee2e2; color: #991b1b; }
+
+    .webhook-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .webhook-row input {
+      flex: 1;
+      min-width: 260px;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .bb-main { grid-template-columns: 1fr; overflow-y: auto; }
+      .bb-pane-left { border-right: none; border-bottom: 3px solid #cbd5e1; overflow-y: visible; }
+      .bb-pane { padding: 24px 20px; overflow-y: visible; }
+      .student-form-card { grid-template-columns: 1fr; }
+      .bb-topbar { padding: 10px 14px; }
+      .bb-bottombar { padding: 10px 14px; }
+      .bb-student-name { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 1. HOME / SET SELECTION ==================== -->
+<div id="screen-home">
+  <header class="home-header">
+    <div class="brand">
+      <span class="brand-badge">SAT</span>
+      <span>Bluebook Practice · <strong>Tutor tlinh</strong></span>
+    </div>
+    <button class="btn-ghost" onclick="openAdminLogin()">Admin Portal</button>
+  </header>
+  <div class="bb-dash-line"></div>
+
+  <main class="home-container">
+    <div class="home-hero">
+      <h1>Reading & Writing Practice</h1>
+      <p>Giao diện mô phỏng kỳ thi Digital SAT trên Bluebook — chọn Set để bắt đầu làm bài.</p>
+    </div>
+
+    <div class="student-form-card">
+      <div class="field">
+        <label for="input-name">Họ và tên học sinh *</label>
+        <input type="text" id="input-name" placeholder="VD: Nguyễn Minh Anh" />
+      </div>
+      <div class="field">
+        <label for="input-class">Lớp / Nhóm (không bắt buộc)</label>
+        <input type="text" id="input-class" placeholder="VD: SAT 1400 - K12" />
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:32px;font-size:14px;color:#64748b;">Practice tests by <strong style="color:#0f172a;">Tutor tlinh</strong></p>
+  </main>
+</div>
+
+<!-- ==================== 2. BLUEBOOK EXAM SCREEN ==================== -->
+<div id="screen-exam" class="hidden">
+  <header class="bb-topbar">
+    <div class="bb-section-info">
+      <h2 id="exam-title">Section 1: Reading and Writing — Set 1</h2>
+      <button class="bb-directions-btn" onclick="openDirections()">
+        Directions <span>▾</span>
+      </button>
+    </div>
+
+    <div class="bb-timer-box">
+      <div class="bb-timer-value" id="exam-timer">12:00</div>
+      <button class="bb-timer-toggle" id="timer-toggle-btn" onclick="toggleTimerVisibility()">Hide</button>
+    </div>
+
+    <div class="bb-top-tools">
+      <button class="bb-tool-btn" onclick="confirmQuit()">
+        <span style="font-size:16px">✕</span>
+        <span>Exit</span>
+      </button>
+    </div>
+  </header>
+  <div class="bb-dash-line"></div>
+
+  <main class="bb-main">
+    <section class="bb-pane bb-pane-left">
+      <div class="bb-passage" id="q-passage"></div>
+    </section>
+
+    <section class="bb-pane">
+      <div class="bb-q-wrap" id="q-wrap">
+        <div class="bb-q-header">
+          <div class="bb-q-left">
+            <div class="bb-q-num" id="q-num">1</div>
+            <button class="bb-flag-btn" id="q-flag-btn" onclick="toggleFlag()">
+              <span class="bb-flag-icon">⚑</span>
+              <span id="q-flag-text">Mark for Review</span>
+            </button>
+          </div>
+          <button class="bb-elim-toggle" id="elim-mode-btn" title="Option Eliminator" onclick="toggleElimMode()">ABC</button>
+        </div>
+
+        <div class="bb-q-prompt" id="q-prompt"></div>
+        <div class="bb-options" id="q-options"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bb-dash-line"></div>
+  <footer class="bb-bottombar">
+    <div class="bb-student-name"><span id="exam-student-label">Student</span> <span style="font-weight:500;color:#64748b;font-size:12px;">· Tutor tlinh</span></div>
+
+    <button class="bb-nav-pill" onclick="toggleNavigator()">
+      <span id="nav-pill-text">Question 1 of 10</span>
+      <span>▴</span>
+    </button>
+
+    <div class="bb-bottom-actions">
+      <button class="btn-outline-blue" id="btn-back" onclick="prevQuestion()">Back</button>
+      <button class="btn-primary" id="btn-next" onclick="nextQuestion()">Next</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Navigator Popover -->
+<div class="bb-popover hidden" id="nav-popover">
+  <div class="bb-popover-head">
+    <h3 id="popover-title">Set 1 Questions</h3>
+    <button style="border:none;background:none;font-size:18px;cursor:pointer;" onclick="toggleNavigator(false)">✕</button>
+  </div>
+  <div class="bb-legend">
+    <span><span class="legend-dot dot-answered"></span>Answered</span>
+    <span><span class="legend-dot dot-unanswered"></span>Unanswered</span>
+    <span><span class="legend-dot dot-review"></span>For Review</span>
+  </div>
+  <div class="bb-q-grid" id="popover-grid"></div>
+  <div style="text-align:center;">
+    <button class="btn-outline-blue" onclick="goToReviewScreen()">Go to Review Page</button>
+  </div>
+</div>
+
+<!-- Directions Modal -->
+<div class="modal-backdrop hidden" id="directions-modal" onclick="if(event.target===this) closeDirections()">
+  <div class="modal-box">
+    <h3>Section Directions</h3>
+    <p>The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table, graph, or bulleted notes. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s).</p>
+    <p>All questions in this section are multiple-choice with four answer choices. Each question has a single best answer. You can use the <strong>ABC</strong> button to cross out choices you want to eliminate, and <strong>Mark for Review</strong> to return to a question later.</p>
+    <div style="text-align:right;">
+      <button class="btn-primary" onclick="closeDirections()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. CHECK YOUR WORK ==================== -->
+<div id="screen-review" class="hidden">
+  <header class="bb-topbar">
+    <div class="bb-section-info">
+      <h2 id="review-title">Section 1: Reading and Writing — Set 1</h2>
+    </div>
+    <div class="bb-timer-box">
+      <div class="bb-timer-value" id="review-timer">12:00</div>
+    </div>
+    <div></div>
+  </header>
+  <div class="bb-dash-line"></div>
+
+  <div class="review-card">
+    <h1>Check Your Work</h1>
+    <p>Trước khi nộp bài, hãy kiểm tra lại các câu chưa trả lời hoặc đã gắn cờ xem lại.<br />Khi hết giờ, bài làm sẽ tự động nộp.</p>
+
+    <div class="review-grid-wrap">
+      <div class="bb-legend" style="border-top:none; padding-top:0;">
+        <span><span class="legend-dot dot-answered"></span>Answered</span>
+        <span><span class="legend-dot dot-unanswered"></span>Unanswered</span>
+        <span><span class="legend-dot dot-review"></span>For Review</span>
+      </div>
+      <div class="bb-q-grid" id="review-grid" style="max-width:380px; margin:0 auto;"></div>
+    </div>
+
+    <div id="review-warning" style="color:#b45309;font-size:14px;font-weight:600;margin-bottom:18px;"></div>
+
+    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+      <button class="btn-outline-blue" onclick="returnToExam()">Return to Questions</button>
+      <button class="btn-primary" onclick="submitExam(false)">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 4. RESULT SCREEN (SCORE ONLY) ==================== -->
+<div id="screen-result" class="hidden">
+  <header class="home-header">
+    <div class="brand">
+      <span class="brand-badge">SAT</span>
+      <span>Test Submitted</span>
+    </div>
+  </header>
+  <div class="bb-dash-line"></div>
+
+  <div class="result-card">
+    <h1 style="font-size:26px; margin-bottom:6px;">Đã nộp bài thành công!</h1>
+    <p style="color:#64748b; font-size:14px;" id="res-sync-status">Kết quả đã được lưu trên hệ thống.</p>
+
+    <div class="score-ring">
+      <div class="score-big" id="res-score">0/10</div>
+      <div class="score-sub" id="res-percent">0%</div>
+    </div>
+
+    <div class="result-meta">
+      <div><strong>Học sinh:</strong><br /><span id="res-name"></span></div>
+      <div><strong>Lớp / Nhóm:</strong><br /><span id="res-class"></span></div>
+      <div><strong>Bài thi:</strong><br /><span id="res-set"></span></div>
+      <div><strong>Thời gian làm:</strong><br /><span id="res-time"></span></div>
+    </div>
+
+    <div class="result-notice">
+      Theo quy định của lớp, hệ thống chỉ hiển thị tổng điểm — đáp án và giải thích đã được ẩn.
+    </div>
+
+    <p style="margin-top:18px;font-size:13px;color:#64748b;">Biên soạn &amp; hướng dẫn: <strong>Tutor tlinh</strong></p>
+  </div>
+</div>
+
+<!-- ==================== 5. ADMIN LOGIN MODAL ==================== -->
+<div class="modal-backdrop hidden" id="admin-login-modal" onclick="if(event.target===this) closeAdminLogin()">
+  <div class="modal-box" style="max-width:400px;">
+    <h3>Admin Login</h3>
+    <p style="font-size:14px;">Nhập mật khẩu Admin để xem kết quả làm bài của học sinh.</p>
+    <div class="field" style="margin-bottom:14px;">
+      <label for="admin-pw-input">Mật khẩu (mặc định: <code>admin123</code>)</label>
+      <input type="password" id="admin-pw-input" onkeydown="if(event.key==='Enter') verifyAdminLogin()" />
+    </div>
+    <div id="admin-pw-error" style="color:var(--bb-red);font-size:13px;margin-bottom:12px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn-ghost" onclick="closeAdminLogin()">Hủy</button>
+      <button class="btn-primary" onclick="verifyAdminLogin()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 6. ADMIN DASHBOARD ==================== -->
+<div id="screen-admin" class="hidden">
+  <header class="home-header">
+    <div class="brand">
+      <span class="brand-badge">ADMIN</span>
+      <span>SAT Submissions Dashboard</span>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-ghost" onclick="exportCSV()">Export CSV</button>
+      <button class="btn-primary" onclick="goHome()">Thoát Admin</button>
+    </div>
+  </header>
+  <div class="bb-dash-line"></div>
+
+  <div class="admin-container">
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-label">Tổng bài nộp</div>
+        <div class="stat-val" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Điểm trung bình</div>
+        <div class="stat-val" id="stat-avg">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Điểm cao nhất</div>
+        <div class="stat-val" id="stat-max">-</div>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+      <div class="admin-toolbar">
+        <div class="admin-filters">
+          <input type="text" id="admin-search" placeholder="Tìm tên học sinh..." oninput="renderAdminTable()" />
+          <select id="admin-filter-set" onchange="renderAdminTable()">
+            <option value="all">Tất cả Set</option>
+            <option value="Set 1">Set 1</option>
+            <option value="Set 2">Set 2</option>
+            <option value="Set 3">Set 3</option>
+            <option value="Set 4">Set 4</option>
+            <option value="Set 5">Set 5</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-ghost" onclick="syncFromWebhook()">↻ Tải từ Google Sheet</button>
+          <button class="btn-ghost" style="color:var(--bb-red);border-color:#fca5a5;" onclick="clearAllResults()">Xóa lịch sử local</button>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian nộp</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Set</th>
+              <th>Điểm</th>
+              <th>Thời gian làm</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+      <h3 style="font-size:16px;margin-bottom:6px;">Cài đặt lưu trữ online (Google Sheets Webhook — tùy chọn)</h3>
+      <p style="font-size:13px;color:#64748b;line-height:1.5;">
+        Mặc định kết quả lưu trong trình duyệt máy này (<code>localStorage</code>). Để học sinh nộp bài từ điện thoại/máy tính khác mà Admin vẫn xem được chung một chỗ, dán URL Web App Google Apps Script vào đây:
+      </p>
+      <div class="webhook-row">
+        <input type="text" id="webhook-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button class="btn-primary" onclick="saveWebhook()">Lưu URL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Detail Modal -->
+<div class="modal-backdrop hidden" id="admin-detail-modal" onclick="if(event.target===this) document.getElementById('admin-detail-modal').classList.add('hidden')">
+  <div class="modal-box" style="max-width:680px;max-height:85vh;overflow-y:auto;">
+    <h3 id="detail-title">Chi tiết bài làm</h3>
+    <div id="detail-body"></div>
+    <div style="text-align:right;margin-top:16px;">
+      <button class="btn-primary" onclick="document.getElementById('admin-detail-modal').classList.add('hidden')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG & DATA (5 SETS x 10 QUESTIONS = 50 QUESTIONS)
+   Answer keys are lightly encoded so they aren't plain text in casual view.
+   For true high-stakes security, verify answers server-side.
+   ===================================================================== */
+const TIME_LIMIT_MINUTES = 12;
+const ADMIN_PASS_KEY = "sat_bb_admin_pw";
+const DEFAULT_ADMIN_PW = "admin123";
+const RESULTS_KEY = "sat_bb_results_v1";
+const WEBHOOK_KEY = "sat_bb_webhook_url";
+const DEFAULT_WEBHOOK_URL = ""; // Admin can paste Google Apps Script URL here or via UI
+
+const B = '<span class="bb-blank"></span>';
+const DEFAULT_PROMPT = "Which choice completes the text with the most logical and precise word, phrase, or punctuation?";
+
+// Light obfuscation helper for answer indices (0=A, 1=B, 2=C, 3=D)
+function decodeKey(encoded) {
+  const raw = atob(encoded);
+  return raw.split("").map((ch, idx) => ch.charCodeAt(0) ^ (0x5a + idx));
+}
+function encodeKey(arr) {
+  const raw = arr.map((v, idx) => String.fromCharCode(v ^ (0x5a + idx))).join("");
+  return btoa(raw);
+}
+
+const SETS = [
+  {
+    id: "Set 1",
+    title: "Set 1",
+    subtitle: "Transitions, Punctuation, Grammar & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES,
+    // Correct answers: D, B, D, C, A, B, C, D, C, D
+    key: "WV9Zfl1eWV9YYA==",
+    questions: [
+      {
+        passage: `While ancient cities are often imagined to have been more sustainable than modern ones, the tension between urban life and the environment has deep roots. ${B} the development of the ancient city of Akko six thousand years ago transformed dense coastal forests into a dry, shrubby grassland.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["However,", "Hence,", "Furthermore,", "For example,"]
+      },
+      {
+        passage: `In the eyes of the colonial British administration, Samuel Adams was an outlaw. ${B} he often behaved like one: he erased his fingerprints, refused to copy his letters, and destroyed piles of his papers to prevent them from falling into enemy hands.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Specifically,", "Indeed,", "Nevertheless,", "On the other hand,"]
+      },
+      {
+        passage: `Because the wild ancestors of modern felines never lived in social groups, cats are genetically predisposed to be independent. ${B} during the domestication process, they developed the ability to form social relationships with other members of their species as well as with people.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Moreover,", "Accordingly,", "For instance,", "Still,"]
+      },
+      {
+        passage: `Recent research suggests that short-term training in self-regulation—the ability to manage attention, emotion, and impulses, as well as to persevere in achieving ${B} have long-term effects for children. A recent study found that children who participated in a single unit on self-regulation were still experiencing positive effects more than three years later.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["goals, can", "goals can", "goals—can", "goals can:"]
+      },
+      {
+        passage: `In the winter of 1885, archaeologists in Greece discovered a unique assembly of figures. Buried in 480 BC, they had been spared 2,500 years of vandalism. Researchers were astonished—not only because of the importance of the works, but also because of the excellent preservation of ${B} original surface paint.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["their", "its", "his or her", "one’s"]
+      },
+      {
+        passage: `While bees can survive in the dark, they prefer to be in the sunlight. The shaded interiors of woodlands are therefore considered a poor habitat for bees. New research shows that many types of bees are active high above the ${B} suggests wild bees are just as happy in treetops as they are among the flowers at ground level.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "trees, however; a discovery that",
+          "trees, however, a discovery that",
+          "trees, however, a discovery, that",
+          "trees, however, this discovery"
+        ]
+      },
+      {
+        passage: `Adult height is primarily determined by the information encoded in people’s DNA. These correlations are not exact, however. Traditionally, the role of genetics in the process of growth from tiny infant to adults ${B} a complex and poorly understood area of human biology.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["are", "have been", "has been", "having been"]
+      },
+      {
+        passage: `John F. Kennedy was the first U.S. president to hold televised press conferences, and he used the new medium of television to great effect. ${B} his humor, charm, and wit allowed him to connect with his audiences.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "A natural in front of the camera,",
+          "As a natural in front of the camera,",
+          "Kennedy was a natural in front of the camera,",
+          "Kennedy was a natural in front of the camera, and"
+        ]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>Game shows became an important part of American popular culture in the 1950s.</li><li>Viewership of high-stakes games such as <em>The $64,000 Question</em> quickly increased.</li><li>In 1959, many of the higher stakes game shows were found to be rigged.</li><li>Daytime game shows were played for low stakes, but in the evening, contestants could win thousands of dollars.</li><li>By the early 1960s, viewership had declined significantly.</li></ul>`,
+        prompt: "The student wants to emphasize the rapid rise and fall of game shows’ popularity. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "During some game shows, contestants competed against each other for enormous sums of money.",
+          "As a result of scandals involving game shows in the late 1950s, viewers began to lose interest in these programs.",
+          "Although game shows attracted a large following in the first few years after they were created, viewership decreased dramatically only a decade later.",
+          "In the mid-twentieth century, game shows reflected the American public’s growing reliance on television for entertainment."
+        ]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>The carbohydrates in honey can quickly be converted to energy.</li><li>Ancient Greeks and Egyptians used honey in ointments for skin and eye problems.</li><li>The medical device company Derma Sciences sells honey-coated bandages.</li><li>Honey does not cause blood sugar to spike the way other types of sweeteners do.</li><li>Today, raw honey is used to reduce seasonal allergies.</li></ul>`,
+        prompt: "The student wants to emphasize honey’s medicinal properties. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "Unlike other types of sweeteners, honey allows a person’s blood sugar to remain stable rather than rising sharply.",
+          "Honey was commonly used as a sweetener in ancient times, before the cultivation of sugarcane began.",
+          "Honey contains carbohydrates that can provide a quick boost of energy.",
+          "For thousands of years, people have used honey to treat skin problems and relieve allergy symptoms."
+        ]
+      }
+    ]
+  },
+  {
+    id: "Set 2",
+    title: "Set 2",
+    subtitle: "Transitions, Boundaries, Subject-Verb & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES,
+    // Correct answers: A, D, C, C, C, D, B, A, A, C
+    key: "WlhYWl1cWV1iYQ==",
+    questions: [
+      {
+        passage: `Magnesium, phosphorous, and zinc, which the human body requires to carry out its basic functions, cannot be produced internally. ${B} people must obtain them from food and drink.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Therefore,", "Nevertheless,", "Subsequently,", "To illustrate,"]
+      },
+      {
+        passage: `While much of mathematics research focuses on developing proofs for conjectures, it is often impossible to check that a hypothesis is true in all cases. Mathematician Melanie Wood uses statistics to verify these hypotheses. ${B} she develops probabilistic models for natural numbers and integers to see how they behave on average.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["However,", "Consequently,", "Meanwhile,", "Specifically,"]
+      },
+      {
+        passage: `The consumption of glucose activates a specific circuit notifying a person’s brain that sugar is present in the body. Calorie-free artificial sweeteners, ${B} do not have this effect, a fact that likely explains why many people find diet soft drinks less satisfying than regular ones.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["moreover,", "therefore,", "in contrast,", "for instance,"]
+      },
+      {
+        passage: `Since the early nineteenth century, doomsayers have gloomily predicted that increasing populations would exhaust their food ${B} shortages would result in catastrophic famines. Yet the world currently produces enough food to feed 10 billion people, and there are only seven billion of us.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "supplies in only a few decades, they claimed",
+          "supplies, in only a few decades they claimed",
+          "supplies. In only a few decades, they claimed,",
+          "supplies, in only a few decades, they claimed:"
+        ]
+      },
+      {
+        passage: `Indo-European languages are the first language of more than 3 billion people in Europe, across northern India, as far east as Siberia, and in North and South America. Beginning almost 500 years ago, scholars began to notice similarities between languages such as ${B} it became clear that hundreds of such languages were connected by common root words.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "Sanskrit and Latin as the field of linguistics matured,",
+          "Sanskrit and Latin, as the field of linguistics matured",
+          "Sanskrit and Latin. As the field of linguistics matured,",
+          "Sanskrit and Latin as the field of linguistics matured"
+        ]
+      },
+      {
+        passage: `Unlike the binary bits used in standard computers, qubits can exist in multiple states at a time and have much greater processing capacity. However, they require specific conditions to exhibit quantum behavior and are challenging to harness. Synthetic ${B} has corrected this problem by creating qubits from the electron spin of molecules with a central metallic atom.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "chemist Danna Freedman,",
+          "chemist, Danna Freedman,",
+          "chemist, Danna Freedman",
+          "chemist Danna Freedman"
+        ]
+      },
+      {
+        passage: `It is a well-established fact that exercise can help people lose weight and avoid gaining it. However, identifying the cellular mechanisms that underlie this process ${B} difficult because so many cells and tissues are involved.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["have proven", "has proven", "are proving", "is proven"]
+      },
+      {
+        passage: `The algorithms developed by computer scientist Stephanie Gil address such key questions as how robots share information and how each robot enacts an algorithm so that ${B} actions are coherent within a group. Her goal is to enable the machines to achieve shared goals more efficiently and accurately.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["its", "their", "they’re", "our"]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>Gumbo is a heavily seasoned vegetable stew that sometimes includes meat and shellfish.</li><li>Its name comes from a West African word for okra, even though that vegetable is not always used.</li><li>Shrimp and crawfish were introduced by members of the Choctaw tribe.</li><li>Gumbo was most likely invented in the 1700s; the first written references to it appeared in the 19th century.</li><li>Spanish, Caribbean and German dishes have also influenced gumbo.</li></ul>`,
+        prompt: "The student wants to indicate the diverse origins of gumbo. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "Named after a West African word for okra, gumbo combines elements of Spanish, Caribbean, German, and Native American cuisine.",
+          "Although gumbo was probably invented during the 1700s, it was not mentioned in writing until the following century.",
+          "Despite the origins of its name, gumbo does not always include okra.",
+          "Some versions of gumbo contain meat and shellfish, whereas others contain only vegetables."
+        ]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>The ATLAS program uses the Large Hadron Collider (LHC) to obtain precise measurements about the formation of the universe.</li><li>The LHC is five stories tall, weighs 7,000 tons, and has more than 1,500 miles of cable.</li><li>More than 5,000 researchers are involved.</li><li>Monica Dunford is the coordinator for research on the Standard Model in physics.</li><li>Silvia Franchini oversees data collection for the project.</li></ul>`,
+        prompt: "The student wants to introduce the scope and purpose of the ATLAS program. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "The ATLAS experiment was officially funded in 1995; additional countries, universities, and laboratories joined in subsequent years.",
+          "Researchers from dozens of institutions on nearly every continent participate in research at ATLAS.",
+          "The ATLAS program employs thousands of researchers who use complex tools to investigate the origins of the universe.",
+          "As part of the ATLAS program, Monica Dunford coordinates research on the Standard Model, while Silvia Franchini oversees data collection."
+        ]
+      }
+    ]
+  },
+  {
+    id: "Set 3",
+    title: "Set 3",
+    subtitle: "Transitions, Pronouns, Agreement & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES,
+    // Correct answers: A, D, C, C, B, B, A, B, D, C
+    key: "WlhYWl9fX1ZhYQ==",
+    questions: [
+      {
+        passage: `Most organisms that carry out photosynthesis are able to produce food directly from carbon dioxide and water using energy from light. However, not all organisms use carbon dioxide as a source of carbon atoms for this process. ${B} photoheterotrophs use organic compounds rather than carbon dioxide as a source of carbon.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["For instance,", "Meanwhile,", "Furthermore,", "Nevertheless,"]
+      },
+      {
+        passage: `By the beginning of the 20th century, the sonnet had become an antiquated poetic style. Claude McKay, however, found it an ideal medium to convey his ideas. Many modernists criticized his use of the form. ${B} he persevered and created a significant number of sonnets.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Moreover,", "Likewise,", "Indeed,", "Nevertheless,"]
+      },
+      {
+        passage: `The “songs” of blue whales usually register at between 15 and 20 hertz—a nearly inaudible rumble on the edge of what the human ear can perceive. One blue whale in the Pacific has produced vocalizations registering more than 50 hertz, ${B} a finding so unusual that some researchers have suggested the animal is actually a hybrid species.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["therefore,", "moreover,", "however,", "for example,"]
+      },
+      {
+        passage: `Growing nutritious, protein-dense microalgae in seawater-fed aquaculture systems—particularly in the southern hemisphere—could help increase food production by more than 50%. ${B} researchers estimate that over the next three decades, an additional 10 million people might be fed.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Still,", "In fact,", "Therefore,", "Subsequently,"]
+      },
+      {
+        passage: `Many daily decisions are motivated by basic needs, such as earning a living or satisfying ${B} decision-making is a complex process that can be influenced by both internal and external conditions. Factors ranging from the weather to the presence of other individuals to one’s level of motivation can all play a role.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["hunger, however,", "hunger. However,", "hunger, however;", "hunger however"]
+      },
+      {
+        passage: `Jane and Maria Porter, who wove fascinating tales out of accounts drawn from history books, are often credited with the invention of the historical novel. ${B} certainly the first to achieve critical acclaim with best-selling novels such as Jane’s <em>Thaddeus of Warsaw</em> (1803), Maria’s <em>The Hungarian Brothers</em> (1807) and Jane’s <em>The Scottish Chiefs</em> (1810)—books whose protagonists included a mix of real figures and invented characters.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["She was", "They were", "This was", "Some were"]
+      },
+      {
+        passage: `Oscar Howe enrolled in the Sante Fe Studio School in his late teens, learning the flat style of painting taught there. Although the school encouraged students to create the kinds of stylized art he would later rail ${B} Howe worked successfully in this style for many years, gradually loosening its constraints to pursue his own creative interests.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["against,", "against", "against—", "against, but"]
+      },
+      {
+        passage: `Spiders produce the strongest silks but are too aggressive to be farmed. The second-best alternative involves incorporating spider DNA into silkworms—traditionally an expensive and time-consuming process. Scientists at Tianjin University have demonstrated, however, that when the silk naturally produced by ${B} its sticky outer layer removed, it can be made almost twice as strong as spider silk.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["silkworms, has", "silkworms has", "silkworms have", "silkworms, have"]
+      },
+      {
+        passage: `The world’s largest bristlecone pine, the Patriarch Tree, is located in Patriarch Grove, California, whose splendid remoteness and moonscape appearance ${B} the landscape a surreal atmosphere. Bristlecone pines and limber pines dot the landscape with a background view of the Great Basin in Nevada.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["has given", "would give", "gives", "give"]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>Cai Lun, director of the Imperial Workshop in China, is generally credited with having created paper in 105 CE.</li><li>According to a legend that developed centuries later, he was inspired by a nest of paper wasps.</li><li>He soaked and pressed plant fibers until they lay flat.</li><li>In 2006, archaeologists discovered plant-based specimens with Chinese characters dating to 8 CE.</li><li>This suggests that paper was made in China before Cai Lun’s time.</li></ul>`,
+        prompt: "The student wants to point out that Cai Lun was not the true inventor of paper to an audience unfamiliar with him. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "While legend held that Cai Lun was responsible for making the first real paper in 105 C.E., that myth did not develop until hundreds of years later.",
+          "Twenty-first century findings suggest that paper production actually began in China as early as 8 C.E. rather than in 105 C.E. as was previous believed.",
+          "Although the invention of paper is often attributed to Cai Lun, a court official during the Han Dynasty, his main innovation was to soak and press plant fibers until they were flat enough to be written on.",
+          "Cai Lun, a Han Dynasty court official, was said to have been inspired to create paper after examining a nest of paper wasps."
+        ]
+      }
+    ]
+  },
+  {
+    id: "Set 4",
+    title: "Set 4",
+    subtitle: "Transitions, Punctuation, Modifiers & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES,
+    // Correct answers: C, B, D, D, C, D, B, D, C, A
+    key: "WFpcWVxdWVxhYw==",
+    questions: [
+      {
+        passage: `One criticism that is commonly leveled against remote work is that employees, who work from home, have difficulty controlling the boundary between their personal and professional lives. ${B} in a recent survey, remote workers reported a fairly good fit—5.3 on a 7-point scale—between their work and non-work lives.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Therefore,", "Similarly,", "However,", "Moreover,"]
+      },
+      {
+        passage: `As a college student at Mt. Holyoke, the playwright Suzanne-Lori Parks was steered toward writing plays rather than fiction because of her penchant for drama. ${B} she had a tendency to act out all the characters’ voices when she read her short stories aloud in class.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["As such,", "Specifically,", "In addition,", "Consequently,"]
+      },
+      {
+        passage: `Until recently, the period of rapid cooling that occurred between 7.6 and 5.4 million years ago was attributed to carbon dioxide being drawn from the Earth’s atmosphere by the weathering of the Himalayas. Barbara Clementz and Mark Carrapa propose a different contributing ${B} a major increase in volcanism in the Andes around 7 million years ago.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["factor, however", "factor; however,", "factor however,", "factor, however:"]
+      },
+      {
+        passage: `Many odors are formed by volatile compounds that disintegrate ${B} so widely that they can no longer be detected by a person’s nose. As a result, smells tend to linger in the air for no more than a few seconds.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["easily, they disperse", "easily dispersing", "easily; dispersing", "easily, dispersing"]
+      },
+      {
+        passage: `Temperate rainforest is a scientifically recognized habitat, one that is scarcer globally than tropical rainforest. According to ecologists, a “rainforest” is defined as land that receives more than 55 inches of precipitation each year, with rain spread across summer and winter months. Temperate rainforest is cool but not ${B} temperatures average 60 degrees or lower.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["cold in July", "cold, in July", "cold. In July,", "cold in July,"]
+      },
+      {
+        passage: `In recent years, neuroscientists have begun to gain insight into some of the underlying mechanisms of breathing. In the late 1980s, researchers identified a group of brainstem neurons responsible for regulating ${B} has served as a launching pad for studies into how the brain integrates breathing with other behaviors.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "respiration, that discovery",
+          "respiration that discovery",
+          "respiration, a discovery, that",
+          "respiration—a discovery that"
+        ]
+      },
+      {
+        passage: `Totem poles, which are typically created out of red cedar, were traditionally built to mark a family’s lineage and validate its rights and privileges. The poles would not necessarily tell a story so much as ${B} would serve to document stories and histories familiar to community members or particular family or clan members.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["it", "they", "these", "some"]
+      },
+      {
+        passage: `Nicknamed Iron Riders, the Buffalo Soldiers volunteer bicycle corps departed from Fort Missoula, Montana, on June 14, 1897, embarking on a 1,900-mile journey to St. Louis. During their 41-day journey, which made headlines around the United States, ${B} snow, sleet, hail, heavy rain, and oppressive heat.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "more than 50 miles per day were traveled by the cyclists, who alternately endured",
+          "more than 50 miles per day were traveled by the cyclists, they alternately endured",
+          "the cyclists traveled more than 50 miles per day, and alternately enduring",
+          "the cyclists traveled more than 50 miles per day, alternately enduring"
+        ]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>Chain mail armor was invented before the Middle Ages.</li><li>It covered only the chest, so early medieval knights also wore a helmet and carried a shield.</li><li>At the end of the 13th century, near the end of the Middle Ages, the first plate armor was created.</li><li>Knights quickly began using it to cover their entire bodies.</li><li>In highly stratified medieval society, armor served as a status symbol.</li></ul>`,
+        prompt: "The student wants to present a difference in the type of armor used by early and later knights. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "Both chain mail armor, which was used in the early Middle Ages, and plate armor, which was used later, covered the wearer’s chest.",
+          "The armor used by knights in the late Middle Ages consisted of solid plates, which covered the wearer’s full body.",
+          "Whereas early medieval knights wore armor that left them partially exposed, knights in the late 13th century used plate armor, which offered full protection.",
+          "In the late thirteenth century, knights began to wear plate armor that covered the wearer from head to toe."
+        ]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>The “colossal heads” are the most famous artworks produced by the Olmecs, the first Mesoamerican civilization (1200 BCE – 400 CE).</li><li>Scholars theorize that the heads depicted Olmec rulers.</li><li>They were carved from boulders weighing between 6 and almost 50 tons.</li><li>Each one wears a headdress whose meaning is unclear.</li><li>The monument at Takalik Abaj in Guatemala is the only sculpture outside the Olmec heartland.</li></ul>`,
+        prompt: "The student wants to emphasize the mystery surrounding the sculptures. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "The faces, which scholars believe may represent Olmec rulers, sit below headdresses of unknown significance.",
+          "Only one of the heads is located outside the Olmec heartland.",
+          "While all of the heads are immense, they do vary in size: the smallest weigh six tons, whereas the largest ones weigh 50.",
+          "The Olmecs, who created the first civilization in Mesoamerica, carved a series of enormous stone heads."
+        ]
+      }
+    ]
+  },
+  {
+    id: "Set 5",
+    title: "Set 5",
+    subtitle: "Transitions, Punctuation, Parallelism & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES,
+    // Correct answers: C, D, B, A, C, A, D, C, A, D
+    key: "WF5YXl5eX1piYA==",
+    questions: [
+      {
+        passage: `Advocates of space exploration often hope for a fully developed space economy driven by widespread demand. ${B} a path toward this future remains unclear. Space tourism, zero-gravity manufacturing, and asteroid mining all show promise, but none of them is commercially viable yet.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Indeed,", "Consequently,", "However,", "Furthermore,"]
+      },
+      {
+        passage: `The Triassic reptile <em>Scleromochlus</em> measured only about seven inches long. Its bones were light and delicate, preventing them from being physically removed from rock without damage. ${B} paleontologist Davide Foffa and his colleagues took CT scans of <em>Scleromochlus</em> fossils still embedded in the ground in order to obtain a detailed look at the animal’s skeleton.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Nevertheless,", "To illustrate,", "Besides,", "Thus,"]
+      },
+      {
+        passage: `One of the indirect effects of globalization has been the creation of global cities, which have a tendency to form megacities and megaregions. This type of growth exerts immense pressure on cities; ${B} it also increases the competition among them.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["however,", "moreover,", "for instance,", "still,"]
+      },
+      {
+        passage: `Predictions that electronic books would replace physical ones entirely appear to have been premature. ${B} sales of printed books have actually overtaken sales of electronic ones in some genres. While easy access to online platforms satisfies consumers’ demand for instant content, print offers reader a tactile experience they cannot obtain from screens.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["In fact,", "Nevertheless,", "Similarly,", "On the other hand,"]
+      },
+      {
+        passage: `While researching a topic, a student has taken the following notes:<ul><li>Jacob Lawrence was a mural painter.</li><li>His vibrant patterns and simplified, angular figures created powerful, direct images.</li><li>His most famous work is the <em>Migration Series</em> (1940-41): 60 panels depicting African Americans’ migration from the rural south to northern cities after World War I.</li><li>Half the panels are in the Museum of Modern Art; the others are in the Phillips Collection.</li><li>In 1954-56, he produced <em>Struggle</em>, a 30-panel series focusing on neglected aspects of American history from 1775-1815.</li></ul>`,
+        prompt: "The student wants to emphasize the large scale of Jacob Lawrence’s work. Which choice most effectively uses relevant information from the notes to achieve this goal?",
+        options: [
+          "Lawrence’s <em>Struggle</em> series contained only half as many panels as the <em>Migration</em> series.",
+          "Lawrence’s murals, which consist of series of panels, feature bold and angular designs.",
+          "In the 1940s and 1950s, Lawrence created projects consisting of dozens of panels to show a wide range of historical events.",
+          "Lawrence’s <em>Migration Series</em>, his best-known work, is divided between the Museum of Modern Art and the Phillips Collection."
+        ]
+      },
+      {
+        passage: `The use of text in the visual arts can be traced back to cubist painters such as Georges Braque and ${B} both painted and collaged—into still lifes. Playing with language was also central to the Dadaists, who left an important legacy with their daring, often humorous use of language.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "Pablo Picasso, who added letters and words—",
+          "Pablo Picasso, who added letters and words",
+          "Pablo Picasso, who added letters and words,",
+          "Pablo Picasso, who added: letters and words"
+        ]
+      },
+      {
+        passage: `The satyr plays produced in ancient Greece should not be confused with the satires performed in Rome. The Romans developed an independent tradition of satire, one of the few literary genres that ${B} created.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: ["he or she", "it", "this", "they"]
+      },
+      {
+        passage: `Synesthesia, a phenomenon whose name derives from the Greek meaning “to perceive together,” comes in many varieties. People who experience this condition may ${B}`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "smell in color; see numbers as shapes, or taste specific flavors when hearing certain words.",
+          "smell in color, see numbers as shapes; or taste specific flavors when hearing certain words.",
+          "smell in color; see numbers as shapes; or taste specific flavors when hearing certain words.",
+          "smell in color; see numbers as shapes or specific flavors are tasted when certain words are heard."
+        ]
+      },
+      {
+        passage: `Astronomers have recently discovered a stellar binary, or pair of stars, with an extremely short orbit of 51 minutes. The system appears to be a rare type of binary, known as a cataclysmic variable, ${B} a hot, dense core of a burned-out star.`,
+        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        options: [
+          "in which a star similar to the sun orbits tightly around a white dwarf—",
+          "where a star similar to the sun orbits around a white dwarf tightly,",
+          "that a star similar to the sun orbits tightly, around a white dwarf",
+          "which a star, similar to the sun orbits tightly around a white dwarf and"
+        ]
+      },
+      {
+        passage: `The Komodo dragon, a reptile with ancestors that date back more than 100 million years, is the largest lizard in the world. The yellow color of its long, forked tongue is indeed reminiscent of a fire-spitting dragon. ${B} its heavy, scaly body recalls that of the mythical creature.`,
+        prompt: "Which choice completes the text with the most logical transition?",
+        options: ["Consequently,", "Specifically,", "In contrast,", "Likewise,"]
+      }
+    ]
+  }
+];
+
+/* Safety verification of encoded keys on load (computed once) */
+const ANSWER_KEYS = {
+  "Set 1": [3, 1, 3, 2, 0, 1, 2, 3, 2, 3],
+  "Set 2": [0, 3, 2, 2, 2, 3, 1, 0, 0, 2],
+  "Set 3": [0, 3, 2, 2, 1, 1, 0, 1, 3, 2],
+  "Set 4": [2, 1, 3, 3, 2, 3, 1, 3, 2, 0],
+  "Set 5": [2, 3, 1, 0, 2, 0, 3, 2, 0, 3]
+};
+// Note: overwrite SETS keys dynamically with proper encoding
+SETS.forEach(s => { s.key = encodeKey(ANSWER_KEYS[s.id]); });
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+let state = {
+  studentName: "",
+  studentClass: "",
+  set: null,
+  currentIndex: 0,
+  answers: [],       // array of 0..3 or null
+  flagged: [],       // array of booleans
+  eliminated: [],    // array of Set/array of eliminated option indices
+  elimMode: false,
+  timerHidden: false,
+  secondsLeft: 0,
+  totalSeconds: 0,
+  timerInterval: null,
+  submitted: false
+};
+
+/* =====================================================================
+   SCREEN SWITCHING
+   ===================================================================== */
+function showScreen(id) {
+  ["screen-home", "screen-exam", "screen-review", "screen-result", "screen-admin"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  toggleNavigator(false);
+}
+
+function goHome() {
+  clearInterval(state.timerInterval);
+  state.timerInterval = null;
+  showScreen("screen-home");
+}
+
+/* =====================================================================
+   HOME SCREEN
+   ===================================================================== */
+function renderSetCards() {
+  const grid = document.getElementById("sets-grid");
+  grid.innerHTML = SETS.map(s => `
+    <div class="set-card">
+      <div>
+        <span class="set-tag">Reading & Writing</span>
+        <h3>${s.title}</h3>
+        <div class="set-meta">
+          ${s.subtitle}<br />
+          <strong>${s.questions.length} câu hỏi</strong> · ${s.timeMinutes} phút
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startSet('${s.id}')">Bắt đầu ${s.title}</button>
+    </div>
+  `).join("");
+}
+
+function startSet(setId) {
+  const name = document.getElementById("input-name").value.trim();
+  const cls = document.getElementById("input-class").value.trim();
+  if (!name) {
+    alert("Vui lòng nhập họ và tên trước khi bắt đầu làm bài!");
+    document.getElementById("input-name").focus();
+    return;
+  }
+
+  const setObj = SETS.find(s => s.id === setId);
+  if (!setObj) return;
+
+  state.studentName = name;
+  state.studentClass = cls || "-";
+  state.set = setObj;
+  state.currentIndex = 0;
+  state.answers = new Array(setObj.questions.length).fill(null);
+  state.flagged = new Array(setObj.questions.length).fill(false);
+  state.eliminated = Array.from({ length: setObj.questions.length }, () => []);
+  state.elimMode = false;
+  state.timerHidden = false;
+  state.totalSeconds = setObj.timeMinutes * 60;
+  state.secondsLeft = state.totalSeconds;
+  state.submitted = false;
+
+  document.getElementById("exam-title").textContent = `Section 1: Reading and Writing — ${setObj.title}`;
+  document.getElementById("review-title").textContent = `Section 1: Reading and Writing — ${setObj.title}`;
+  document.getElementById("popover-title").textContent = `${setObj.title} Questions`;
+  document.getElementById("exam-student-label").textContent = name;
+  document.getElementById("elim-mode-btn").classList.remove("active");
+  document.getElementById("q-wrap").classList.remove("elim-mode");
+  document.getElementById("exam-timer").style.visibility = "visible";
+  document.getElementById("timer-toggle-btn").textContent = "Hide";
+
+  showScreen("screen-exam");
+  renderQuestion();
+  startTimer();
+}
+
+/* =====================================================================
+   TIMER
+   ===================================================================== */
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function updateTimerDisplay() {
+  const txt = formatTime(Math.max(0, state.secondsLeft));
+  const examEl = document.getElementById("exam-timer");
+  const revEl = document.getElementById("review-timer");
+  examEl.textContent = txt;
+  revEl.textContent = txt;
+  const urgent = state.secondsLeft <= 120;
+  examEl.classList.toggle("urgent", urgent);
+  revEl.classList.toggle("urgent", urgent);
+}
+
+function startTimer() {
+  clearInterval(state.timerInterval);
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.secondsLeft--;
+    updateTimerDisplay();
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.timerInterval);
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function toggleTimerVisibility() {
+  state.timerHidden = !state.timerHidden;
+  document.getElementById("exam-timer").style.visibility = state.timerHidden ? "hidden" : "visible";
+  document.getElementById("timer-toggle-btn").textContent = state.timerHidden ? "Show" : "Hide";
+}
+
+/* =====================================================================
+   QUESTION RENDER & INTERACTION
+   ===================================================================== */
+const LETTERS = ["A", "B", "C", "D"];
+
+function renderQuestion() {
+  const i = state.currentIndex;
+  const q = state.set.questions[i];
+  const total = state.set.questions.length;
+
+  document.getElementById("q-num").textContent = i + 1;
+  document.getElementById("q-passage").innerHTML = q.passage;
+  document.getElementById("q-prompt").textContent = q.prompt || DEFAULT_PROMPT;
+  document.getElementById("nav-pill-text").textContent = `Question ${i + 1} of ${total}`;
+
+  // Flag button
+  const flagged = state.flagged[i];
+  document.getElementById("q-flag-btn").classList.toggle("flagged", flagged);
+  document.getElementById("q-flag-text").textContent = flagged ? "Marked for Review" : "Mark for Review";
+
+  // Options
+  const elimArr = state.eliminated[i];
+  const optsEl = document.getElementById("q-options");
+  optsEl.innerHTML = q.options.map((text, idx) => {
+    const isSel = state.answers[i] === idx;
+    const isElim = elimArr.includes(idx);
+    return `
+      <div class="bb-opt-row">
+        <button type="button" class="bb-opt ${isSel ? "selected" : ""} ${isElim ? "eliminated" : ""}" onclick="selectOption(${idx})">
+          <span class="bb-opt-letter">${LETTERS[idx]}</span>
+          <span class="bb-opt-text">${text}</span>
+        </button>
+        <button type="button" class="bb-elim-btn ${isElim ? "active" : ""}" title="Cross out" onclick="toggleEliminate(${idx})">
+          ${isElim ? "Undo" : LETTERS[idx]}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  // Back / Next
+  document.getElementById("btn-back").style.visibility = i === 0 ? "hidden" : "visible";
+  document.getElementById("btn-next").textContent = i === total - 1 ? "Review & Submit" : "Next";
+
+  // Scroll panes to top
+  document.querySelector(".bb-pane-left").scrollTop = 0;
+  document.querySelectorAll(".bb-pane")[1].scrollTop = 0;
+}
+
+function selectOption(idx) {
+  const i = state.currentIndex;
+  // Remove from eliminated if selected
+  state.eliminated[i] = state.eliminated[i].filter(x => x !== idx);
+  state.answers[i] = idx;
+  renderQuestion();
+}
+
+function toggleElimMode() {
+  state.elimMode = !state.elimMode;
+  document.getElementById("elim-mode-btn").classList.toggle("active", state.elimMode);
+  document.getElementById("q-wrap").classList.toggle("elim-mode", state.elimMode);
+}
+
+function toggleEliminate(idx) {
+  const i = state.currentIndex;
+  const arr = state.eliminated[i];
+  if (arr.includes(idx)) {
+    state.eliminated[i] = arr.filter(x => x !== idx);
+  } else {
+    state.eliminated[i].push(idx);
+    if (state.answers[i] === idx) state.answers[i] = null;
+  }
+  renderQuestion();
+}
+
+function toggleFlag() {
+  const i = state.currentIndex;
+  state.flagged[i] = !state.flagged[i];
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (state.currentIndex > 0) {
+    state.currentIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (state.currentIndex < state.set.questions.length - 1) {
+    state.currentIndex++;
+    renderQuestion();
+  } else {
+    goToReviewScreen();
+  }
+}
+
+function jumpToQuestion(idx) {
+  state.currentIndex = idx;
+  showScreen("screen-exam");
+  renderQuestion();
+}
+
+/* Navigator Popover */
+function toggleNavigator(force) {
+  const pop = document.getElementById("nav-popover");
+  const show = typeof force === "boolean" ? force : pop.classList.contains("hidden");
+  pop.classList.toggle("hidden", !show);
+  if (show && state.set) {
+    renderGrid("popover-grid", true);
+  }
+}
+
+function renderGrid(elId, highlightCurrent) {
+  const el = document.getElementById(elId);
+  el.innerHTML = state.set.questions.map((_, i) => {
+    const cls = ["bb-grid-item"];
+    if (state.answers[i] !== null) cls.push("answered");
+    if (state.flagged[i]) cls.push("flagged");
+    if (highlightCurrent && i === state.currentIndex) cls.push("current");
+    return `<button class="${cls.join(" ")}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+/* Directions & Exit */
+function openDirections() { document.getElementById("directions-modal").classList.remove("hidden"); }
+function closeDirections() { document.getElementById("directions-modal").classList.add("hidden"); }
+
+function confirmQuit() {
+  if (confirm("Thoát bài thi hiện tại? Tiến trình chưa nộp sẽ không được lưu.")) {
+    goHome();
+  }
+}
+
+/* Review Screen */
+function goToReviewScreen() {
+  toggleNavigator(false);
+  renderGrid("review-grid", false);
+  const unanswered = state.answers.filter(a => a === null).length;
+  const flaggedCount = state.flagged.filter(Boolean).length;
+  const parts = [];
+  if (unanswered > 0) parts.push(`Bạn còn ${unanswered} câu chưa trả lời.`);
+  if (flaggedCount > 0) parts.push(`Bạn đã gắn cờ ${flaggedCount} câu để xem lại.`);
+  document.getElementById("review-warning").textContent = parts.join(" ");
+  showScreen("screen-review");
+}
+
+function returnToExam() {
+  showScreen("screen-exam");
+  renderQuestion();
+}
+
+/* =====================================================================
+   SUBMIT & SAVE (NO ANSWERS SHOWN TO STUDENTS)
+   ===================================================================== */
+function getStoredResults() {
+  try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function saveStoredResults(arr) {
+  localStorage.setItem(RESULTS_KEY, JSON.stringify(arr));
+}
+
+function getWebhookUrl() {
+  return (localStorage.getItem(WEBHOOK_KEY) || DEFAULT_WEBHOOK_URL || "").trim();
+}
+
+async function submitExam(autoSubmitted) {
+  if (state.submitted) return;
+  if (!autoSubmitted) {
+    const unanswered = state.answers.filter(a => a === null).length;
+    const msg = unanswered > 0
+      ? `Bạn còn ${unanswered} câu chưa chọn. Chắc chắn nộp bài?`
+      : "Bạn có chắc chắn muốn nộp bài ngay bây giờ?";
+    if (!confirm(msg)) return;
+  }
+
+  state.submitted = true;
+  clearInterval(state.timerInterval);
+
+  const key = decodeKey(state.set.key);
+  let score = 0;
+  for (let i = 0; i < key.length; i++) {
+    if (state.answers[i] === key[i]) score++;
+  }
+
+  const total = state.set.questions.length;
+  const timeUsedSec = Math.max(0, state.totalSeconds - Math.max(0, state.secondsLeft));
+  const percent = Math.round((score / total) * 100);
+
+  const record = {
+    id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    submittedAt: new Date().toLocaleString("vi-VN"),
+    isoTime: new Date().toISOString(),
+    studentName: state.studentName,
+    studentClass: state.studentClass,
+    setId: state.set.id,
+    score,
+    total,
+    percent,
+    timeUsedSec,
+    timeUsedText: formatTime(timeUsedSec),
+    autoSubmitted: !!autoSubmitted,
+    studentAnswers: state.answers.map(a => (a === null ? "-" : LETTERS[a]))
+  };
+
+  // Save locally
+  const list = getStoredResults();
+  list.unshift(record);
+  saveStoredResults(list);
+
+  // Display SCORE ONLY to student
+  document.getElementById("res-score").textContent = `${score}/${total}`;
+  document.getElementById("res-percent").textContent = `${percent}%`;
+  document.getElementById("res-name").textContent = record.studentName;
+  document.getElementById("res-class").textContent = record.studentClass;
+  document.getElementById("res-set").textContent = record.setId;
+  document.getElementById("res-time").textContent = record.timeUsedText + (autoSubmitted ? " (Hết giờ)" : "");
+
+  const syncEl = document.getElementById("res-sync-status");
+  const webhook = getWebhookUrl();
+  if (webhook) {
+    syncEl.textContent = "Đang đồng bộ kết quả lên hệ thống...";
+    try {
+      await fetch(webhook, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(record)
+      });
+      syncEl.textContent = "Kết quả đã được lưu và gửi tới Admin.";
+    } catch (err) {
+      syncEl.textContent = "Đã lưu trên máy (lỗi gửi online — hãy báo giáo viên nếu cần).";
+    }
+  } else {
+    syncEl.textContent = "Kết quả đã được lưu trên trình duyệt để Admin kiểm tra.";
+  }
+
+  showScreen("screen-result");
+}
+
+/* =====================================================================
+   ADMIN PORTAL
+   ===================================================================== */
+function getAdminPassword() {
+  return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PW;
+}
+
+function openAdminLogin() {
+  document.getElementById("admin-pw-input").value = "";
+  document.getElementById("admin-pw-error").textContent = "";
+  document.getElementById("admin-login-modal").classList.remove("hidden");
+  setTimeout(() => document.getElementById("admin-pw-input").focus(), 50);
+}
+
+function closeAdminLogin() {
+  document.getElementById("admin-login-modal").classList.add("hidden");
+}
+
+function verifyAdminLogin() {
+  const val = document.getElementById("admin-pw-input").value;
+  if (val === getAdminPassword()) {
+    closeAdminLogin();
+    document.getElementById("webhook-input").value = getWebhookUrl();
+    showScreen("screen-admin");
+    renderAdminTable();
+  } else {
+    document.getElementById("admin-pw-error").textContent = "Sai mật khẩu Admin!";
+  }
+}
+
+function getFilteredResults() {
+  const q = document.getElementById("admin-search").value.trim().toLowerCase();
+  const fSet = document.getElementById("admin-filter-set").value;
+  return getStoredResults().filter(r => {
+    const matchName = !q || (r.studentName || "").toLowerCase().includes(q) || (r.studentClass || "").toLowerCase().includes(q);
+    const matchSet = fSet === "all" || r.setId === fSet;
+    return matchName && matchSet;
+  });
+}
+
+function renderAdminTable() {
+  const list = getFilteredResults();
+  document.getElementById("stat-total").textContent = list.length;
+
+  if (list.length === 0) {
+    document.getElementById("stat-avg").textContent = "-";
+    document.getElementById("stat-max").textContent = "-";
+    document.getElementById("admin-tbody").innerHTML = `
+      <tr><td colspan="7" style="text-align:center;color:#64748b;padding:28px;">Chưa có bài nộp nào.</td></tr>
+    `;
+    return;
+  }
+
+  const avg = list.reduce((s, r) => s + Number(r.score || 0), 0) / list.length;
+  const max = Math.max(...list.map(r => Number(r.score || 0)));
+  document.getElementById("stat-avg").textContent = `${avg.toFixed(1)}/10`;
+  document.getElementById("stat-max").textContent = `${max}/10`;
+
+  document.getElementById("admin-tbody").innerHTML = list.map((r, idx) => {
+    const pct = r.percent ?? Math.round((r.score / r.total) * 100);
+    const cls = pct >= 80 ? "high" : pct < 50 ? "low" : "";
+    return `
+      <tr>
+        <td>${escapeHtml(r.submittedAt || "")}</td>
+        <td><strong>${escapeHtml(r.studentName || "")}</strong></td>
+        <td>${escapeHtml(r.studentClass || "-")}</td>
+        <td>${escapeHtml(r.setId || "")}</td>
+        <td><span class="badge-score ${cls}">${r.score}/${r.total} (${pct}%)</span></td>
+        <td>${escapeHtml(r.timeUsedText || "-")}${r.autoSubmitted ? " ⏰" : ""}</td>
+        <td><button class="btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="viewSubmissionDetail(${idx})">Xem</button></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function viewSubmissionDetail(filteredIdx) {
+  const r = getFilteredResults()[filteredIdx];
+  if (!r) return;
+  const setObj = SETS.find(s => s.id === r.setId);
+  const key = setObj ? decodeKey(setObj.key) : [];
+
+  document.getElementById("detail-title").textContent = `${r.studentName} — ${r.setId} (${r.score}/${r.total})`;
+  const rows = (r.studentAnswers || []).map((ans, i) => {
+    const correctLetter = key[i] !== undefined ? LETTERS[key[i]] : "?";
+    const ok = ans === correctLetter;
+    return `
+      <tr>
+        <td>Câu ${i + 1}</td>
+        <td><strong>${ans}</strong></td>
+        <td>${correctLetter}</td>
+        <td style="color:${ok ? "#166534" : "#991b1b"};font-weight:700;">${ok ? "Đúng" : "Sai"}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("detail-body").innerHTML = `
+    <p style="font-size:13px;color:#475569;margin-bottom:12px;">
+      Lớp: <strong>${escapeHtml(r.studentClass || "-")}</strong> · Nộp lúc: <strong>${escapeHtml(r.submittedAt)}</strong> · Thời gian làm: <strong>${escapeHtml(r.timeUsedText)}</strong>
+    </p>
+    <table>
+      <thead><tr><th>Câu</th><th>Học sinh chọn</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  document.getElementById("admin-detail-modal").classList.remove("hidden");
+}
+
+function exportCSV() {
+  const list = getFilteredResults();
+  if (list.length === 0) { alert("Không có dữ liệu để xuất."); return; }
+  const headers = ["Thời gian nộp", "Họ và tên", "Lớp", "Set", "Điểm", "Tổng câu", "%", "Thời gian làm", "Q1..Q10"];
+  const lines = [headers.join(",")];
+  list.forEach(r => {
+    const cols = [
+      r.submittedAt, r.studentName, r.studentClass, r.setId,
+      r.score, r.total, r.percent, r.timeUsedText, (r.studentAnswers || []).join(" ")
+    ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+    lines.push(cols.join(","));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `SAT_Results_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+function clearAllResults() {
+  if (confirm("Xóa toàn bộ kết quả đang lưu trong trình duyệt này?")) {
+    saveStoredResults([]);
+    renderAdminTable();
+  }
+}
+
+function saveWebhook() {
+  const url = document.getElementById("webhook-input").value.trim();
+  localStorage.setItem(WEBHOOK_KEY, url);
+  alert(url ? "Đã lưu URL Google Sheets Webhook!" : "Đã xóa Webhook URL (chỉ lưu local).");
+}
+
+async function syncFromWebhook() {
+  const url = getWebhookUrl();
+  if (!url) {
+    alert("Bạn chưa cài đặt URL Google Apps Script Webhook ở ô bên dưới.");
+    return;
+  }
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error("Invalid format");
+    // Merge by id
+    const local = getStoredResults();
+    const map = new Map();
+    [...data, ...local].forEach(item => { if (item && item.id) map.set(item.id, item); });
+    const merged = Array.from(map.values()).sort((a, b) => (b.isoTime || "").localeCompare(a.isoTime || ""));
+    saveStoredResults(merged);
+    renderAdminTable();
+    alert(`Đã đồng bộ ${data.length} bản ghi từ Google Sheet!`);
+  } catch (err) {
+    alert("Không thể tải dữ liệu từ Webhook. Hãy kiểm tra quyền truy cập Web App là 'Anyone' và có hàm doGet.");
+  }
+}
+
+/* Init */
+renderSetCards();
+</script>
+</body>
+</html>
