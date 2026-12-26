@@ -8,7 +8,6 @@
     :root {
       --bb-blue: #0077c8;
       --bb-blue-dark: #005b9e;
-      --bb-navy: #1f2937;
       --bb-border: #d1d5db;
       --bb-red: #c81e1e;
       --bb-green: #15803d;
@@ -17,733 +16,208 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--bb-sans);
-      color: #111827;
-      background: #f5f7fa;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
+    body { font-family: var(--bb-sans); color: #111827; background: #f5f7fa; min-height: 100vh; overflow-x: hidden; }
     .hidden { display: none !important; }
 
     .bb-dash-line {
-      height: 4px;
-      width: 100%;
+      height: 4px; width: 100%;
       background-image: repeating-linear-gradient(
         90deg,
-        #1e293b 0px, #1e293b 24px,
-        transparent 24px, transparent 30px,
-        #2563eb 30px, #2563eb 54px,
-        transparent 54px, transparent 60px,
-        #d97706 60px, #d97706 78px,
-        transparent 78px, transparent 84px,
-        #16a34a 84px, #16a34a 106px,
-        transparent 106px, transparent 112px
+        #1e293b 0px, #1e293b 24px, transparent 24px, transparent 30px,
+        #2563eb 30px, #2563eb 54px, transparent 54px, transparent 60px,
+        #d97706 60px, #d97706 78px, transparent 78px, transparent 84px,
+        #16a34a 84px, #16a34a 106px, transparent 106px, transparent 112px
       );
       opacity: 0.7;
     }
 
-    /* ========== HIGHLIGHT STYLES ========== */
-    mark.bb-hl {
-      padding: 0 2px;
-      border-radius: 3px;
-      cursor: pointer;
-      color: inherit;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+    /* ========== HIGHLIGHT & NOTE ========== */
+    mark.bb-hl { padding: 0 2px; border-radius: 3px; cursor: pointer; color: inherit; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     mark.hl-yellow { background: #fef08a; }
     mark.hl-blue { background: #bae6fd; }
     mark.hl-pink { background: #fbcfe8; }
-    mark.has-note {
-      border-bottom: 2px dotted #0f172a;
-    }
-    mark.has-note::after {
-      content: "📝";
-      font-size: 0.75em;
-      margin-left: 2px;
-      vertical-align: super;
-    }
+    mark.has-note { border-bottom: 2px dotted #0f172a; }
+    mark.has-note::after { content: "📝"; font-size: 0.75em; margin-left: 2px; vertical-align: super; }
 
-    /* Floating Highlight Toolbar */
     #hl-toolbar {
-      position: fixed;
-      z-index: 200;
-      background: #0f172a;
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
-      transform: translate(-50%, -100%);
+      position: fixed; z-index: 200; background: #0f172a; color: #fff;
+      padding: 6px 10px; border-radius: 999px; display: flex; align-items: center; gap: 7px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28); transform: translate(-50%, -100%);
     }
-    .hl-swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.65);
-      cursor: pointer;
-      transition: transform 0.12s;
-    }
-    .hl-swatch:hover { transform: scale(1.15); }
+    .hl-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); cursor: pointer; }
     .sw-yellow { background: #fef08a; }
     .sw-blue { background: #bae6fd; }
     .sw-pink { background: #fbcfe8; }
-    .hl-tb-btn {
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid #475569;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .hl-tb-btn:hover { background: #334155; }
+    .hl-tb-btn { background: #1e293b; color: #fff; border: 1px solid #475569; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .hl-tb-del { color: #fca5a5; border-color: #7f1d1d; }
 
-    /* Floating Note Popover */
     #note-popover {
-      position: fixed;
-      z-index: 210;
-      width: 290px;
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 16px 38px rgba(0,0,0,0.22);
+      position: fixed; z-index: 210; width: 290px; background: #fff; border: 1.5px solid #cbd5e1;
+      border-radius: 12px; padding: 12px; box-shadow: 0 16px 38px rgba(0,0,0,0.22);
     }
-    #note-popover-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    #note-textarea {
-      width: 100%;
-      height: 82px;
-      padding: 8px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: var(--bb-sans);
-      font-size: 13px;
-      resize: vertical;
-      outline: none;
-      margin-bottom: 8px;
-    }
-    #note-textarea:focus { border-color: var(--bb-blue); }
-    .note-pop-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
+    #note-popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+    #note-textarea { width: 100%; height: 82px; padding: 8px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-family: var(--bb-sans); font-size: 13px; resize: vertical; outline: none; margin-bottom: 8px; }
+    .note-pop-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 
-    /* ========== HOME SCREEN ========== */
-    #screen-home {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, #eff4fb 0%, #ffffff 45%);
-    }
+    /* ========== BUTTONS / HEADER ========== */
+    .home-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; border-bottom: 1px solid var(--bb-border); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #0f172a; }
+    .brand-badge { background: #111827; color: #fff; padding: 4px 9px; border-radius: 6px; font-size: 13px; letter-spacing: 0.5px; }
 
-    .home-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 28px;
-      background: #fff;
-      border-bottom: 1px solid var(--bb-border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 17px;
-      color: #0f172a;
-    }
-    .brand-badge {
-      background: #111827;
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1.5px solid #cbd5e1;
-      color: #334155;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .btn-ghost { background: transparent; border: 1.5px solid #cbd5e1; color: #334155; padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 13px; cursor: pointer; }
     .btn-ghost:hover { border-color: #111827; color: #111827; background: #f8fafc; }
-
-    .btn-primary {
-      background: var(--bb-blue);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    .btn-primary { background: var(--bb-blue); color: #fff; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-primary:hover { background: var(--bb-blue-dark); }
-
-    .btn-outline-blue {
-      background: #fff;
-      color: var(--bb-blue);
-      border: 1.5px solid var(--bb-blue);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    .btn-outline-blue { background: #fff; color: var(--bb-blue); border: 1.5px solid var(--bb-blue); padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-outline-blue:hover { background: #eff6ff; }
 
-    .home-container {
-      max-width: 960px;
-      width: 100%;
-      margin: 36px auto;
-      padding: 0 22px 60px;
-    }
-    .home-hero { text-align: center; margin-bottom: 28px; }
+    /* ========== HOME ========== */
+    #screen-home { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(180deg, #eff4fb 0%, #ffffff 45%); }
+    .home-container { max-width: 980px; width: 100%; margin: 34px auto; padding: 0 22px 60px; }
+    .home-hero { text-align: center; margin-bottom: 26px; }
     .home-hero h1 { font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
     .home-hero p { color: #475569; font-size: 15px; }
 
-    .student-form-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 26px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 14px;
-    }
+    .student-form-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; margin-bottom: 24px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04); display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
     .field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
-    .field input {
-      width: 100%;
-      padding: 10px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 15px;
-      outline: none;
-    }
-    .field input:focus { border-color: var(--bb-blue); }
+    .field input, .field textarea, .field select { width: 100%; padding: 10px 13px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; }
+    .field input:focus, .field textarea:focus { border-color: var(--bb-blue); }
 
-    .sets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .set-card {
-      background: #fff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s, border-color 0.15s;
-    }
+    .sets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+    .set-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, border-color 0.15s; }
     .set-card:hover { transform: translateY(-2px); border-color: var(--bb-blue); }
-    .set-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .set-card h3 { font-size: 20px; margin-bottom: 5px; }
+    .set-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; background: #e0f2fe; color: #0369a1; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .set-tag.new { background: #dcfce7; color: #166534; }
+    .set-card h3 { font-size: 18px; margin-bottom: 5px; line-height: 1.3; }
     .set-meta { font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5; }
 
-    /* ========== BLUEBOOK EXAM SCREEN ========== */
-    #screen-exam {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      background: #fff;
-      overflow: hidden;
-    }
-
-    .bb-topbar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 10px 26px;
-      background: #f0f4f8;
-      min-height: 62px;
-    }
-    .bb-section-info h2 { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
-    .bb-directions-btn {
-      background: none;
-      border: none;
-      color: #1f2937;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    /* ========== EXAM SCREEN ========== */
+    #screen-exam { display: flex; flex-direction: column; height: 100vh; background: #fff; overflow: hidden; }
+    .bb-topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 26px; background: #f0f4f8; min-height: 62px; }
+    .bb-section-info h2 { font-size: 15.5px; font-weight: 700; margin-bottom: 2px; }
+    .bb-directions-btn { background: none; border: none; color: #1f2937; font-size: 13px; font-weight: 600; cursor: pointer; }
     .bb-timer-box { display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .bb-timer-value { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .bb-timer-value.urgent { color: var(--bb-red); }
-    .bb-timer-toggle {
-      background: #e2e8f0;
-      border: 1px solid #94a3b8;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 11px;
-      cursor: pointer;
-    }
-    .bb-top-tools { display: flex; justify-content: flex-end; gap: 10px; }
-    .bb-tool-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: #1f2937;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .bb-tool-btn:hover { background: #e2e8f0; }
+    .bb-timer-toggle { background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 11px; cursor: pointer; }
+    .bb-top-tools { display: flex; justify-content: flex-end; }
+    .bb-tool-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
 
-    .bb-main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-    }
-    .bb-pane { overflow-y: auto; padding: 32px 42px; }
+    .bb-main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .bb-pane { overflow-y: auto; padding: 30px 40px; }
     .bb-pane-left { border-right: 3px solid #cbd5e1; }
+    .hl-hint { font-size: 12px; color: #475569; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 6px 10px; margin: 0 auto 14px; max-width: 620px; }
 
-    .hl-hint {
-      font-size: 12px;
-      color: #475569;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin: 0 auto 16px;
-      max-width: 620px;
-    }
+    .bb-passage { font-family: var(--bb-serif); font-size: 16.5px; line-height: 1.75; color: #111827; max-width: 620px; margin: 0 auto; }
+    .bb-passage p { margin-bottom: 12px; }
+    .bb-passage p:last-child { margin-bottom: 0; }
+    .bb-passage ul { margin-top: 10px; padding-left: 22px; }
+    .bb-passage li { margin-bottom: 8px; }
+    .bb-blank { display: inline-block; min-width: 66px; border-bottom: 1.8px solid #111827; height: 1em; vertical-align: baseline; margin: 0 2px; }
 
-    .bb-passage {
-      font-family: var(--bb-serif);
-      font-size: 17px;
-      line-height: 1.78;
-      color: #111827;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-    .bb-passage ul { margin-top: 12px; padding-left: 22px; }
-    .bb-passage li { margin-bottom: 9px; }
-    .bb-blank {
-      display: inline-block;
-      min-width: 66px;
-      border-bottom: 1.8px solid #111827;
-      height: 1em;
-      vertical-align: baseline;
-      margin: 0 2px;
-    }
-
-    .q-notes-panel {
-      max-width: 620px;
-      margin: 18px auto 0;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
-      font-size: 13px;
-    }
-    .q-note-chip {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 8px;
-      padding: 7px 10px;
-      margin-top: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      cursor: pointer;
-    }
+    .q-notes-panel { max-width: 620px; margin: 18px auto 0; border-top: 1px solid #e2e8f0; padding-top: 10px; font-size: 13px; }
+    .q-note-chip { background: #fefce8; border: 1px solid #fde047; border-radius: 8px; padding: 7px 10px; margin-top: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; cursor: pointer; }
 
     .bb-q-wrap { max-width: 600px; margin: 0 auto; }
-    .bb-q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f1f5f9;
-      border-bottom: 2px dashed #64748b;
-      padding-right: 10px;
-      margin-bottom: 16px;
-    }
+    .bb-q-header { display: flex; align-items: center; justify-content: space-between; background: #f1f5f9; border-bottom: 2px dashed #64748b; padding-right: 10px; margin-bottom: 16px; }
     .bb-q-left { display: flex; align-items: center; gap: 12px; }
-    .bb-q-num {
-      background: #1e293b;
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .bb-flag-btn {
-      background: none;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
-    }
+    .bb-q-num { background: #1e293b; color: #fff; font-weight: 700; font-size: 15px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+    .bb-flag-btn { background: none; border: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; }
     .bb-flag-btn.flagged { color: var(--bb-red); }
-    .bb-elim-toggle {
-      background: #fff;
-      border: 1.5px solid #334155;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      text-decoration: line-through;
-      cursor: pointer;
-    }
+    .bb-elim-toggle { background: #fff; border: 1.5px solid #334155; border-radius: 5px; font-size: 11px; font-weight: 800; padding: 2px 7px; text-decoration: line-through; cursor: pointer; }
     .bb-elim-toggle.active { background: #1e293b; color: #fff; }
 
-    .bb-q-prompt {
-      font-family: var(--bb-serif);
-      font-size: 17px;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
+    .bb-q-prompt { font-family: var(--bb-serif); font-size: 16.5px; line-height: 1.58; margin-bottom: 18px; }
+    .bb-q-prompt p { margin-bottom: 6px; }
     .bb-options { display: flex; flex-direction: column; gap: 11px; }
     .bb-opt-row { display: flex; align-items: center; gap: 8px; }
-    .bb-opt {
-      flex: 1;
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-      padding: 12px 15px;
-      border: 1.5px solid #475569;
-      border-radius: 9px;
-      background: #fff;
-      cursor: pointer;
-      text-align: left;
-      position: relative;
-    }
+    .bb-opt { flex: 1; display: flex; align-items: flex-start; gap: 13px; padding: 12px 15px; border: 1.5px solid #475569; border-radius: 9px; background: #fff; cursor: pointer; text-align: left; }
     .bb-opt:hover { background: #f8fafc; }
     .bb-opt.selected { border: 2.5px solid var(--bb-blue); background: #f0f9ff; padding: 11px 14px; }
     .bb-opt.eliminated { opacity: 0.45; }
     .bb-opt.eliminated .bb-opt-text { text-decoration: line-through; }
-    .bb-opt-letter {
-      flex-shrink: 0;
-      width: 27px;
-      height: 27px;
-      border-radius: 50%;
-      border: 1.5px solid #334155;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-    }
+    .bb-opt-letter { flex-shrink: 0; width: 27px; height: 27px; border-radius: 50%; border: 1.5px solid #334155; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
     .bb-opt.selected .bb-opt-letter { background: var(--bb-blue); border-color: var(--bb-blue); color: #fff; }
-    .bb-opt-text { font-family: var(--bb-serif); font-size: 16px; line-height: 1.48; }
+    .bb-opt-text { font-family: var(--bb-serif); font-size: 15.5px; line-height: 1.48; }
+    .bb-opt-text p { margin: 0; }
 
-    .bb-elim-btn {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid #64748b;
-      background: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: line-through;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
+    .bb-elim-btn { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #64748b; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: line-through; display: none; align-items: center; justify-content: center; }
     .elim-mode .bb-elim-btn { display: inline-flex; }
     .bb-elim-btn.active { background: #1e293b; color: #fff; text-decoration: none; }
 
-    .bb-bottombar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 10px 26px;
-      background: #f0f4f8;
-      min-height: 58px;
-    }
+    .bb-bottombar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 26px; background: #f0f4f8; min-height: 58px; }
     .bb-student-name { font-weight: 700; font-size: 14px; }
-    .bb-nav-pill {
-      background: #111827;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .bb-nav-pill { background: #111827; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .bb-bottom-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
-    .bb-popover {
-      position: fixed;
-      bottom: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 430px;
-      max-width: calc(100vw - 24px);
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
-      padding: 18px;
-      z-index: 60;
-    }
+    .bb-popover { position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%); width: 430px; max-width: calc(100vw - 24px); background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.22); padding: 18px; z-index: 60; }
     .bb-popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .bb-legend {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      border-top: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 7px 0;
-      margin-bottom: 14px;
-      font-size: 12px;
-    }
+    .bb-legend { display: flex; justify-content: center; gap: 16px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 7px 0; margin-bottom: 14px; font-size: 12px; }
     .legend-dot { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
     .dot-answered { background: var(--bb-blue); }
     .dot-unanswered { border: 1.5px dashed #334155; }
     .dot-review { background: var(--bb-red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
 
-    .bb-q-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 9px;
-      margin-bottom: 16px;
-    }
-    .bb-grid-item {
-      height: 36px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      color: var(--bb-blue);
-      border: 1.5px dashed #475569;
-    }
+    .bb-q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 16px; }
+    .bb-grid-item { height: 36px; border-radius: 4px; font-weight: 700; font-size: 14px; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; background: #fff; color: var(--bb-blue); border: 1.5px dashed #475569; }
     .bb-grid-item.answered { background: var(--bb-blue); color: #fff; border: 1.5px solid var(--bb-blue); }
     .bb-grid-item.current { outline: 2.5px solid #111827; outline-offset: 2px; }
-    .bb-grid-item.flagged::after {
-      content: "⚑";
-      position: absolute;
-      top: -8px;
-      right: -5px;
-      font-size: 13px;
-      color: var(--bb-red);
-      background: #fff;
-      border-radius: 50%;
-    }
+    .bb-grid-item.flagged::after { content: "⚑"; position: absolute; top: -8px; right: -5px; font-size: 13px; color: var(--bb-red); background: #fff; border-radius: 50%; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 18px;
-    }
-    .modal-box {
-      background: #fff;
-      border-radius: 12px;
-      max-width: 560px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+    .modal-box { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
     .modal-box h3 { font-size: 19px; margin-bottom: 10px; }
     .modal-box p { font-size: 14px; line-height: 1.6; color: #334155; margin-bottom: 12px; }
 
-    /* ========== REVIEW SCREEN ========== */
-    #screen-review { min-height: 100vh; display: flex; flex-direction: column; }
-    .review-card {
-      max-width: 660px;
-      width: calc(100% - 28px);
-      margin: 42px auto;
-      background: #fff;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      padding: 32px;
-      text-align: center;
-    }
+    /* ========== REVIEW & RESULT ========== */
+    #screen-review, #screen-result { min-height: 100vh; display: flex; flex-direction: column; }
+    .review-card { max-width: 660px; width: calc(100% - 28px); margin: 42px auto; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; padding: 32px; text-align: center; }
     .review-grid-wrap { border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 20px 0; }
-
-    /* ========== RESULT SCREEN (NO CORRECT ANSWERS / NO EXPLANATIONS) ========== */
-    #screen-result { min-height: 100vh; display: flex; flex-direction: column; background: #f5f7fa; }
-    .result-card {
-      max-width: 600px;
-      width: calc(100% - 28px);
-      margin: 36px auto 50px;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      padding: 34px 28px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
-    }
-    .score-ring {
-      width: 136px;
-      height: 136px;
-      border-radius: 50%;
-      margin: 18px auto;
-      background: #eff6ff;
-      border: 7px solid var(--bb-blue);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .score-big { font-size: 36px; font-weight: 800; line-height: 1; }
+    .result-card { max-width: 600px; width: calc(100% - 28px); margin: 36px auto 50px; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 32px 26px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+    .score-ring { width: 136px; height: 136px; border-radius: 50%; margin: 16px auto; background: #eff6ff; border: 7px solid var(--bb-blue); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .score-big { font-size: 34px; font-weight: 800; line-height: 1; }
     .score-sub { font-size: 13px; color: #475569; font-weight: 600; margin-top: 4px; }
-    .result-meta {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px;
-      margin: 16px 0;
-      text-align: left;
-      font-size: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 8px;
-      margin: 16px 0 20px;
-    }
-    .st-pill {
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
+    .result-meta { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px; margin: 14px 0; text-align: left; font-size: 13.5px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 14px 0 18px; }
+    .st-pill { padding: 7px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-align: center; }
     .st-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .st-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .st-blank { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .result-notice {
-      font-size: 12.5px;
-      color: #64748b;
-      background: #fefce8;
-      border: 1px solid #fde68a;
-      padding: 9px 12px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-    }
+    .result-notice { font-size: 12.5px; color: #64748b; background: #fefce8; border: 1px solid #fde68a; padding: 9px 12px; border-radius: 8px; margin-bottom: 18px; }
 
-    /* ========== ADMIN DASHBOARD ========== */
+    /* ========== ADMIN ========== */
     #screen-admin { min-height: 100vh; background: #f1f5f9; }
-    .admin-container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 60px; }
-    .admin-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; }
-    .stat-label { font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase; }
-    .stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .admin-container { max-width: 1240px; margin: 0 auto; padding: 20px 20px 60px; }
+    .admin-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .admin-tab { padding: 9px 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 13.5px; color: #334155; cursor: pointer; }
+    .admin-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    .admin-panel {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .admin-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px 18px; }
+    .stat-label { font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 25px; font-weight: 800; margin-top: 4px; }
+
+    .admin-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .admin-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .admin-filters input, .admin-filters select {
-      padding: 7px 11px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 13px;
-    }
+    .admin-filters input, .admin-filters select { padding: 7px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
     .admin-table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid #e2e8f0; }
+    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
     th { background: #f8fafc; font-size: 11.5px; text-transform: uppercase; color: #475569; font-weight: 700; }
-    .badge-score {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-      background: #e0f2fe;
-      color: #0369a1;
-    }
+    .badge-score { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; background: #e0f2fe; color: #0369a1; }
     .badge-score.high { background: #dcfce7; color: #166534; }
     .badge-score.low { background: #fee2e2; color: #991b1b; }
-
-    .sync-status {
-      font-size: 12.5px;
-      color: #475569;
-      margin-bottom: 10px;
-    }
+    .import-grid { display: grid; grid-template-columns: 1fr 1fr 150px; gap: 12px; margin-bottom: 12px; }
+    .preview-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 13px; color: #166534; }
+    .ai-exp-html p { margin-bottom: 5px; }
+    .ai-exp-html p:last-child { margin-bottom: 0; }
 
     @media (max-width: 900px) {
       .bb-main { grid-template-columns: 1fr; overflow-y: auto; }
       .bb-pane-left { border-right: none; border-bottom: 3px solid #cbd5e1; overflow-y: visible; }
       .bb-pane { padding: 20px 16px; overflow-y: visible; }
-      .student-form-card { grid-template-columns: 1fr; }
+      .student-form-card, .import-grid { grid-template-columns: 1fr; }
       .bb-topbar, .bb-bottombar { padding: 10px 12px; }
     }
   </style>
@@ -778,6 +252,7 @@
       </div>
     </div>
 
+    <div id="sets-loading-note" style="font-size:12.5px;color:#64748b;margin-bottom:10px;" class="hidden">⏳ Đang tải thêm bài tập mới...</div>
     <div class="sets-grid" id="sets-grid"></div>
     <p style="text-align:center;margin-top:28px;font-size:13.5px;color:#64748b;">
       Practice tests by <strong style="color:#0f172a;">Tutor tlinh</strong>
@@ -789,7 +264,7 @@
 <div id="screen-exam" class="hidden">
   <header class="bb-topbar">
     <div class="bb-section-info">
-      <h2 id="exam-title">Section 1: Reading and Writing — Set 1</h2>
+      <h2 id="exam-title">Section 1: Reading and Writing</h2>
       <button class="bb-directions-btn" onclick="openDirections()">Directions ▾</button>
     </div>
     <div class="bb-timer-box">
@@ -797,16 +272,14 @@
       <button class="bb-timer-toggle" id="timer-toggle-btn" onclick="toggleTimerVisibility()">Hide</button>
     </div>
     <div class="bb-top-tools">
-      <button class="bb-tool-btn" onclick="confirmQuit()">
-        <span style="font-size:15px">✕</span><span>Exit</span>
-      </button>
+      <button class="bb-tool-btn" onclick="confirmQuit()"><span style="font-size:15px">✕</span><span>Exit</span></button>
     </div>
   </header>
   <div class="bb-dash-line"></div>
 
   <main class="bb-main">
     <section class="bb-pane bb-pane-left">
-      <div class="hl-hint">💡 <strong>Mẹo:</strong> Bôi đen đoạn văn để tô màu <strong>Highlight</strong> hoặc bấm <strong>Add Note</strong> ghi chú. Bấm vào chỗ đã tô để xem/sửa/xóa.</div>
+      <div class="hl-hint">💡 <strong>Mẹo:</strong> Bôi đen đoạn văn để tô màu <strong>Highlight</strong> hoặc bấm <strong>+ Add Note</strong> ghi chú. Bấm vào chỗ đã tô để xem/sửa/xóa.</div>
       <div class="bb-passage" id="q-passage"></div>
       <div class="q-notes-panel hidden" id="q-notes-panel">
         <strong style="font-size:12px;color:#475569;">📝 Ghi chú của bạn ở câu này:</strong>
@@ -847,7 +320,7 @@
   </footer>
 </div>
 
-<!-- Floating Highlight Toolbar -->
+<!-- Highlight Toolbar -->
 <div id="hl-toolbar" class="hidden">
   <button class="hl-swatch sw-yellow" title="Vàng" onclick="applyHighlight('hl-yellow', false)"></button>
   <button class="hl-swatch sw-blue" title="Xanh dương nhạt" onclick="applyHighlight('hl-blue', false)"></button>
@@ -856,7 +329,7 @@
   <button class="hl-tb-btn hl-tb-del hidden" id="hl-tb-remove" onclick="removeActiveHighlight()">Xóa</button>
 </div>
 
-<!-- Floating Note Editor Popover -->
+<!-- Note Popover -->
 <div id="note-popover" class="hidden">
   <div id="note-popover-head">
     <span>📝 Ghi chú cho đoạn đã chọn</span>
@@ -880,7 +353,7 @@
 <!-- Navigator Popover -->
 <div class="bb-popover hidden" id="nav-popover">
   <div class="bb-popover-head">
-    <h3 id="popover-title">Set 1 Questions</h3>
+    <h3 id="popover-title">Questions</h3>
     <button style="border:none;background:none;font-size:18px;cursor:pointer;" onclick="toggleNavigator(false)">✕</button>
   </div>
   <div class="bb-legend">
@@ -889,21 +362,19 @@
     <span><span class="legend-dot dot-review"></span>For Review</span>
   </div>
   <div class="bb-q-grid" id="popover-grid"></div>
-  <div style="text-align:center;">
-    <button class="btn-outline-blue" onclick="goToReviewScreen()">Xem lại &amp; Nộp bài</button>
-  </div>
+  <div style="text-align:center;"><button class="btn-outline-blue" onclick="goToReviewScreen()">Xem lại &amp; Nộp bài</button></div>
 </div>
 
 <!-- Directions Modal -->
 <div class="modal-backdrop hidden" id="directions-modal" onclick="if(event.target===this) closeDirections()">
   <div class="modal-box">
     <h3>Section Directions</h3>
-    <p>Read each passage and question carefully, and choose the single best answer. You can select any text in the passage to <strong>highlight</strong> in yellow, blue, or pink, or attach a <strong>note</strong>. Use <strong>ABC</strong> to cross out options and <strong>Mark for Review</strong> to flag questions.</p>
+    <p>Read each passage and question carefully, and choose the single best answer. Select any text in the passage to <strong>highlight</strong> (yellow, blue, or pink) or add a <strong>note</strong>. Use <strong>ABC</strong> to cross out choices and <strong>Mark for Review</strong> to flag questions.</p>
     <div style="text-align:right;"><button class="btn-primary" onclick="closeDirections()">Close</button></div>
   </div>
 </div>
 
-<!-- ==================== 3. REVIEW SCREEN ==================== -->
+<!-- ==================== 3. REVIEW ==================== -->
 <div id="screen-review" class="hidden">
   <header class="bb-topbar">
     <div class="bb-section-info"><h2 id="review-title">Review</h2></div>
@@ -930,7 +401,7 @@
   </div>
 </div>
 
-<!-- ==================== 4. STUDENT RESULT SCREEN (NO CORRECT ANSWERS / NO EXPLANATIONS) ==================== -->
+<!-- ==================== 4. STUDENT RESULT ==================== -->
 <div id="screen-result" class="hidden">
   <header class="home-header">
     <div class="brand">
@@ -943,25 +414,18 @@
   <div class="result-card">
     <h1 style="font-size:24px;margin-bottom:4px;">Đã nộp bài thành công!</h1>
     <p style="color:#64748b;font-size:13.5px;" id="res-sync-status">Đang lưu bài làm...</p>
-
     <div class="score-ring">
       <div class="score-big" id="res-score">0 / 10</div>
       <div class="score-sub" id="res-percent">0%</div>
     </div>
-
     <div class="result-meta">
       <div><strong>Học sinh:</strong> <span id="res-name"></span></div>
       <div><strong>Lớp:</strong> <span id="res-class"></span></div>
       <div><strong>Bài thi:</strong> <span id="res-set"></span></div>
       <div><strong>Thời gian:</strong> <span id="res-time"></span></div>
     </div>
-
     <div class="status-grid" id="res-status-grid"></div>
-
-    <div class="result-notice">
-      Hệ thống chỉ hiển thị số câu đúng và trạng thái từng câu (ẩn đáp án đúng &amp; giải thích).
-    </div>
-
+    <div class="result-notice">Hệ thống chỉ hiển thị số câu đúng và trạng thái từng câu (ẩn đáp án đúng &amp; giải thích).</div>
     <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
       <button class="btn-primary" onclick="exportCurrentStudentPDF()">🖨 In / Xuất PDF bài làm</button>
       <button class="btn-outline-blue" onclick="goHome()">Về trang chọn Set</button>
@@ -974,7 +438,7 @@
 <div class="modal-backdrop hidden" id="admin-login-modal" onclick="if(event.target===this) closeAdminLogin()">
   <div class="modal-box" style="max-width:390px;">
     <h3>Admin / Giáo viên</h3>
-    <p>Nhập mật khẩu để xem bài nộp, đáp án đúng &amp; giải thích chi tiết.</p>
+    <p>Nhập mật khẩu để xem bài nộp, giải thích &amp; đăng bài tập mới.</p>
     <div class="field" style="margin-bottom:12px;">
       <input type="password" id="admin-pw-input" placeholder="Mật khẩu Admin" onkeydown="if(event.key==='Enter') verifyAdminLogin()" />
     </div>
@@ -991,7 +455,7 @@
   <header class="home-header">
     <div class="brand">
       <span class="brand-badge">ADMIN</span>
-      <span>Chấm bài &amp; Giải thích · <strong>Tutor tlinh</strong></span>
+      <span>Quản lý · <strong>Tutor tlinh</strong></span>
     </div>
     <div style="display:flex;gap:8px;">
       <button class="btn-ghost" onclick="exportCSV()">Export CSV</button>
@@ -1001,56 +465,112 @@
   <div class="bb-dash-line"></div>
 
   <div class="admin-container">
-    <div class="admin-stats">
-      <div class="stat-card"><div class="stat-label">Tổng bài nộp</div><div class="stat-val" id="stat-total">0</div></div>
-      <div class="stat-card"><div class="stat-label">Điểm trung bình</div><div class="stat-val" id="stat-avg">-</div></div>
-      <div class="stat-card"><div class="stat-label">Điểm cao nhất</div><div class="stat-val" id="stat-max">-</div></div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" id="tab-btn-subs" onclick="switchAdminTab('subs')">📋 Bài nộp học sinh</button>
+      <button class="admin-tab" id="tab-btn-sets" onclick="switchAdminTab('sets')">➕ Quản lý đề thi (Đăng JSON)</button>
     </div>
 
-    <div class="admin-panel">
-      <div class="sync-status" id="admin-sync-status">Đang kiểm tra dữ liệu...</div>
-      <div class="admin-toolbar">
-        <div class="admin-filters">
-          <input type="text" id="admin-search" placeholder="Tìm tên học sinh..." oninput="renderAdminTable()" />
-          <select id="admin-filter-set" onchange="renderAdminTable()">
-            <option value="all">Tất cả Set</option>
-            <option value="Set 1">Set 1</option>
-            <option value="Set 2">Set 2</option>
-            <option value="Set 3">Set 3</option>
-            <option value="Set 4">Set 4</option>
-            <option value="Set 5">Set 5</option>
-          </select>
+    <!-- TAB A: SUBMISSIONS -->
+    <div id="admin-tab-subs">
+      <div class="admin-stats">
+        <div class="stat-card"><div class="stat-label">Tổng bài nộp</div><div class="stat-val" id="stat-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">Tỉ lệ đúng TB</div><div class="stat-val" id="stat-avg">-</div></div>
+        <div class="stat-card"><div class="stat-label">Điểm cao nhất</div><div class="stat-val" id="stat-max">-</div></div>
+      </div>
+
+      <div class="admin-panel">
+        <div id="admin-sync-status" style="font-size:12.5px;color:#475569;margin-bottom:10px;">Đang kiểm tra dữ liệu...</div>
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input type="text" id="admin-search" placeholder="Tìm tên học sinh..." oninput="renderAdminTable()" />
+            <select id="admin-filter-set" onchange="renderAdminTable()">
+              <option value="all">Tất cả bài thi</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-ghost" onclick="syncFromWebhook(false)">↻ Làm mới</button>
+            <button class="btn-ghost" style="color:var(--bb-red);border-color:#fca5a5;" onclick="clearAllResults()">Xóa cache máy</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-ghost" onclick="syncFromWebhook(false)">↻ Làm mới từ hệ thống</button>
-          <button class="btn-ghost" style="color:var(--bb-red);border-color:#fca5a5;" onclick="clearAllResults()">Xóa cache máy</button>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian nộp</th><th>Họ và tên</th><th>Lớp</th><th>Bài thi</th>
+                <th>Điểm</th><th>TG làm</th><th>Câu sai</th><th>Xem / PDF</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB B: MANAGE SETS / IMPORT JSON -->
+    <div id="admin-tab-sets" class="hidden">
+      <div class="admin-panel">
+        <h3 style="font-size:17px;margin-bottom:6px;">➕ Đăng bài tập mới từ JSON</h3>
+        <p style="font-size:13px;color:#475569;margin-bottom:14px;">
+          Chọn file <strong>.json</strong> hoặc dán trực tiếp nội dung JSON (đúng format <code>examName</code>, <code>questions</code>, <code>content</code>, <code>answerLabel</code>, <code>correctAnswer</code>, <code>answers</code>, <code>aiExplanation</code>). Đăng xong học sinh F5 web là thấy ngay!
+        </p>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="json-file-input">Tải file .json từ máy (tùy chọn):</label>
+          <input type="file" id="json-file-input" accept=".json,application/json" onchange="handleJsonFileUpload(event)" />
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="json-paste-input">Hoặc dán nội dung JSON vào đây:</label>
+          <textarea id="json-paste-input" rows="8" placeholder='{"examName": "...", "questions": [ ... ]}' oninput="previewImportedJson()"></textarea>
+        </div>
+
+        <div class="import-grid">
+          <div class="field">
+            <label for="import-title">Tên bài hiển thị cho HS *</label>
+            <input type="text" id="import-title" placeholder="Tự lấy từ examName..." />
+          </div>
+          <div class="field">
+            <label for="import-subtitle">Mô tả ngắn (tùy chọn)</label>
+            <input type="text" id="import-subtitle" placeholder="VD: Buổi 6 · Cross-Text Connections" />
+          </div>
+          <div class="field">
+            <label for="import-time">Số phút</label>
+            <input type="number" id="import-time" min="1" max="180" value="10" />
+          </div>
+        </div>
+
+        <div id="import-preview" class="preview-box hidden"></div>
+        <div id="import-error" style="color:var(--bb-red);font-size:13px;font-weight:600;margin-bottom:10px;"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-primary" id="btn-publish-set" onclick="publishImportedSet()">🚀 Đăng đề lên web</button>
+          <button class="btn-ghost" onclick="resetImportForm()">Xóa ô nhập</button>
+          <span id="publish-status" style="font-size:13px;color:#334155;"></span>
         </div>
       </div>
 
-      <div class="admin-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Thời gian nộp</th>
-              <th>Họ và tên</th>
-              <th>Lớp</th>
-              <th>Set</th>
-              <th>Điểm</th>
-              <th>TG làm</th>
-              <th>Câu sai</th>
-              <th>Xem / Xuất PDF (iPad)</th>
-            </tr>
-          </thead>
-          <tbody id="admin-tbody"></tbody>
-        </table>
+      <div class="admin-panel">
+        <div class="admin-toolbar">
+          <h3 style="font-size:16px;">Danh sách đề đã đăng online (từ tab <code>DeThi</code>)</h3>
+          <button class="btn-ghost" onclick="loadRemoteSets(true)">↻ Tải lại danh sách đề</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tên bài</th><th>Mô tả</th><th>Số câu</th><th>Phút</th><th>Trạng thái</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="remote-sets-tbody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:#64748b;margin-top:10px;">* 5 Set mặc định (Set 1 → Set 5) luôn có sẵn trong file web.</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Admin Detail Modal (shows WRONG answers, CORRECT answers & DETAILED EXPLANATIONS) -->
+<!-- Admin Detail Modal -->
 <div class="modal-backdrop hidden" id="admin-detail-modal" onclick="if(event.target===this) document.getElementById('admin-detail-modal').classList.add('hidden')">
-  <div class="modal-box" style="max-width:760px;max-height:88vh;overflow-y:auto;">
+  <div class="modal-box" style="max-width:780px;max-height:88vh;overflow-y:auto;">
     <h3 id="detail-title">Chi tiết bài làm</h3>
     <div id="detail-body"></div>
     <div style="text-align:right;margin-top:14px;">
@@ -1061,7 +581,7 @@
 
 <script>
 /* =====================================================================
-   CẤU HÌNH (ĐÃ GẮN SẴN LINK GOOGLE APPS SCRIPT CỦA BẠN)
+   CẤU HÌNH
    ===================================================================== */
 const TIME_LIMIT_MINUTES = 12;
 const DEFAULT_ADMIN_PW = "admin123"; // <-- Đổi mật khẩu Admin của bạn ở đây
@@ -1069,6 +589,7 @@ const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxY8LOWC2rG
 
 const ADMIN_PASS_KEY = "sat_bb_admin_pw";
 const RESULTS_KEY = "sat_bb_results_v2";
+const REMOTE_SETS_CACHE_KEY = "sat_bb_remote_sets_v1";
 const LETTERS = ["A", "B", "C", "D"];
 const B = '<span class="bb-blank"></span>';
 const DEFAULT_PROMPT = "Which choice completes the text with the most logical and precise word, phrase, or punctuation?";
@@ -1081,495 +602,192 @@ function encodeKey(arr) {
   const raw = arr.map((v, idx) => String.fromCharCode(v ^ (0x5a + idx))).join("");
   return btoa(raw);
 }
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+function sanitizeBasicHtml(html) {
+  return String(html || "")
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/\son\w+="[^"]*"/gi, "")
+    .replace(/\son\w+='[^']*'/gi, "");
+}
 
 /* =====================================================================
-   DATA: 5 SETS x 10 QUESTIONS = 50 QUESTIONS + GIẢI THÍCH CHO ADMIN
+   5 SET MẶC ĐỊNH (50 CÂU)
    ===================================================================== */
-const SETS = [
+const BUILT_IN_SETS = [
   {
-    id: "Set 1",
-    title: "Set 1",
-    subtitle: "Transitions, Punctuation, Grammar & Synthesis",
-    timeMinutes: TIME_LIMIT_MINUTES,
-    key: "",
+    id: "Set 1", title: "Set 1", subtitle: "Transitions, Punctuation, Grammar & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
-      {
-        passage: `While ancient cities are often imagined to have been more sustainable than modern ones, the tension between urban life and the environment has deep roots. ${B} the development of the ancient city of Akko six thousand years ago transformed dense coastal forests into a dry, shrubby grassland.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["However,", "Hence,", "Furthermore,", "For example,"]
-      },
-      {
-        passage: `In the eyes of the colonial British administration, Samuel Adams was an outlaw. ${B} he often behaved like one: he erased his fingerprints, refused to copy his letters, and destroyed piles of his papers to prevent them from falling into enemy hands.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Specifically,", "Indeed,", "Nevertheless,", "On the other hand,"]
-      },
-      {
-        passage: `Because the wild ancestors of modern felines never lived in social groups, cats are genetically predisposed to be independent. ${B} during the domestication process, they developed the ability to form social relationships with other members of their species as well as with people.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Moreover,", "Accordingly,", "For instance,", "Still,"]
-      },
-      {
-        passage: `Recent research suggests that short-term training in self-regulation—the ability to manage attention, emotion, and impulses, as well as to persevere in achieving ${B} have long-term effects for children. A recent study found that children who participated in a single unit on self-regulation were still experiencing positive effects more than three years later.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["goals, can", "goals can", "goals—can", "goals can:"]
-      },
-      {
-        passage: `In the winter of 1885, archaeologists in Greece discovered a unique assembly of figures. Buried in 480 BC, they had been spared 2,500 years of vandalism. Researchers were astonished—not only because of the importance of the works, but also because of the excellent preservation of ${B} original surface paint.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["their", "its", "his or her", "one’s"]
-      },
-      {
-        passage: `While bees can survive in the dark, they prefer to be in the sunlight. The shaded interiors of woodlands are therefore considered a poor habitat for bees. New research shows that many types of bees are active high above the ${B} suggests wild bees are just as happy in treetops as they are among the flowers at ground level.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "trees, however; a discovery that",
-          "trees, however, a discovery that",
-          "trees, however, a discovery, that",
-          "trees, however, this discovery"
-        ]
-      },
-      {
-        passage: `Adult height is primarily determined by the information encoded in people’s DNA. These correlations are not exact, however. Traditionally, the role of genetics in the process of growth from tiny infant to adults ${B} a complex and poorly understood area of human biology.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["are", "have been", "has been", "having been"]
-      },
-      {
-        passage: `John F. Kennedy was the first U.S. president to hold televised press conferences, and he used the new medium of television to great effect. ${B} his humor, charm, and wit allowed him to connect with his audiences.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "A natural in front of the camera,",
-          "As a natural in front of the camera,",
-          "Kennedy was a natural in front of the camera,",
-          "Kennedy was a natural in front of the camera, and"
-        ]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>Game shows became an important part of American popular culture in the 1950s.</li><li>Viewership of high-stakes games such as <em>The $64,000 Question</em> quickly increased.</li><li>In 1959, many of the higher stakes game shows were found to be rigged.</li><li>Daytime game shows were played for low stakes, but in the evening, contestants could win thousands of dollars.</li><li>By the early 1960s, viewership had declined significantly.</li></ul>`,
-        prompt: "The student wants to emphasize the rapid rise and fall of game shows’ popularity. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "During some game shows, contestants competed against each other for enormous sums of money.",
-          "As a result of scandals involving game shows in the late 1950s, viewers began to lose interest in these programs.",
-          "Although game shows attracted a large following in the first few years after they were created, viewership decreased dramatically only a decade later.",
-          "In the mid-twentieth century, game shows reflected the American public’s growing reliance on television for entertainment."
-        ]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>The carbohydrates in honey can quickly be converted to energy.</li><li>Ancient Greeks and Egyptians used honey in ointments for skin and eye problems.</li><li>The medical device company Derma Sciences sells honey-coated bandages.</li><li>Honey does not cause blood sugar to spike the way other types of sweeteners do.</li><li>Today, raw honey is used to reduce seasonal allergies.</li></ul>`,
-        prompt: "The student wants to emphasize honey’s medicinal properties. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "Unlike other types of sweeteners, honey allows a person’s blood sugar to remain stable rather than rising sharply.",
-          "Honey was commonly used as a sweetener in ancient times, before the cultivation of sugarcane began.",
-          "Honey contains carbohydrates that can provide a quick boost of energy.",
-          "For thousands of years, people have used honey to treat skin problems and relieve allergy symptoms."
-        ]
-      }
+      { passage: `While ancient cities are often imagined to have been more sustainable than modern ones, the tension between urban life and the environment has deep roots. ${B} the development of the ancient city of Akko six thousand years ago transformed dense coastal forests into a dry, shrubby grassland.`, prompt: "Which choice completes the text with the most logical transition?", options: ["However,", "Hence,", "Furthermore,", "For example,"] },
+      { passage: `In the eyes of the colonial British administration, Samuel Adams was an outlaw. ${B} he often behaved like one: he erased his fingerprints, refused to copy his letters, and destroyed piles of his papers to prevent them from falling into enemy hands.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Specifically,", "Indeed,", "Nevertheless,", "On the other hand,"] },
+      { passage: `Because the wild ancestors of modern felines never lived in social groups, cats are genetically predisposed to be independent. ${B} during the domestication process, they developed the ability to form social relationships with other members of their species as well as with people.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Moreover,", "Accordingly,", "For instance,", "Still,"] },
+      { passage: `Recent research suggests that short-term training in self-regulation—the ability to manage attention, emotion, and impulses, as well as to persevere in achieving ${B} have long-term effects for children. A recent study found that children who participated in a single unit on self-regulation were still experiencing positive effects more than three years later.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["goals, can", "goals can", "goals—can", "goals can:"] },
+      { passage: `In the winter of 1885, archaeologists in Greece discovered a unique assembly of figures. Buried in 480 BC, they had been spared 2,500 years of vandalism. Researchers were astonished—not only because of the importance of the works, but also because of the excellent preservation of ${B} original surface paint.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["their", "its", "his or her", "one’s"] },
+      { passage: `While bees can survive in the dark, they prefer to be in the sunlight. The shaded interiors of woodlands are therefore considered a poor habitat for bees. New research shows that many types of bees are active high above the ${B} suggests wild bees are just as happy in treetops as they are among the flowers at ground level.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["trees, however; a discovery that", "trees, however, a discovery that", "trees, however, a discovery, that", "trees, however, this discovery"] },
+      { passage: `Adult height is primarily determined by the information encoded in people’s DNA. These correlations are not exact, however. Traditionally, the role of genetics in the process of growth from tiny infant to adults ${B} a complex and poorly understood area of human biology.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["are", "have been", "has been", "having been"] },
+      { passage: `John F. Kennedy was the first U.S. president to hold televised press conferences, and he used the new medium of television to great effect. ${B} his humor, charm, and wit allowed him to connect with his audiences.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["A natural in front of the camera,", "As a natural in front of the camera,", "Kennedy was a natural in front of the camera,", "Kennedy was a natural in front of the camera, and"] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>Game shows became an important part of American popular culture in the 1950s.</li><li>Viewership of high-stakes games such as <em>The $64,000 Question</em> quickly increased.</li><li>In 1959, many of the higher stakes game shows were found to be rigged.</li><li>Daytime game shows were played for low stakes, but in the evening, contestants could win thousands of dollars.</li><li>By the early 1960s, viewership had declined significantly.</li></ul>`, prompt: "The student wants to emphasize the rapid rise and fall of game shows’ popularity. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["During some game shows, contestants competed against each other for enormous sums of money.", "As a result of scandals involving game shows in the late 1950s, viewers began to lose interest in these programs.", "Although game shows attracted a large following in the first few years after they were created, viewership decreased dramatically only a decade later.", "In the mid-twentieth century, game shows reflected the American public’s growing reliance on television for entertainment."] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>The carbohydrates in honey can quickly be converted to energy.</li><li>Ancient Greeks and Egyptians used honey in ointments for skin and eye problems.</li><li>The medical device company Derma Sciences sells honey-coated bandages.</li><li>Honey does not cause blood sugar to spike the way other types of sweeteners do.</li><li>Today, raw honey is used to reduce seasonal allergies.</li></ul>`, prompt: "The student wants to emphasize honey’s medicinal properties. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["Unlike other types of sweeteners, honey allows a person’s blood sugar to remain stable rather than rising sharply.", "Honey was commonly used as a sweetener in ancient times, before the cultivation of sugarcane began.", "Honey contains carbohydrates that can provide a quick boost of energy.", "For thousands of years, people have used honey to treat skin problems and relieve allergy symptoms."] }
+    ],
+    explanations: [
+      "Câu 2 nêu ví dụ cụ thể (thành phố cổ Akko) minh họa cho nhận định chung ở câu 1 → 'For example,'.",
+      "'Indeed,' nhấn mạnh và củng cố nhận định trước đó: người Anh coi ông là tội phạm và quả thực ông hành xử như vậy.",
+      "Tương phản giữa tổ tiên mèo sống độc lập và quá trình thuần hóa giúp chúng hình thành quan hệ xã hội → 'Still,'.",
+      "Cần dấu gạch ngang dài (—) để đóng cụm giải thích mở đầu bằng 'self-regulation—'.",
+      "Tính từ sở hữu số nhiều 'their' quy chiếu về 'the works' / 'figures'.",
+      "Cụm đồng vị 'a discovery that suggests...' bổ nghĩa cho mệnh đề trước; không dùng ';' và không đặt ',' giữa 'discovery' và 'that'.",
+      "Chủ ngữ chính là 'the role' (số ít) → 'has been'.",
+      "A/B mắc lỗi dangling modifier; C là comma splice; D nối đúng 2 mệnh đề độc lập bằng ', and'.",
+      "Nhấn mạnh cả sự tăng nhanh lẫn giảm mạnh độ phổ biến của game show chỉ trong 1 thập kỷ.",
+      "Nhấn mạnh công dụng y học của mật ong (trị vấn đề da và giảm dị ứng)."
     ]
   },
   {
-    id: "Set 2",
-    title: "Set 2",
-    subtitle: "Transitions, Boundaries, Subject-Verb & Synthesis",
-    timeMinutes: TIME_LIMIT_MINUTES,
-    key: "",
+    id: "Set 2", title: "Set 2", subtitle: "Transitions, Boundaries, Subject-Verb & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
-      {
-        passage: `Magnesium, phosphorous, and zinc, which the human body requires to carry out its basic functions, cannot be produced internally. ${B} people must obtain them from food and drink.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Therefore,", "Nevertheless,", "Subsequently,", "To illustrate,"]
-      },
-      {
-        passage: `While much of mathematics research focuses on developing proofs for conjectures, it is often impossible to check that a hypothesis is true in all cases. Mathematician Melanie Wood uses statistics to verify these hypotheses. ${B} she develops probabilistic models for natural numbers and integers to see how they behave on average.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["However,", "Consequently,", "Meanwhile,", "Specifically,"]
-      },
-      {
-        passage: `The consumption of glucose activates a specific circuit notifying a person’s brain that sugar is present in the body. Calorie-free artificial sweeteners, ${B} do not have this effect, a fact that likely explains why many people find diet soft drinks less satisfying than regular ones.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["moreover,", "therefore,", "in contrast,", "for instance,"]
-      },
-      {
-        passage: `Since the early nineteenth century, doomsayers have gloomily predicted that increasing populations would exhaust their food ${B} shortages would result in catastrophic famines. Yet the world currently produces enough food to feed 10 billion people, and there are only seven billion of us.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "supplies in only a few decades, they claimed",
-          "supplies, in only a few decades they claimed",
-          "supplies. In only a few decades, they claimed,",
-          "supplies, in only a few decades, they claimed:"
-        ]
-      },
-      {
-        passage: `Indo-European languages are the first language of more than 3 billion people in Europe, across northern India, as far east as Siberia, and in North and South America. Beginning almost 500 years ago, scholars began to notice similarities between languages such as ${B} it became clear that hundreds of such languages were connected by common root words.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "Sanskrit and Latin as the field of linguistics matured,",
-          "Sanskrit and Latin, as the field of linguistics matured",
-          "Sanskrit and Latin. As the field of linguistics matured,",
-          "Sanskrit and Latin as the field of linguistics matured"
-        ]
-      },
-      {
-        passage: `Unlike the binary bits used in standard computers, qubits can exist in multiple states at a time and have much greater processing capacity. However, they require specific conditions to exhibit quantum behavior and are challenging to harness. Synthetic ${B} has corrected this problem by creating qubits from the electron spin of molecules with a central metallic atom.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "chemist Danna Freedman,",
-          "chemist, Danna Freedman,",
-          "chemist, Danna Freedman",
-          "chemist Danna Freedman"
-        ]
-      },
-      {
-        passage: `It is a well-established fact that exercise can help people lose weight and avoid gaining it. However, identifying the cellular mechanisms that underlie this process ${B} difficult because so many cells and tissues are involved.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["have proven", "has proven", "are proving", "is proven"]
-      },
-      {
-        passage: `The algorithms developed by computer scientist Stephanie Gil address such key questions as how robots share information and how each robot enacts an algorithm so that ${B} actions are coherent within a group. Her goal is to enable the machines to achieve shared goals more efficiently and accurately.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["its", "their", "they’re", "our"]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>Gumbo is a heavily seasoned vegetable stew that sometimes includes meat and shellfish.</li><li>Its name comes from a West African word for okra, even though that vegetable is not always used.</li><li>Shrimp and crawfish were introduced by members of the Choctaw tribe.</li><li>Gumbo was most likely invented in the 1700s; the first written references to it appeared in the 19th century.</li><li>Spanish, Caribbean and German dishes have also influenced gumbo.</li></ul>`,
-        prompt: "The student wants to indicate the diverse origins of gumbo. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "Named after a West African word for okra, gumbo combines elements of Spanish, Caribbean, German, and Native American cuisine.",
-          "Although gumbo was probably invented during the 1700s, it was not mentioned in writing until the following century.",
-          "Despite the origins of its name, gumbo does not always include okra.",
-          "Some versions of gumbo contain meat and shellfish, whereas others contain only vegetables."
-        ]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>The ATLAS program uses the Large Hadron Collider (LHC) to obtain precise measurements about the formation of the universe.</li><li>The LHC is five stories tall, weighs 7,000 tons, and has more than 1,500 miles of cable.</li><li>More than 5,000 researchers are involved.</li><li>Monica Dunford is the coordinator for research on the Standard Model in physics.</li><li>Silvia Franchini oversees data collection for the project.</li></ul>`,
-        prompt: "The student wants to introduce the scope and purpose of the ATLAS program. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "The ATLAS experiment was officially funded in 1995; additional countries, universities, and laboratories joined in subsequent years.",
-          "Researchers from dozens of institutions on nearly every continent participate in research at ATLAS.",
-          "The ATLAS program employs thousands of researchers who use complex tools to investigate the origins of the universe.",
-          "As part of the ATLAS program, Monica Dunford coordinates research on the Standard Model, while Silvia Franchini oversees data collection."
-        ]
-      }
+      { passage: `Magnesium, phosphorous, and zinc, which the human body requires to carry out its basic functions, cannot be produced internally. ${B} people must obtain them from food and drink.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Therefore,", "Nevertheless,", "Subsequently,", "To illustrate,"] },
+      { passage: `While much of mathematics research focuses on developing proofs for conjectures, it is often impossible to check that a hypothesis is true in all cases. Mathematician Melanie Wood uses statistics to verify these hypotheses. ${B} she develops probabilistic models for natural numbers and integers to see how they behave on average.`, prompt: "Which choice completes the text with the most logical transition?", options: ["However,", "Consequently,", "Meanwhile,", "Specifically,"] },
+      { passage: `The consumption of glucose activates a specific circuit notifying a person’s brain that sugar is present in the body. Calorie-free artificial sweeteners, ${B} do not have this effect, a fact that likely explains why many people find diet soft drinks less satisfying than regular ones.`, prompt: "Which choice completes the text with the most logical transition?", options: ["moreover,", "therefore,", "in contrast,", "for instance,"] },
+      { passage: `Since the early nineteenth century, doomsayers have gloomily predicted that increasing populations would exhaust their food ${B} shortages would result in catastrophic famines. Yet the world currently produces enough food to feed 10 billion people, and there are only seven billion of us.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["supplies in only a few decades, they claimed", "supplies, in only a few decades they claimed", "supplies. In only a few decades, they claimed,", "supplies, in only a few decades, they claimed:"] },
+      { passage: `Indo-European languages are the first language of more than 3 billion people in Europe, across northern India, as far east as Siberia, and in North and South America. Beginning almost 500 years ago, scholars began to notice similarities between languages such as ${B} it became clear that hundreds of such languages were connected by common root words.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["Sanskrit and Latin as the field of linguistics matured,", "Sanskrit and Latin, as the field of linguistics matured", "Sanskrit and Latin. As the field of linguistics matured,", "Sanskrit and Latin as the field of linguistics matured"] },
+      { passage: `Unlike the binary bits used in standard computers, qubits can exist in multiple states at a time and have much greater processing capacity. However, they require specific conditions to exhibit quantum behavior and are challenging to harness. Synthetic ${B} has corrected this problem by creating qubits from the electron spin of molecules with a central metallic atom.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["chemist Danna Freedman,", "chemist, Danna Freedman,", "chemist, Danna Freedman", "chemist Danna Freedman"] },
+      { passage: `It is a well-established fact that exercise can help people lose weight and avoid gaining it. However, identifying the cellular mechanisms that underlie this process ${B} difficult because so many cells and tissues are involved.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["have proven", "has proven", "are proving", "is proven"] },
+      { passage: `The algorithms developed by computer scientist Stephanie Gil address such key questions as how robots share information and how each robot enacts an algorithm so that ${B} actions are coherent within a group. Her goal is to enable the machines to achieve shared goals more efficiently and accurately.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["its", "their", "they’re", "our"] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>Gumbo is a heavily seasoned vegetable stew that sometimes includes meat and shellfish.</li><li>Its name comes from a West African word for okra, even though that vegetable is not always used.</li><li>Shrimp and crawfish were introduced by members of the Choctaw tribe.</li><li>Gumbo was most likely invented in the 1700s; the first written references to it appeared in the 19th century.</li><li>Spanish, Caribbean and German dishes have also influenced gumbo.</li></ul>`, prompt: "The student wants to indicate the diverse origins of gumbo. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["Named after a West African word for okra, gumbo combines elements of Spanish, Caribbean, German, and Native American cuisine.", "Although gumbo was probably invented during the 1700s, it was not mentioned in writing until the following century.", "Despite the origins of its name, gumbo does not always include okra.", "Some versions of gumbo contain meat and shellfish, whereas others contain only vegetables."] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>The ATLAS program uses the Large Hadron Collider (LHC) to obtain precise measurements about the formation of the universe.</li><li>The LHC is five stories tall, weighs 7,000 tons, and has more than 1,500 miles of cable.</li><li>More than 5,000 researchers are involved.</li><li>Monica Dunford is the coordinator for research on the Standard Model in physics.</li><li>Silvia Franchini oversees data collection for the project.</li></ul>`, prompt: "The student wants to introduce the scope and purpose of the ATLAS program. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["The ATLAS experiment was officially funded in 1995; additional countries, universities, and laboratories joined in subsequent years.", "Researchers from dozens of institutions on nearly every continent participate in research at ATLAS.", "The ATLAS program employs thousands of researchers who use complex tools to investigate the origins of the universe.", "As part of the ATLAS program, Monica Dunford coordinates research on the Standard Model, while Silvia Franchini oversees data collection."] }
+    ],
+    explanations: [
+      "Quan hệ nhân quả: cơ thể không tự sản xuất được → 'Therefore,'.",
+      "'Specifically,' cụ thể hóa cách Melanie Wood dùng thống kê.",
+      "Tương phản giữa glucose và chất tạo ngọt nhân tạo → 'in contrast,'.",
+      "Hai câu độc lập cần tách bằng dấu chấm '.' sau 'supplies'.",
+      "Hai mệnh đề độc lập cần tách bằng dấu chấm '.' sau 'Latin'.",
+      "Không đặt dấu phẩy giữa chức danh + tên riêng và chủ ngữ + động từ.",
+      "Chủ ngữ 'identifying...' là danh động từ số ít → 'has proven'.",
+      "Quy chiếu về 'each robot' (số ít) → 'its'.",
+      "Làm nổi bật nguồn gốc đa dạng của gumbo.",
+      "Kết hợp cả quy mô (thousands of researchers, complex tools) lẫn mục đích (origins of the universe)."
     ]
   },
   {
-    id: "Set 3",
-    title: "Set 3",
-    subtitle: "Transitions, Pronouns, Agreement & Synthesis",
-    timeMinutes: TIME_LIMIT_MINUTES,
-    key: "",
+    id: "Set 3", title: "Set 3", subtitle: "Transitions, Pronouns, Agreement & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
-      {
-        passage: `Most organisms that carry out photosynthesis are able to produce food directly from carbon dioxide and water using energy from light. However, not all organisms use carbon dioxide as a source of carbon atoms for this process. ${B} photoheterotrophs use organic compounds rather than carbon dioxide as a source of carbon.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["For instance,", "Meanwhile,", "Furthermore,", "Nevertheless,"]
-      },
-      {
-        passage: `By the beginning of the 20th century, the sonnet had become an antiquated poetic style. Claude McKay, however, found it an ideal medium to convey his ideas. Many modernists criticized his use of the form. ${B} he persevered and created a significant number of sonnets.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Moreover,", "Likewise,", "Indeed,", "Nevertheless,"]
-      },
-      {
-        passage: `The “songs” of blue whales usually register at between 15 and 20 hertz—a nearly inaudible rumble on the edge of what the human ear can perceive. One blue whale in the Pacific has produced vocalizations registering more than 50 hertz, ${B} a finding so unusual that some researchers have suggested the animal is actually a hybrid species.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["therefore,", "moreover,", "however,", "for example,"]
-      },
-      {
-        passage: `Growing nutritious, protein-dense microalgae in seawater-fed aquaculture systems—particularly in the southern hemisphere—could help increase food production by more than 50%. ${B} researchers estimate that over the next three decades, an additional 10 million people might be fed.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Still,", "In fact,", "Therefore,", "Subsequently,"]
-      },
-      {
-        passage: `Many daily decisions are motivated by basic needs, such as earning a living or satisfying ${B} decision-making is a complex process that can be influenced by both internal and external conditions. Factors ranging from the weather to the presence of other individuals to one’s level of motivation can all play a role.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["hunger, however,", "hunger. However,", "hunger, however;", "hunger however"]
-      },
-      {
-        passage: `Jane and Maria Porter, who wove fascinating tales out of accounts drawn from history books, are often credited with the invention of the historical novel. ${B} certainly the first to achieve critical acclaim with best-selling novels such as Jane’s <em>Thaddeus of Warsaw</em> (1803), Maria’s <em>The Hungarian Brothers</em> (1807) and Jane’s <em>The Scottish Chiefs</em> (1810)—books whose protagonists included a mix of real figures and invented characters.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["She was", "They were", "This was", "Some were"]
-      },
-      {
-        passage: `Oscar Howe enrolled in the Sante Fe Studio School in his late teens, learning the flat style of painting taught there. Although the school encouraged students to create the kinds of stylized art he would later rail ${B} Howe worked successfully in this style for many years, gradually loosening its constraints to pursue his own creative interests.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["against,", "against", "against—", "against, but"]
-      },
-      {
-        passage: `Spiders produce the strongest silks but are too aggressive to be farmed. The second-best alternative involves incorporating spider DNA into silkworms—traditionally an expensive and time-consuming process. Scientists at Tianjin University have demonstrated, however, that when the silk naturally produced by ${B} its sticky outer layer removed, it can be made almost twice as strong as spider silk.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["silkworms, has", "silkworms has", "silkworms have", "silkworms, have"]
-      },
-      {
-        passage: `The world’s largest bristlecone pine, the Patriarch Tree, is located in Patriarch Grove, California, whose splendid remoteness and moonscape appearance ${B} the landscape a surreal atmosphere. Bristlecone pines and limber pines dot the landscape with a background view of the Great Basin in Nevada.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["has given", "would give", "gives", "give"]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>Cai Lun, director of the Imperial Workshop in China, is generally credited with having created paper in 105 CE.</li><li>According to a legend that developed centuries later, he was inspired by a nest of paper wasps.</li><li>He soaked and pressed plant fibers until they lay flat.</li><li>In 2006, archaeologists discovered plant-based specimens with Chinese characters dating to 8 CE.</li><li>This suggests that paper was made in China before Cai Lun’s time.</li></ul>`,
-        prompt: "The student wants to point out that Cai Lun was not the true inventor of paper to an audience unfamiliar with him. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "While legend held that Cai Lun was responsible for making the first real paper in 105 C.E., that myth did not develop until hundreds of years later.",
-          "Twenty-first century findings suggest that paper production actually began in China as early as 8 C.E. rather than in 105 C.E. as was previous believed.",
-          "Although the invention of paper is often attributed to Cai Lun, a court official during the Han Dynasty, his main innovation was to soak and press plant fibers until they were flat enough to be written on.",
-          "Cai Lun, a Han Dynasty court official, was said to have been inspired to create paper after examining a nest of paper wasps."
-        ]
-      }
+      { passage: `Most organisms that carry out photosynthesis are able to produce food directly from carbon dioxide and water using energy from light. However, not all organisms use carbon dioxide as a source of carbon atoms for this process. ${B} photoheterotrophs use organic compounds rather than carbon dioxide as a source of carbon.`, prompt: "Which choice completes the text with the most logical transition?", options: ["For instance,", "Meanwhile,", "Furthermore,", "Nevertheless,"] },
+      { passage: `By the beginning of the 20th century, the sonnet had become an antiquated poetic style. Claude McKay, however, found it an ideal medium to convey his ideas. Many modernists criticized his use of the form. ${B} he persevered and created a significant number of sonnets.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Moreover,", "Likewise,", "Indeed,", "Nevertheless,"] },
+      { passage: `The “songs” of blue whales usually register at between 15 and 20 hertz—a nearly inaudible rumble on the edge of what the human ear can perceive. One blue whale in the Pacific has produced vocalizations registering more than 50 hertz, ${B} a finding so unusual that some researchers have suggested the animal is actually a hybrid species.`, prompt: "Which choice completes the text with the most logical transition?", options: ["therefore,", "moreover,", "however,", "for example,"] },
+      { passage: `Growing nutritious, protein-dense microalgae in seawater-fed aquaculture systems—particularly in the southern hemisphere—could help increase food production by more than 50%. ${B} researchers estimate that over the next three decades, an additional 10 million people might be fed.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Still,", "In fact,", "Therefore,", "Subsequently,"] },
+      { passage: `Many daily decisions are motivated by basic needs, such as earning a living or satisfying ${B} decision-making is a complex process that can be influenced by both internal and external conditions. Factors ranging from the weather to the presence of other individuals to one’s level of motivation can all play a role.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["hunger, however,", "hunger. However,", "hunger, however;", "hunger however"] },
+      { passage: `Jane and Maria Porter, who wove fascinating tales out of accounts drawn from history books, are often credited with the invention of the historical novel. ${B} certainly the first to achieve critical acclaim with best-selling novels such as Jane’s <em>Thaddeus of Warsaw</em> (1803), Maria’s <em>The Hungarian Brothers</em> (1807) and Jane’s <em>The Scottish Chiefs</em> (1810)—books whose protagonists included a mix of real figures and invented characters.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["She was", "They were", "This was", "Some were"] },
+      { passage: `Oscar Howe enrolled in the Sante Fe Studio School in his late teens, learning the flat style of painting taught there. Although the school encouraged students to create the kinds of stylized art he would later rail ${B} Howe worked successfully in this style for many years, gradually loosening its constraints to pursue his own creative interests.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["against,", "against", "against—", "against, but"] },
+      { passage: `Spiders produce the strongest silks but are too aggressive to be farmed. The second-best alternative involves incorporating spider DNA into silkworms—traditionally an expensive and time-consuming process. Scientists at Tianjin University have demonstrated, however, that when the silk naturally produced by ${B} its sticky outer layer removed, it can be made almost twice as strong as spider silk.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["silkworms, has", "silkworms has", "silkworms have", "silkworms, have"] },
+      { passage: `The world’s largest bristlecone pine, the Patriarch Tree, is located in Patriarch Grove, California, whose splendid remoteness and moonscape appearance ${B} the landscape a surreal atmosphere. Bristlecone pines and limber pines dot the landscape with a background view of the Great Basin in Nevada.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["has given", "would give", "gives", "give"] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>Cai Lun, director of the Imperial Workshop in China, is generally credited with having created paper in 105 CE.</li><li>According to a legend that developed centuries later, he was inspired by a nest of paper wasps.</li><li>He soaked and pressed plant fibers until they lay flat.</li><li>In 2006, archaeologists discovered plant-based specimens with Chinese characters dating to 8 CE.</li><li>This suggests that paper was made in China before Cai Lun’s time.</li></ul>`, prompt: "The student wants to point out that Cai Lun was not the true inventor of paper to an audience unfamiliar with him. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["While legend held that Cai Lun was responsible for making the first real paper in 105 C.E., that myth did not develop until hundreds of years later.", "Twenty-first century findings suggest that paper production actually began in China as early as 8 C.E. rather than in 105 C.E. as was previous believed.", "Although the invention of paper is often attributed to Cai Lun, a court official during the Han Dynasty, his main innovation was to soak and press plant fibers until they were flat enough to be written on.", "Cai Lun, a Han Dynasty court official, was said to have been inspired to create paper after examining a nest of paper wasps."] }
+    ],
+    explanations: [
+      "'For instance,' nêu ví dụ cụ thể (photoheterotrophs).",
+      "'Nevertheless,' chỉ sự tương phản: bị chỉ trích nhưng vẫn kiên trì.",
+      "'however,' đối lập 15–20 Hz với >50 Hz.",
+      "'Therefore,' nhân quả: tăng sản lượng → nuôi thêm 10 triệu người.",
+      "Hai câu độc lập cần tách bằng '.' trước 'However,'.",
+      "Chủ ngữ 'Jane and Maria Porter' số nhiều → 'They were'.",
+      "Mệnh đề 'Although ...' cần 1 dấu phẩy trước mệnh đề chính, không thêm 'but'.",
+      "Chủ ngữ 'the silk' số ít; không tách dấu phẩy sau 'silkworms' → 'has'.",
+      "Chủ ngữ ghép số nhiều → 'give'.",
+      "Giới thiệu Cai Lun và chỉ rõ đóng góp chính chỉ là cải tiến ngâm/ép sợi."
     ]
   },
   {
-    id: "Set 4",
-    title: "Set 4",
-    subtitle: "Transitions, Punctuation, Modifiers & Synthesis",
-    timeMinutes: TIME_LIMIT_MINUTES,
-    key: "",
+    id: "Set 4", title: "Set 4", subtitle: "Transitions, Punctuation, Modifiers & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
-      {
-        passage: `One criticism that is commonly leveled against remote work is that employees, who work from home, have difficulty controlling the boundary between their personal and professional lives. ${B} in a recent survey, remote workers reported a fairly good fit—5.3 on a 7-point scale—between their work and non-work lives.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Therefore,", "Similarly,", "However,", "Moreover,"]
-      },
-      {
-        passage: `As a college student at Mt. Holyoke, the playwright Suzanne-Lori Parks was steered toward writing plays rather than fiction because of her penchant for drama. ${B} she had a tendency to act out all the characters’ voices when she read her short stories aloud in class.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["As such,", "Specifically,", "In addition,", "Consequently,"]
-      },
-      {
-        passage: `Until recently, the period of rapid cooling that occurred between 7.6 and 5.4 million years ago was attributed to carbon dioxide being drawn from the Earth’s atmosphere by the weathering of the Himalayas. Barbara Clementz and Mark Carrapa propose a different contributing ${B} a major increase in volcanism in the Andes around 7 million years ago.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["factor, however", "factor; however,", "factor however,", "factor, however:"]
-      },
-      {
-        passage: `Many odors are formed by volatile compounds that disintegrate ${B} so widely that they can no longer be detected by a person’s nose. As a result, smells tend to linger in the air for no more than a few seconds.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["easily, they disperse", "easily dispersing", "easily; dispersing", "easily, dispersing"]
-      },
-      {
-        passage: `Temperate rainforest is a scientifically recognized habitat, one that is scarcer globally than tropical rainforest. According to ecologists, a “rainforest” is defined as land that receives more than 55 inches of precipitation each year, with rain spread across summer and winter months. Temperate rainforest is cool but not ${B} temperatures average 60 degrees or lower.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["cold in July", "cold, in July", "cold. In July,", "cold in July,"]
-      },
-      {
-        passage: `In recent years, neuroscientists have begun to gain insight into some of the underlying mechanisms of breathing. In the late 1980s, researchers identified a group of brainstem neurons responsible for regulating ${B} has served as a launching pad for studies into how the brain integrates breathing with other behaviors.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "respiration, that discovery",
-          "respiration that discovery",
-          "respiration, a discovery, that",
-          "respiration—a discovery that"
-        ]
-      },
-      {
-        passage: `Totem poles, which are typically created out of red cedar, were traditionally built to mark a family’s lineage and validate its rights and privileges. The poles would not necessarily tell a story so much as ${B} would serve to document stories and histories familiar to community members or particular family or clan members.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["it", "they", "these", "some"]
-      },
-      {
-        passage: `Nicknamed Iron Riders, the Buffalo Soldiers volunteer bicycle corps departed from Fort Missoula, Montana, on June 14, 1897, embarking on a 1,900-mile journey to St. Louis. During their 41-day journey, which made headlines around the United States, ${B} snow, sleet, hail, heavy rain, and oppressive heat.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "more than 50 miles per day were traveled by the cyclists, who alternately endured",
-          "more than 50 miles per day were traveled by the cyclists, they alternately endured",
-          "the cyclists traveled more than 50 miles per day, and alternately enduring",
-          "the cyclists traveled more than 50 miles per day, alternately enduring"
-        ]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>Chain mail armor was invented before the Middle Ages.</li><li>It covered only the chest, so early medieval knights also wore a helmet and carried a shield.</li><li>At the end of the 13th century, near the end of the Middle Ages, the first plate armor was created.</li><li>Knights quickly began using it to cover their entire bodies.</li><li>In highly stratified medieval society, armor served as a status symbol.</li></ul>`,
-        prompt: "The student wants to present a difference in the type of armor used by early and later knights. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "Both chain mail armor, which was used in the early Middle Ages, and plate armor, which was used later, covered the wearer’s chest.",
-          "The armor used by knights in the late Middle Ages consisted of solid plates, which covered the wearer’s full body.",
-          "Whereas early medieval knights wore armor that left them partially exposed, knights in the late 13th century used plate armor, which offered full protection.",
-          "In the late thirteenth century, knights began to wear plate armor that covered the wearer from head to toe."
-        ]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>The “colossal heads” are the most famous artworks produced by the Olmecs, the first Mesoamerican civilization (1200 BCE – 400 CE).</li><li>Scholars theorize that the heads depicted Olmec rulers.</li><li>They were carved from boulders weighing between 6 and almost 50 tons.</li><li>Each one wears a headdress whose meaning is unclear.</li><li>The monument at Takalik Abaj in Guatemala is the only sculpture outside the Olmec heartland.</li></ul>`,
-        prompt: "The student wants to emphasize the mystery surrounding the sculptures. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "The faces, which scholars believe may represent Olmec rulers, sit below headdresses of unknown significance.",
-          "Only one of the heads is located outside the Olmec heartland.",
-          "While all of the heads are immense, they do vary in size: the smallest weigh six tons, whereas the largest ones weigh 50.",
-          "The Olmecs, who created the first civilization in Mesoamerica, carved a series of enormous stone heads."
-        ]
-      }
+      { passage: `One criticism that is commonly leveled against remote work is that employees, who work from home, have difficulty controlling the boundary between their personal and professional lives. ${B} in a recent survey, remote workers reported a fairly good fit—5.3 on a 7-point scale—between their work and non-work lives.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Therefore,", "Similarly,", "However,", "Moreover,"] },
+      { passage: `As a college student at Mt. Holyoke, the playwright Suzanne-Lori Parks was steered toward writing plays rather than fiction because of her penchant for drama. ${B} she had a tendency to act out all the characters’ voices when she read her short stories aloud in class.`, prompt: "Which choice completes the text with the most logical transition?", options: ["As such,", "Specifically,", "In addition,", "Consequently,"] },
+      { passage: `Until recently, the period of rapid cooling that occurred between 7.6 and 5.4 million years ago was attributed to carbon dioxide being drawn from the Earth’s atmosphere by the weathering of the Himalayas. Barbara Clementz and Mark Carrapa propose a different contributing ${B} a major increase in volcanism in the Andes around 7 million years ago.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["factor, however", "factor; however,", "factor however,", "factor, however:"] },
+      { passage: `Many odors are formed by volatile compounds that disintegrate ${B} so widely that they can no longer be detected by a person’s nose. As a result, smells tend to linger in the air for no more than a few seconds.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["easily, they disperse", "easily dispersing", "easily; dispersing", "easily, dispersing"] },
+      { passage: `Temperate rainforest is a scientifically recognized habitat, one that is scarcer globally than tropical rainforest. According to ecologists, a “rainforest” is defined as land that receives more than 55 inches of precipitation each year, with rain spread across summer and winter months. Temperate rainforest is cool but not ${B} temperatures average 60 degrees or lower.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["cold in July", "cold, in July", "cold. In July,", "cold in July,"] },
+      { passage: `In recent years, neuroscientists have begun to gain insight into some of the underlying mechanisms of breathing. In the late 1980s, researchers identified a group of brainstem neurons responsible for regulating ${B} has served as a launching pad for studies into how the brain integrates breathing with other behaviors.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["respiration, that discovery", "respiration that discovery", "respiration, a discovery, that", "respiration—a discovery that"] },
+      { passage: `Totem poles, which are typically created out of red cedar, were traditionally built to mark a family’s lineage and validate its rights and privileges. The poles would not necessarily tell a story so much as ${B} would serve to document stories and histories familiar to community members or particular family or clan members.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["it", "they", "these", "some"] },
+      { passage: `Nicknamed Iron Riders, the Buffalo Soldiers volunteer bicycle corps departed from Fort Missoula, Montana, on June 14, 1897, embarking on a 1,900-mile journey to St. Louis. During their 41-day journey, which made headlines around the United States, ${B} snow, sleet, hail, heavy rain, and oppressive heat.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["more than 50 miles per day were traveled by the cyclists, who alternately endured", "more than 50 miles per day were traveled by the cyclists, they alternately endured", "the cyclists traveled more than 50 miles per day, and alternately enduring", "the cyclists traveled more than 50 miles per day, alternately enduring"] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>Chain mail armor was invented before the Middle Ages.</li><li>It covered only the chest, so early medieval knights also wore a helmet and carried a shield.</li><li>At the end of the 13th century, near the end of the Middle Ages, the first plate armor was created.</li><li>Knights quickly began using it to cover their entire bodies.</li><li>In highly stratified medieval society, armor served as a status symbol.</li></ul>`, prompt: "The student wants to present a difference in the type of armor used by early and later knights. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["Both chain mail armor, which was used in the early Middle Ages, and plate armor, which was used later, covered the wearer’s chest.", "The armor used by knights in the late Middle Ages consisted of solid plates, which covered the wearer’s full body.", "Whereas early medieval knights wore armor that left them partially exposed, knights in the late 13th century used plate armor, which offered full protection.", "In the late thirteenth century, knights began to wear plate armor that covered the wearer from head to toe."] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>The “colossal heads” are the most famous artworks produced by the Olmecs, the first Mesoamerican civilization (1200 BCE – 400 CE).</li><li>Scholars theorize that the heads depicted Olmec rulers.</li><li>They were carved from boulders weighing between 6 and almost 50 tons.</li><li>Each one wears a headdress whose meaning is unclear.</li><li>The monument at Takalik Abaj in Guatemala is the only sculpture outside the Olmec heartland.</li></ul>`, prompt: "The student wants to emphasize the mystery surrounding the sculptures. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["The faces, which scholars believe may represent Olmec rulers, sit below headdresses of unknown significance.", "Only one of the heads is located outside the Olmec heartland.", "While all of the heads are immense, they do vary in size: the smallest weigh six tons, whereas the largest ones weigh 50.", "The Olmecs, who created the first civilization in Mesoamerica, carved a series of enormous stone heads."] }
+    ],
+    explanations: [
+      "'However,' tương phản giữa lời chỉ trích và khảo sát tích cực.",
+      "'Specifically,' nêu ví dụ cụ thể về 'penchant for drama'.",
+      "Dấu ':' giới thiệu nhân tố khác là gì.",
+      "Dấu ',' đúng trước cụm phân từ 'dispersing...'.",
+      "Hai câu độc lập cần tách bằng '.' sau 'cold'.",
+      "Dấu '—' nối cụm đồng vị chú thích rõ nghĩa.",
+      "Quy chiếu về 'The poles' số nhiều → 'they'.",
+      "Cần chủ ngữ chủ động 'the cyclists' khớp với 'their 41-day journey'.",
+      "Nêu rõ khác biệt giữa giáp sớm (che ngực) và giáp tấm (toàn thân).",
+      "Nhấn mạnh sự bí ẩn qua 'may represent' và 'unknown significance'."
     ]
   },
   {
-    id: "Set 5",
-    title: "Set 5",
-    subtitle: "Transitions, Punctuation, Parallelism & Synthesis",
-    timeMinutes: TIME_LIMIT_MINUTES,
-    key: "",
+    id: "Set 5", title: "Set 5", subtitle: "Transitions, Punctuation, Parallelism & Synthesis",
+    timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
-      {
-        passage: `Advocates of space exploration often hope for a fully developed space economy driven by widespread demand. ${B} a path toward this future remains unclear. Space tourism, zero-gravity manufacturing, and asteroid mining all show promise, but none of them is commercially viable yet.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Indeed,", "Consequently,", "However,", "Furthermore,"]
-      },
-      {
-        passage: `The Triassic reptile <em>Scleromochlus</em> measured only about seven inches long. Its bones were light and delicate, preventing them from being physically removed from rock without damage. ${B} paleontologist Davide Foffa and his colleagues took CT scans of <em>Scleromochlus</em> fossils still embedded in the ground in order to obtain a detailed look at the animal’s skeleton.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Nevertheless,", "To illustrate,", "Besides,", "Thus,"]
-      },
-      {
-        passage: `One of the indirect effects of globalization has been the creation of global cities, which have a tendency to form megacities and megaregions. This type of growth exerts immense pressure on cities; ${B} it also increases the competition among them.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["however,", "moreover,", "for instance,", "still,"]
-      },
-      {
-        passage: `Predictions that electronic books would replace physical ones entirely appear to have been premature. ${B} sales of printed books have actually overtaken sales of electronic ones in some genres. While easy access to online platforms satisfies consumers’ demand for instant content, print offers reader a tactile experience they cannot obtain from screens.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["In fact,", "Nevertheless,", "Similarly,", "On the other hand,"]
-      },
-      {
-        passage: `While researching a topic, a student has taken the following notes:<ul><li>Jacob Lawrence was a mural painter.</li><li>His vibrant patterns and simplified, angular figures created powerful, direct images.</li><li>His most famous work is the <em>Migration Series</em> (1940-41): 60 panels depicting African Americans’ migration from the rural south to northern cities after World War I.</li><li>Half the panels are in the Museum of Modern Art; the others are in the Phillips Collection.</li><li>In 1954-56, he produced <em>Struggle</em>, a 30-panel series focusing on neglected aspects of American history from 1775-1815.</li></ul>`,
-        prompt: "The student wants to emphasize the large scale of Jacob Lawrence’s work. Which choice most effectively uses relevant information from the notes to achieve this goal?",
-        options: [
-          "Lawrence’s <em>Struggle</em> series contained only half as many panels as the <em>Migration</em> series.",
-          "Lawrence’s murals, which consist of series of panels, feature bold and angular designs.",
-          "In the 1940s and 1950s, Lawrence created projects consisting of dozens of panels to show a wide range of historical events.",
-          "Lawrence’s <em>Migration Series</em>, his best-known work, is divided between the Museum of Modern Art and the Phillips Collection."
-        ]
-      },
-      {
-        passage: `The use of text in the visual arts can be traced back to cubist painters such as Georges Braque and ${B} both painted and collaged—into still lifes. Playing with language was also central to the Dadaists, who left an important legacy with their daring, often humorous use of language.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "Pablo Picasso, who added letters and words—",
-          "Pablo Picasso, who added letters and words",
-          "Pablo Picasso, who added letters and words,",
-          "Pablo Picasso, who added: letters and words"
-        ]
-      },
-      {
-        passage: `The satyr plays produced in ancient Greece should not be confused with the satires performed in Rome. The Romans developed an independent tradition of satire, one of the few literary genres that ${B} created.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: ["he or she", "it", "this", "they"]
-      },
-      {
-        passage: `Synesthesia, a phenomenon whose name derives from the Greek meaning “to perceive together,” comes in many varieties. People who experience this condition may ${B}`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "smell in color; see numbers as shapes, or taste specific flavors when hearing certain words.",
-          "smell in color, see numbers as shapes; or taste specific flavors when hearing certain words.",
-          "smell in color; see numbers as shapes; or taste specific flavors when hearing certain words.",
-          "smell in color; see numbers as shapes or specific flavors are tasted when certain words are heard."
-        ]
-      },
-      {
-        passage: `Astronomers have recently discovered a stellar binary, or pair of stars, with an extremely short orbit of 51 minutes. The system appears to be a rare type of binary, known as a cataclysmic variable, ${B} a hot, dense core of a burned-out star.`,
-        prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
-        options: [
-          "in which a star similar to the sun orbits tightly around a white dwarf—",
-          "where a star similar to the sun orbits around a white dwarf tightly,",
-          "that a star similar to the sun orbits tightly, around a white dwarf",
-          "which a star, similar to the sun orbits tightly around a white dwarf and"
-        ]
-      },
-      {
-        passage: `The Komodo dragon, a reptile with ancestors that date back more than 100 million years, is the largest lizard in the world. The yellow color of its long, forked tongue is indeed reminiscent of a fire-spitting dragon. ${B} its heavy, scaly body recalls that of the mythical creature.`,
-        prompt: "Which choice completes the text with the most logical transition?",
-        options: ["Consequently,", "Specifically,", "In contrast,", "Likewise,"]
-      }
+      { passage: `Advocates of space exploration often hope for a fully developed space economy driven by widespread demand. ${B} a path toward this future remains unclear. Space tourism, zero-gravity manufacturing, and asteroid mining all show promise, but none of them is commercially viable yet.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Indeed,", "Consequently,", "However,", "Furthermore,"] },
+      { passage: `The Triassic reptile <em>Scleromochlus</em> measured only about seven inches long. Its bones were light and delicate, preventing them from being physically removed from rock without damage. ${B} paleontologist Davide Foffa and his colleagues took CT scans of <em>Scleromochlus</em> fossils still embedded in the ground in order to obtain a detailed look at the animal’s skeleton.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Nevertheless,", "To illustrate,", "Besides,", "Thus,"] },
+      { passage: `One of the indirect effects of globalization has been the creation of global cities, which have a tendency to form megacities and megaregions. This type of growth exerts immense pressure on cities; ${B} it also increases the competition among them.`, prompt: "Which choice completes the text with the most logical transition?", options: ["however,", "moreover,", "for instance,", "still,"] },
+      { passage: `Predictions that electronic books would replace physical ones entirely appear to have been premature. ${B} sales of printed books have actually overtaken sales of electronic ones in some genres. While easy access to online platforms satisfies consumers’ demand for instant content, print offers reader a tactile experience they cannot obtain from screens.`, prompt: "Which choice completes the text with the most logical transition?", options: ["In fact,", "Nevertheless,", "Similarly,", "On the other hand,"] },
+      { passage: `While researching a topic, a student has taken the following notes:<ul><li>Jacob Lawrence was a mural painter.</li><li>His vibrant patterns and simplified, angular figures created powerful, direct images.</li><li>His most famous work is the <em>Migration Series</em> (1940-41): 60 panels depicting African Americans’ migration from the rural south to northern cities after World War I.</li><li>Half the panels are in the Museum of Modern Art; the others are in the Phillips Collection.</li><li>In 1954-56, he produced <em>Struggle</em>, a 30-panel series focusing on neglected aspects of American history from 1775-1815.</li></ul>`, prompt: "The student wants to emphasize the large scale of Jacob Lawrence’s work. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["Lawrence’s <em>Struggle</em> series contained only half as many panels as the <em>Migration</em> series.", "Lawrence’s murals, which consist of series of panels, feature bold and angular designs.", "In the 1940s and 1950s, Lawrence created projects consisting of dozens of panels to show a wide range of historical events.", "Lawrence’s <em>Migration Series</em>, his best-known work, is divided between the Museum of Modern Art and the Phillips Collection."] },
+      { passage: `The use of text in the visual arts can be traced back to cubist painters such as Georges Braque and ${B} both painted and collaged—into still lifes. Playing with language was also central to the Dadaists, who left an important legacy with their daring, often humorous use of language.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["Pablo Picasso, who added letters and words—", "Pablo Picasso, who added letters and words", "Pablo Picasso, who added letters and words,", "Pablo Picasso, who added: letters and words"] },
+      { passage: `The satyr plays produced in ancient Greece should not be confused with the satires performed in Rome. The Romans developed an independent tradition of satire, one of the few literary genres that ${B} created.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["he or she", "it", "this", "they"] },
+      { passage: `Synesthesia, a phenomenon whose name derives from the Greek meaning “to perceive together,” comes in many varieties. People who experience this condition may ${B}`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["smell in color; see numbers as shapes, or taste specific flavors when hearing certain words.", "smell in color, see numbers as shapes; or taste specific flavors when hearing certain words.", "smell in color; see numbers as shapes; or taste specific flavors when hearing certain words.", "smell in color; see numbers as shapes or specific flavors are tasted when certain words are heard."] },
+      { passage: `Astronomers have recently discovered a stellar binary, or pair of stars, with an extremely short orbit of 51 minutes. The system appears to be a rare type of binary, known as a cataclysmic variable, ${B} a hot, dense core of a burned-out star.`, prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?", options: ["in which a star similar to the sun orbits tightly around a white dwarf—", "where a star similar to the sun orbits around a white dwarf tightly,", "that a star similar to the sun orbits tightly, around a white dwarf", "which a star, similar to the sun orbits tightly around a white dwarf and"] },
+      { passage: `The Komodo dragon, a reptile with ancestors that date back more than 100 million years, is the largest lizard in the world. The yellow color of its long, forked tongue is indeed reminiscent of a fire-spitting dragon. ${B} its heavy, scaly body recalls that of the mythical creature.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Consequently,", "Specifically,", "In contrast,", "Likewise,"] }
+    ],
+    explanations: [
+      "'However,' tương phản giữa kỳ vọng và thực tế chưa rõ ràng.",
+      "'Thus,' nhân quả: không thể bóc tách → phải quét CT.",
+      "'moreover,' bổ sung ý cùng chiều (đi cùng 'also').",
+      "'In fact,' củng cố nhận định bằng bằng chứng mạnh hơn.",
+      "Nhấn mạnh quy mô lớn: hàng chục tấm tranh.",
+      "Cần dấu gạch ngang mở 'words—' khớp với 'collaged—'.",
+      "Quy chiếu về 'The Romans' số nhiều → 'they'.",
+      "Dùng nhất quán ';' ngăn cách các cụm động từ song song.",
+      "'in which' chuẩn cho hệ thống trừu tượng + '—' định nghĩa 'white dwarf'.",
+      "'Likewise,' nối hai đặc điểm tương đồng giống rồng."
     ]
   }
 ];
 
-const ANSWER_KEYS = {
+const BUILT_IN_KEYS = {
   "Set 1": [3, 1, 3, 2, 0, 1, 2, 3, 2, 3],
   "Set 2": [0, 3, 2, 2, 2, 3, 1, 0, 0, 2],
   "Set 3": [0, 3, 2, 2, 1, 1, 0, 1, 3, 2],
   "Set 4": [2, 1, 3, 3, 2, 3, 1, 3, 2, 0],
   "Set 5": [2, 3, 1, 0, 2, 0, 3, 2, 0, 3]
 };
-SETS.forEach(s => { s.key = encodeKey(ANSWER_KEYS[s.id]); });
-
-/* Giải thích chi tiết — CHỈ HIỂN THỊ TRONG ADMIN PORTAL */
-const EXPLANATIONS = {
-  "Set 1": [
-    "Câu 2 nêu ví dụ cụ thể (thành phố cổ Akko) minh họa cho nhận định chung ở câu 1 (mâu thuẫn giữa đô thị và môi trường có gốc rễ sâu xa) → 'For example,'.",
-    "'Indeed,' nhấn mạnh và củng cố nhận định trước đó: người Anh coi ông là tội phạm và quả thực ông đã hành xử đúng như vậy.",
-    "Hai ý tương phản: tổ tiên mèo sống độc lập ↔ quá trình thuần hóa giúp chúng hình thành quan hệ xã hội → 'Still,'.",
-    "Cần dấu gạch ngang dài (—) để đóng cụm giải thích mở đầu bằng 'self-regulation—'.",
-    "Cần tính từ sở hữu số nhiều 'their' quy chiếu về 'the works' / 'figures'.",
-    "Cụm 'a discovery that suggests...' là cụm danh từ đồng vị bổ nghĩa cho mệnh đề trước; không dùng dấu ';' (vì không phải mệnh đề độc lập) và không đặt dấu ',' giữa 'discovery' và 'that'.",
-    "Chủ ngữ chính là 'the role' (số ít) → chia động từ số ít 'has been'.",
-    "A/B mắc lỗi chủ ngữ treo (dangling modifier); C mắc lỗi comma splice; D nối đúng 2 mệnh đề độc lập bằng ', and'.",
-    "Đề yêu cầu nhấn mạnh cả sự tăng nhanh lẫn giảm mạnh độ phổ biến của game show chỉ trong một thập kỷ.",
-    "Đề yêu cầu nhấn mạnh công dụng y học của mật ong (trị vấn đề da và giảm triệu chứng dị ứng)."
-  ],
-  "Set 2": [
-    "Quan hệ nhân quả: cơ thể không tự sản xuất được → 'Therefore,' con người phải nạp từ thức ăn/đồ uống.",
-    "'Specifically,' cụ thể hóa cách Melanie Wood sử dụng thống kê để kiểm chứng giả thuyết.",
-    "Tương phản giữa glucose (kích hoạt mạch tín hiệu) và chất tạo ngọt nhân tạo (không có tác dụng này) → 'in contrast,'.",
-    "Hai câu độc lập cần tách bằng dấu chấm '.' sau 'supplies'. Cụm xen kẽ 'they claimed' nằm giữa 2 dấu phẩy.",
-    "Hai mệnh đề độc lập cần tách bằng dấu chấm '.' sau 'Latin'.",
-    "Không đặt dấu phẩy giữa chức danh và tên riêng ('chemist Danna Freedman') và không ngăn cách chủ ngữ với động từ 'has corrected'.",
-    "Chủ ngữ là cụm danh động từ 'identifying the cellular mechanisms...' → chia số ít 'has proven'.",
-    "Quy chiếu về cụm số ít 'each robot' → dùng tính từ sở hữu số ít 'its'.",
-    "Đề yêu cầu nhấn mạnh nguồn gốc đa dạng (Tây Phi, Tây Ban Nha, Caribe, Đức, bản địa Mỹ).",
-    "Đề yêu cầu giới thiệu cả quy mô ('thousands of researchers, complex tools') lẫn mục đích ('investigate the origins of the universe')."
-  ],
-  "Set 3": [
-    "'For instance,' nêu ví dụ cụ thể (photoheterotrophs) cho nhóm sinh vật không dùng CO₂ làm nguồn carbon.",
-    "Tương phản: nhiều người theo chủ nghĩa hiện đại chỉ trích, 'Nevertheless,' ông vẫn kiên trì sáng tác nhiều sonnet.",
-    "Tương phản giữa mức thường gặp 15–20 Hz và cá voi >50 Hz → 'however,'.",
-    "Quan hệ nhân quả: tăng sản lượng >50% → 'Therefore,' có thể nuôi thêm 10 triệu người.",
-    "Hai mệnh đề độc lập cần tách bằng dấu chấm '.' trước 'However,'.",
-    "Quy chiếu về 'Jane and Maria Porter' (số nhiều) → 'They were'.",
-    "Mệnh đề phụ thuộc đầu câu 'Although ...' cần 1 dấu phẩy ngăn cách mệnh đề chính, không dùng thêm 'but'.",
-    "Chủ ngữ là 'the silk' (số ít). Không có dấu phẩy mở đầu trước 'silkworms' nên không đặt dấu phẩy sau nó; động từ số ít 'has'.",
-    "Chủ ngữ ghép 'remoteness and moonscape appearance' (số nhiều) → động từ 'give'.",
-    "Giới thiệu Cai Lun là ai cho người chưa biết, đồng thời chỉ rõ đóng góp chính của ông là cải tiến cách ngâm/ép sợi chứ không phải người đầu tiên phát minh giấy."
-  ],
-  "Set 4": [
-    "Tương phản giữa lời chỉ trích làm việc từ xa và kết quả khảo sát tích cực → 'However,'.",
-    "'Specifically,' nêu chi tiết cụ thể chứng minh 'her penchant for drama' (diễn thử giọng nhân vật khi đọc truyện).",
-    "Dấu hai chấm ':' giới thiệu nội dung giải thích cụ thể cho 'a different contributing factor' là gì.",
-    "A là comma splice; C dùng sai ';' trước cụm phân từ; D dùng dấu ',' đúng trước cụm phân từ 'dispersing...'.",
-    "Hai mệnh đề độc lập cần tách bằng dấu chấm '.' sau 'cold'.",
-    "Dùng dấu gạch ngang dài '—' để nối cụm đồng vị 'a discovery that...' rõ nghĩa, tránh comma splice và thừa dấu phẩy.",
-    "Quy chiếu về danh từ số nhiều 'The poles' → 'they'.",
-    "Cần chủ ngữ chủ động 'the cyclists' để khớp với 'their 41-day journey'; C sai ngữ pháp vì ', and alternately enduring'.",
-    "Đề yêu cầu nêu sự khác biệt giữa giáp sớm (chỉ che ngực) và giáp tấm cuối thế kỷ 13 (bảo vệ toàn thân).",
-    "Nhấn mạnh sự bí ẩn qua 'believe may represent' và 'unknown significance'."
-  ],
-  "Set 5": [
-    "Tương phản giữa kỳ vọng kinh tế không gian và thực tế con đường vẫn chưa rõ ràng → 'However,'.",
-    "Quan hệ nhân quả: xương quá mỏng dễ vỡ không thể bóc tách vật lý → 'Thus,' họ dùng máy quét CT.",
-    "'moreover,' bổ sung thêm một tác động song song cùng chiều (đi cùng 'also').",
-    "'In fact,' củng cố nhận định ở câu 1 bằng bằng chứng mạnh hơn.",
-    "Nhấn mạnh quy mô lớn của các tác phẩm: hàng chục tấm tranh mô tả nhiều sự kiện lịch sử.",
-    "Phía sau có dấu gạch ngang đóng 'collaged—' nên trước đó cần dấu gạch ngang mở 'words—'.",
-    "Quy chiếu về 'The Romans' (số nhiều) → 'they'.",
-    "C dùng nhất quán dấu ';' ngăn cách các cụm động từ song song; A/B lẫn lộn ';' và ','; D phá cấu trúc song song.",
-    "Dùng 'in which' chuẩn cho hệ thống/khái niệm trừu tượng và dấu '—' giới thiệu định nghĩa 'white dwarf'.",
-    "'Likewise,' nối hai đặc điểm tương đồng cùng gợi hình ảnh rồng (lưỡi vàng chẻ đôi và thân hình nặng nề phủ vảy)."
-  ]
-};
+BUILT_IN_SETS.forEach(s => { s.key = encodeKey(BUILT_IN_KEYS[s.id]); });
 
 /* =====================================================================
-   STATE
+   REMOTE SETS (FROM GOOGLE SHEET TAB "DeThi") + STATE
    ===================================================================== */
-let state = {
-  studentName: "",
-  studentClass: "",
-  set: null,
-  currentIndex: 0,
-  answers: [],
-  flagged: [],
-  eliminated: [],
-  passageHtml: [], // stores highlighted HTML per question
-  notes: [],       // array of { [markId]: text } per question
-  elimMode: false,
-  timerHidden: false,
-  secondsLeft: 0,
-  totalSeconds: 0,
-  timerInterval: null,
-  submitted: false,
-  lastRecord: null
-};
+let remoteSets = [];
+try { remoteSets = JSON.parse(localStorage.getItem(REMOTE_SETS_CACHE_KEY) || "[]"); } catch { remoteSets = []; }
 
+function getAllSets() { return [...remoteSets, ...BUILT_IN_SETS]; }
+function getVisibleSets() { return getAllSets().filter(s => s.active !== false); }
+function findSetById(id) { return getAllSets().find(s => s.id === id); }
+
+let state = {
+  studentName: "", studentClass: "", set: null, currentIndex: 0,
+  answers: [], flagged: [], eliminated: [], passageHtml: [], notes: [],
+  elimMode: false, timerHidden: false, secondsLeft: 0, totalSeconds: 0,
+  timerInterval: null, submitted: false, lastRecord: null
+};
 let savedRange = null;
 let activeMarkEl = null;
+let pendingParsedSet = null;
 
 function showScreen(id) {
   ["screen-home", "screen-exam", "screen-review", "screen-result", "screen-admin"].forEach(s => {
@@ -1579,39 +797,68 @@ function showScreen(id) {
   hideHighlightToolbar();
   closeNotePopover();
 }
-
 function goHome() {
   clearInterval(state.timerInterval);
   state.timerInterval = null;
+  renderSetCards();
   showScreen("screen-home");
 }
 
 function renderSetCards() {
-  document.getElementById("sets-grid").innerHTML = SETS.map(s => `
+  const list = getVisibleSets();
+  document.getElementById("sets-grid").innerHTML = list.map(s => `
     <div class="set-card">
       <div>
-        <span class="set-tag">Reading &amp; Writing</span>
-        <h3>${s.title}</h3>
+        <span class="set-tag ${s.isRemote ? "new" : ""}">${s.isRemote ? "Bài tập mới" : "Reading & Writing"}</span>
+        <h3>${escapeHtml(s.title)}</h3>
         <div class="set-meta">
-          ${s.subtitle}<br />
+          ${escapeHtml(s.subtitle || "SAT Practice")}<br />
           <strong>${s.questions.length} câu hỏi</strong> · ${s.timeMinutes} phút
         </div>
       </div>
-      <button class="btn-primary" onclick="startSet('${s.id}')">Bắt đầu ${s.title}</button>
+      <button class="btn-primary" onclick="startSet('${escapeHtml(s.id).replace(/'/g, "\\'")}')">Bắt đầu</button>
     </div>
   `).join("");
+  refreshAdminSetFilter();
 }
 
+function refreshAdminSetFilter() {
+  const sel = document.getElementById("admin-filter-set");
+  if (!sel) return;
+  const cur = sel.value || "all";
+  sel.innerHTML = `<option value="all">Tất cả bài thi</option>` +
+    getAllSets().map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join("");
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : "all";
+}
+
+async function loadRemoteSets(showAlert) {
+  const noteEl = document.getElementById("sets-loading-note");
+  if (noteEl) noteEl.classList.remove("hidden");
+  try {
+    const res = await fetch(`${DEFAULT_WEBHOOK_URL}?type=sets`);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error("Invalid format");
+    remoteSets = data.map(s => ({ ...s, isRemote: true }));
+    try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
+    renderSetCards();
+    renderRemoteSetsTable();
+    if (showAlert) alert(`Đã tải ${remoteSets.length} đề thi online!`);
+  } catch (err) {
+    if (showAlert) alert("Chưa tải được danh sách đề từ tab DeThi. Kiểm tra đã cập nhật Apps Script (Deploy New version) chưa nhé!");
+  } finally {
+    if (noteEl) noteEl.classList.add("hidden");
+  }
+}
+
+/* =====================================================================
+   EXAM FLOW
+   ===================================================================== */
 function startSet(setId) {
   const name = document.getElementById("input-name").value.trim();
   const cls = document.getElementById("input-class").value.trim();
-  if (!name) {
-    alert("Vui lòng nhập họ và tên trước khi bắt đầu làm bài!");
-    document.getElementById("input-name").focus();
-    return;
-  }
-  const setObj = SETS.find(s => s.id === setId);
-  if (!setObj) return;
+  if (!name) { alert("Vui lòng nhập họ và tên trước khi bắt đầu làm bài!"); document.getElementById("input-name").focus(); return; }
+  const setObj = findSetById(setId);
+  if (!setObj || !setObj.questions || !setObj.questions.length) { alert("Đề thi trống hoặc không tìm thấy."); return; }
 
   state.studentName = name;
   state.studentClass = cls || "-";
@@ -1624,14 +871,14 @@ function startSet(setId) {
   state.notes = Array.from({ length: setObj.questions.length }, () => ({}));
   state.elimMode = false;
   state.timerHidden = false;
-  state.totalSeconds = setObj.timeMinutes * 60;
+  state.totalSeconds = (Number(setObj.timeMinutes) || 12) * 60;
   state.secondsLeft = state.totalSeconds;
   state.submitted = false;
   state.lastRecord = null;
 
-  document.getElementById("exam-title").textContent = `Section 1: Reading and Writing — ${setObj.title}`;
-  document.getElementById("review-title").textContent = `Section 1: Reading and Writing — ${setObj.title}`;
-  document.getElementById("popover-title").textContent = `${setObj.title} Questions`;
+  document.getElementById("exam-title").textContent = setObj.title;
+  document.getElementById("review-title").textContent = setObj.title;
+  document.getElementById("popover-title").textContent = `${setObj.title} (${setObj.questions.length} câu)`;
   document.getElementById("exam-student-label").textContent = name;
   document.getElementById("elim-mode-btn").classList.remove("active");
   document.getElementById("q-wrap").classList.remove("elim-mode");
@@ -1643,9 +890,6 @@ function startSet(setId) {
   startTimer();
 }
 
-/* =====================================================================
-   TIMER
-   ===================================================================== */
 function formatTime(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -1653,13 +897,11 @@ function formatTime(sec) {
 }
 function updateTimerDisplay() {
   const txt = formatTime(Math.max(0, state.secondsLeft));
-  const examEl = document.getElementById("exam-timer");
-  const revEl = document.getElementById("review-timer");
-  examEl.textContent = txt;
-  revEl.textContent = txt;
+  document.getElementById("exam-timer").textContent = txt;
+  document.getElementById("review-timer").textContent = txt;
   const urgent = state.secondsLeft <= 120;
-  examEl.classList.toggle("urgent", urgent);
-  revEl.classList.toggle("urgent", urgent);
+  document.getElementById("exam-timer").classList.toggle("urgent", urgent);
+  document.getElementById("review-timer").classList.toggle("urgent", urgent);
 }
 function startTimer() {
   clearInterval(state.timerInterval);
@@ -1667,10 +909,7 @@ function startTimer() {
   state.timerInterval = setInterval(() => {
     state.secondsLeft--;
     updateTimerDisplay();
-    if (state.secondsLeft <= 0) {
-      clearInterval(state.timerInterval);
-      submitExam(true);
-    }
+    if (state.secondsLeft <= 0) { clearInterval(state.timerInterval); submitExam(true); }
   }, 1000);
 }
 function toggleTimerVisibility() {
@@ -1679,9 +918,6 @@ function toggleTimerVisibility() {
   document.getElementById("timer-toggle-btn").textContent = state.timerHidden ? "Show" : "Hide";
 }
 
-/* =====================================================================
-   QUESTION RENDERING
-   ===================================================================== */
 function renderQuestion() {
   hideHighlightToolbar();
   closeNotePopover();
@@ -1691,7 +927,7 @@ function renderQuestion() {
 
   document.getElementById("q-num").textContent = i + 1;
   document.getElementById("q-passage").innerHTML = state.passageHtml[i];
-  document.getElementById("q-prompt").textContent = q.prompt || DEFAULT_PROMPT;
+  document.getElementById("q-prompt").innerHTML = q.prompt || DEFAULT_PROMPT;
   document.getElementById("nav-pill-text").textContent = `Question ${i + 1} of ${total}`;
 
   const flagged = state.flagged[i];
@@ -1705,12 +941,10 @@ function renderQuestion() {
     return `
       <div class="bb-opt-row">
         <button type="button" class="bb-opt ${isSel ? "selected" : ""} ${isElim ? "eliminated" : ""}" onclick="selectOption(${idx})">
-          <span class="bb-opt-letter">${LETTERS[idx]}</span>
+          <span class="bb-opt-letter">${LETTERS[idx] || idx + 1}</span>
           <span class="bb-opt-text">${text}</span>
         </button>
-        <button type="button" class="bb-elim-btn ${isElim ? "active" : ""}" onclick="toggleEliminate(${idx})">
-          ${isElim ? "Undo" : LETTERS[idx]}
-        </button>
+        <button type="button" class="bb-elim-btn ${isElim ? "active" : ""}" onclick="toggleEliminate(${idx})">${isElim ? "Undo" : (LETTERS[idx] || idx + 1)}</button>
       </div>
     `;
   }).join("");
@@ -1722,244 +956,137 @@ function renderQuestion() {
   document.querySelectorAll(".bb-pane")[1].scrollTop = 0;
 }
 
+/* =====================================================================
+   HIGHLIGHT & NOTE
+   ===================================================================== */
 function renderQuestionNotesList() {
   const i = state.currentIndex;
-  const notesObj = state.notes[i] || {};
-  const entries = Object.entries(notesObj).filter(([, txt]) => txt && txt.trim());
+  const entries = Object.entries(state.notes[i] || {}).filter(([, txt]) => txt && txt.trim());
   const panel = document.getElementById("q-notes-panel");
   const listEl = document.getElementById("q-notes-list");
-  if (!entries.length) {
-    panel.classList.add("hidden");
-    listEl.innerHTML = "";
-    return;
-  }
+  if (!entries.length) { panel.classList.add("hidden"); listEl.innerHTML = ""; return; }
   panel.classList.remove("hidden");
   const passageEl = document.getElementById("q-passage");
   listEl.innerHTML = entries.map(([hid, txt]) => {
     const mark = passageEl.querySelector(`mark[data-hid="${hid}"]`);
     const snippet = mark ? mark.textContent.slice(0, 38) : "";
-    return `
-      <div class="q-note-chip" onclick="focusMarkById('${hid}')">
-        <div><strong>"${escapeHtml(snippet)}${snippet.length >= 38 ? "…" : ""}":</strong> ${escapeHtml(txt)}</div>
-        <span style="font-size:11px;color:#64748b;">Sửa</span>
-      </div>
-    `;
+    return `<div class="q-note-chip" onclick="focusMarkById('${hid}')"><div><strong>"${escapeHtml(snippet)}${snippet.length >= 38 ? "…" : ""}":</strong> ${escapeHtml(txt)}</div><span style="font-size:11px;color:#64748b;">Sửa</span></div>`;
   }).join("");
 }
-
 function focusMarkById(hid) {
   const mark = document.querySelector(`#q-passage mark[data-hid="${hid}"]`);
-  if (mark) {
-    mark.scrollIntoView({ behavior: "smooth", block: "center" });
-    openNotePopoverForMark(mark);
-  }
+  if (mark) { mark.scrollIntoView({ behavior: "smooth", block: "center" }); openNotePopoverForMark(mark); }
 }
-
-/* =====================================================================
-   HIGHLIGHT & NOTE ENGINE (3 COLORS + ADD/EDIT/DELETE NOTE)
-   ===================================================================== */
-function hideHighlightToolbar() {
-  document.getElementById("hl-toolbar").classList.add("hidden");
-  document.getElementById("hl-tb-remove").classList.add("hidden");
-}
-function closeNotePopover() {
-  document.getElementById("note-popover").classList.add("hidden");
-  activeMarkEl = null;
-}
-
+function hideHighlightToolbar() { document.getElementById("hl-toolbar").classList.add("hidden"); document.getElementById("hl-tb-remove").classList.add("hidden"); }
+function closeNotePopover() { document.getElementById("note-popover").classList.add("hidden"); activeMarkEl = null; }
 function positionToolbarAtRect(rect, showRemove) {
   const tb = document.getElementById("hl-toolbar");
-  const remBtn = document.getElementById("hl-tb-remove");
-  remBtn.classList.toggle("hidden", !showRemove);
-  const left = Math.min(window.innerWidth - 130, Math.max(130, rect.left + rect.width / 2));
-  const top = Math.max(54, rect.top - 8);
-  tb.style.left = `${left}px`;
-  tb.style.top = `${top}px`;
+  document.getElementById("hl-tb-remove").classList.toggle("hidden", !showRemove);
+  tb.style.left = `${Math.min(window.innerWidth - 130, Math.max(130, rect.left + rect.width / 2))}px`;
+  tb.style.top = `${Math.max(54, rect.top - 8)}px`;
   tb.classList.remove("hidden");
 }
-
-function savePassageState() {
-  state.passageHtml[state.currentIndex] = document.getElementById("q-passage").innerHTML;
-  renderQuestionNotesList();
-}
+function savePassageState() { state.passageHtml[state.currentIndex] = document.getElementById("q-passage").innerHTML; renderQuestionNotesList(); }
 
 function applyHighlight(colorClass, openNoteAfter) {
-  if (activeMarkEl && !savedRange) {
-    recolorActiveMark(colorClass);
-    if (openNoteAfter) openNotePopoverForMark(activeMarkEl);
-    else hideHighlightToolbar();
-    return;
-  }
+  if (activeMarkEl && !savedRange) { recolorActiveMark(colorClass); if (openNoteAfter) openNotePopoverForMark(activeMarkEl); else hideHighlightToolbar(); return; }
   if (!savedRange) return;
-
-  const hid = "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
   const mark = document.createElement("mark");
   mark.className = `bb-hl ${colorClass}`;
-  mark.dataset.hid = hid;
-
+  mark.dataset.hid = "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
   try {
     const content = savedRange.extractContents();
-    // Avoid empty or nested mark chaos if selecting across block elements
     if (!content.textContent.trim()) return;
     if (content.querySelector && content.querySelector("li, ul, p")) {
       savedRange.insertNode(content);
-      alert("Vui lòng bôi đen trong cùng 1 đoạn văn hoặc 1 dòng ghi chú nhé!");
-      hideHighlightToolbar();
-      return;
+      alert("Vui lòng bôi đen trong cùng 1 đoạn văn nhé!");
+      hideHighlightToolbar(); return;
     }
     mark.appendChild(content);
     savedRange.insertNode(mark);
-  } catch (e) {
-    alert("Hãy bôi đen gọn trong cùng một dòng văn bản nhé!");
-    hideHighlightToolbar();
-    return;
-  }
-
+  } catch { alert("Hãy bôi đen gọn trong cùng một dòng văn bản nhé!"); hideHighlightToolbar(); return; }
   window.getSelection().removeAllRanges();
   savedRange = null;
   hideHighlightToolbar();
   savePassageState();
-
-  if (openNoteAfter) {
-    openNotePopoverForMark(mark);
-  }
+  if (openNoteAfter) openNotePopoverForMark(mark);
 }
-
 function openNotePopoverForMark(mark) {
-  activeMarkEl = mark;
-  hideHighlightToolbar();
-  const hid = mark.dataset.hid;
-  const noteText = (state.notes[state.currentIndex] && state.notes[state.currentIndex][hid]) || "";
-  document.getElementById("note-textarea").value = noteText;
-
+  activeMarkEl = mark; hideHighlightToolbar();
+  document.getElementById("note-textarea").value = (state.notes[state.currentIndex] || {})[mark.dataset.hid] || "";
   const rect = mark.getBoundingClientRect();
   const pop = document.getElementById("note-popover");
-  const left = Math.min(window.innerWidth - 306, Math.max(12, rect.left));
-  const top = Math.min(window.innerHeight - 210, Math.max(60, rect.bottom + 8));
-  pop.style.left = `${left}px`;
-  pop.style.top = `${top}px`;
+  pop.style.left = `${Math.min(window.innerWidth - 306, Math.max(12, rect.left))}px`;
+  pop.style.top = `${Math.min(window.innerHeight - 210, Math.max(60, rect.bottom + 8))}px`;
   pop.classList.remove("hidden");
   setTimeout(() => document.getElementById("note-textarea").focus(), 40);
 }
-
 function recolorActiveMark(colorClass) {
   if (!activeMarkEl) return;
   activeMarkEl.classList.remove("hl-yellow", "hl-blue", "hl-pink");
   activeMarkEl.classList.add(colorClass);
   savePassageState();
 }
-
 function saveActiveNote() {
   if (!activeMarkEl) return;
   const hid = activeMarkEl.dataset.hid;
   const txt = document.getElementById("note-textarea").value.trim();
-  if (txt) {
-    state.notes[state.currentIndex][hid] = txt;
-    activeMarkEl.classList.add("has-note");
-  } else {
-    delete state.notes[state.currentIndex][hid];
-    activeMarkEl.classList.remove("has-note");
-  }
-  savePassageState();
-  closeNotePopover();
+  if (txt) { state.notes[state.currentIndex][hid] = txt; activeMarkEl.classList.add("has-note"); }
+  else { delete state.notes[state.currentIndex][hid]; activeMarkEl.classList.remove("has-note"); }
+  savePassageState(); closeNotePopover();
 }
-
 function deleteActiveNote() {
   if (!activeMarkEl) return;
-  const hid = activeMarkEl.dataset.hid;
-  delete state.notes[state.currentIndex][hid];
+  delete state.notes[state.currentIndex][activeMarkEl.dataset.hid];
   activeMarkEl.classList.remove("has-note");
-  savePassageState();
-  closeNotePopover();
+  savePassageState(); closeNotePopover();
 }
-
 function removeActiveHighlight() {
   if (!activeMarkEl) return;
-  const hid = activeMarkEl.dataset.hid;
-  delete state.notes[state.currentIndex][hid];
+  delete state.notes[state.currentIndex][activeMarkEl.dataset.hid];
   const parent = activeMarkEl.parentNode;
-  while (activeMarkEl.firstChild) {
-    parent.insertBefore(activeMarkEl.firstChild, activeMarkEl);
-  }
+  while (activeMarkEl.firstChild) parent.insertBefore(activeMarkEl.firstChild, activeMarkEl);
   parent.removeChild(activeMarkEl);
   parent.normalize();
-  activeMarkEl = null;
-  hideHighlightToolbar();
-  closeNotePopover();
-  savePassageState();
+  activeMarkEl = null; hideHighlightToolbar(); closeNotePopover(); savePassageState();
 }
-
-// Listen for text selection inside passage
 function handlePassageSelection() {
   const passageEl = document.getElementById("q-passage");
   const sel = window.getSelection();
   if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
   const range = sel.getRangeAt(0);
-  if (!passageEl.contains(range.commonAncestorContainer)) return;
-  if (!sel.toString().trim()) return;
-  savedRange = range.cloneRange();
-  activeMarkEl = null;
+  if (!passageEl.contains(range.commonAncestorContainer) || !sel.toString().trim()) return;
+  savedRange = range.cloneRange(); activeMarkEl = null;
   positionToolbarAtRect(range.getBoundingClientRect(), false);
 }
-
 document.getElementById("q-passage").addEventListener("mouseup", () => setTimeout(handlePassageSelection, 10));
 document.getElementById("q-passage").addEventListener("touchend", () => setTimeout(handlePassageSelection, 60));
-
-// Clicking an existing highlight mark
 document.getElementById("q-passage").addEventListener("click", (e) => {
   const mark = e.target.closest("mark.bb-hl");
   if (!mark) return;
   const sel = window.getSelection();
   if (sel && !sel.isCollapsed) return;
-  savedRange = null;
-  openNotePopoverForMark(mark);
+  savedRange = null; openNotePopoverForMark(mark);
 });
-
-// Close toolbar when clicking outside
 document.addEventListener("mousedown", (e) => {
-  const tb = document.getElementById("hl-toolbar");
-  const pop = document.getElementById("note-popover");
-  if (!tb.contains(e.target) && !e.target.closest("#q-passage")) {
-    hideHighlightToolbar();
-  }
-  if (!pop.contains(e.target) && !e.target.closest("mark.bb-hl") && !tb.contains(e.target) && !e.target.closest(".q-note-chip")) {
-    closeNotePopover();
-  }
+  if (!document.getElementById("hl-toolbar").contains(e.target) && !e.target.closest("#q-passage")) hideHighlightToolbar();
+  if (!document.getElementById("note-popover").contains(e.target) && !e.target.closest("mark.bb-hl") && !document.getElementById("hl-toolbar").contains(e.target) && !e.target.closest(".q-note-chip")) closeNotePopover();
 });
 
 /* =====================================================================
-   ANSWER / FLAG / NAV
+   ANSWER / NAV / SUBMIT
    ===================================================================== */
-function selectOption(idx) {
-  const i = state.currentIndex;
-  state.eliminated[i] = state.eliminated[i].filter(x => x !== idx);
-  state.answers[i] = idx;
-  renderQuestion();
-}
-function toggleElimMode() {
-  state.elimMode = !state.elimMode;
-  document.getElementById("elim-mode-btn").classList.toggle("active", state.elimMode);
-  document.getElementById("q-wrap").classList.toggle("elim-mode", state.elimMode);
-}
+function selectOption(idx) { state.eliminated[state.currentIndex] = state.eliminated[state.currentIndex].filter(x => x !== idx); state.answers[state.currentIndex] = idx; renderQuestion(); }
+function toggleElimMode() { state.elimMode = !state.elimMode; document.getElementById("elim-mode-btn").classList.toggle("active", state.elimMode); document.getElementById("q-wrap").classList.toggle("elim-mode", state.elimMode); }
 function toggleEliminate(idx) {
   const i = state.currentIndex;
-  if (state.eliminated[i].includes(idx)) {
-    state.eliminated[i] = state.eliminated[i].filter(x => x !== idx);
-  } else {
-    state.eliminated[i].push(idx);
-    if (state.answers[i] === idx) state.answers[i] = null;
-  }
+  if (state.eliminated[i].includes(idx)) state.eliminated[i] = state.eliminated[i].filter(x => x !== idx);
+  else { state.eliminated[i].push(idx); if (state.answers[i] === idx) state.answers[i] = null; }
   renderQuestion();
 }
-function toggleFlag() {
-  state.flagged[state.currentIndex] = !state.flagged[state.currentIndex];
-  renderQuestion();
-}
+function toggleFlag() { state.flagged[state.currentIndex] = !state.flagged[state.currentIndex]; renderQuestion(); }
 function prevQuestion() { if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); } }
-function nextQuestion() {
-  if (state.currentIndex < state.set.questions.length - 1) { state.currentIndex++; renderQuestion(); }
-  else goToReviewScreen();
-}
+function nextQuestion() { if (state.currentIndex < state.set.questions.length - 1) { state.currentIndex++; renderQuestion(); } else goToReviewScreen(); }
 function jumpToQuestion(idx) { state.currentIndex = idx; showScreen("screen-exam"); renderQuestion(); }
 function toggleNavigator(force) {
   const pop = document.getElementById("nav-popover");
@@ -1980,8 +1107,7 @@ function openDirections() { document.getElementById("directions-modal").classLis
 function closeDirections() { document.getElementById("directions-modal").classList.add("hidden"); }
 function confirmQuit() { if (confirm("Thoát bài thi hiện tại? Bài chưa nộp sẽ không được lưu.")) goHome(); }
 function goToReviewScreen() {
-  toggleNavigator(false);
-  renderGrid("review-grid", false);
+  toggleNavigator(false); renderGrid("review-grid", false);
   const unans = state.answers.filter(a => a === null).length;
   const flg = state.flagged.filter(Boolean).length;
   const parts = [];
@@ -1992,16 +1118,8 @@ function goToReviewScreen() {
 }
 function returnToExam() { showScreen("screen-exam"); renderQuestion(); }
 
-/* =====================================================================
-   SUBMIT EXAM & SAVE TO GOOGLE SHEETS
-   ===================================================================== */
-function getStoredResults() {
-  try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); }
-  catch { return []; }
-}
-function saveStoredResults(arr) {
-  localStorage.setItem(RESULTS_KEY, JSON.stringify(arr));
-}
+function getStoredResults() { try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); } catch { return []; } }
+function saveStoredResults(arr) { localStorage.setItem(RESULTS_KEY, JSON.stringify(arr)); }
 
 async function submitExam(autoSubmitted) {
   if (state.submitted) return;
@@ -2014,31 +1132,23 @@ async function submitExam(autoSubmitted) {
 
   const key = decodeKey(state.set.key);
   let score = 0;
-  const wrongNums = [];
-  const wrongDetails = [];
-  const statusList = [];
-
+  const wrongNums = [], wrongDetails = [], statusList = [];
   for (let i = 0; i < key.length; i++) {
     const ans = state.answers[i];
     if (ans === null) {
       statusList.push({ num: i + 1, status: "blank" });
-      wrongNums.push(`Q${i + 1}`);
-      wrongDetails.push(`Q${i + 1}: -→${LETTERS[key[i]]}`);
+      wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: -→${LETTERS[key[i]]}`);
     } else if (ans === key[i]) {
-      score++;
-      statusList.push({ num: i + 1, status: "ok" });
+      score++; statusList.push({ num: i + 1, status: "ok" });
     } else {
       statusList.push({ num: i + 1, status: "bad" });
-      wrongNums.push(`Q${i + 1}`);
-      wrongDetails.push(`Q${i + 1}: ${LETTERS[ans]}→${LETTERS[key[i]]}`);
+      wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: ${LETTERS[ans]}→${LETTERS[key[i]]}`);
     }
   }
 
   const total = state.set.questions.length;
   const timeUsedSec = Math.max(0, state.totalSeconds - Math.max(0, state.secondsLeft));
   const percent = Math.round((score / total) * 100);
-
-  // Full local record (includes highlights & notes for immediate Student PDF print)
   const record = {
     id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
     submittedAt: new Date().toLocaleString("vi-VN"),
@@ -2046,11 +1156,9 @@ async function submitExam(autoSubmitted) {
     studentName: state.studentName,
     studentClass: state.studentClass,
     setId: state.set.id,
-    score: score,
-    total: total,
-    percent: percent,
-    timeUsedSec: timeUsedSec,
-    timeUsedText: formatTime(timeUsedSec),
+    setTitle: state.set.title,
+    score, total, percent,
+    timeUsedSec, timeUsedText: formatTime(timeUsedSec),
     autoSubmitted: !!autoSubmitted,
     wrongQuestions: wrongNums.length ? wrongNums.join(", ") : "Không sai",
     wrongDetail: wrongDetails.length ? wrongDetails.join(" | ") : "Đúng hết!",
@@ -2060,22 +1168,16 @@ async function submitExam(autoSubmitted) {
   };
   state.lastRecord = record;
 
-  // Save locally (without risking huge storage overflow)
   const localCopy = { ...record };
   const list = getStoredResults();
   list.unshift(localCopy);
-  try { saveStoredResults(list); } catch (e) {
-    delete localCopy.passageHtml;
-    delete localCopy.notes;
-    saveStoredResults(list);
-  }
+  try { saveStoredResults(list); } catch { delete localCopy.passageHtml; delete localCopy.notes; saveStoredResults(list); }
 
-  // Render STUDENT RESULT SCREEN (ONLY score + Đúng/Sai/Bỏ trống — NO correct answer or explanation!)
   document.getElementById("res-score").textContent = `${score} / ${total}`;
   document.getElementById("res-percent").textContent = `${percent}%`;
   document.getElementById("res-name").textContent = record.studentName;
   document.getElementById("res-class").textContent = record.studentClass;
-  document.getElementById("res-set").textContent = record.setId;
+  document.getElementById("res-set").textContent = state.set.title;
   document.getElementById("res-time").textContent = record.timeUsedText + (autoSubmitted ? " (Hết giờ)" : "");
   document.getElementById("res-status-grid").innerHTML = statusList.map(st => {
     const cls = st.status === "ok" ? "st-ok" : st.status === "bad" ? "st-bad" : "st-blank";
@@ -2083,59 +1185,39 @@ async function submitExam(autoSubmitted) {
     return `<div class="st-pill ${cls}">Câu ${st.num}: ${lbl}</div>`;
   }).join("");
 
-  // Sync compact payload to Google Sheets (matches your deployed 14-column Apps Script)
   const syncEl = document.getElementById("res-sync-status");
-  if (DEFAULT_WEBHOOK_URL) {
-    syncEl.textContent = "Đang gửi bài làm lên hệ thống Tutor tlinh...";
-    const sheetPayload = {
-      id: record.id,
-      submittedAt: record.submittedAt,
-      isoTime: record.isoTime,
-      studentName: record.studentName,
-      studentClass: record.studentClass,
-      setId: record.setId,
-      score: record.score,
-      total: record.total,
-      percent: record.percent,
-      timeUsedText: record.timeUsedText,
-      autoSubmitted: record.autoSubmitted,
-      wrongQuestions: record.wrongQuestions,
-      wrongDetail: record.wrongDetail,
-      studentAnswers: record.studentAnswers
-    };
-    try {
-      await fetch(DEFAULT_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(sheetPayload)
-      });
-      syncEl.textContent = "✓ Bài làm đã được gửi tới Tutor tlinh.";
-    } catch {
-      syncEl.textContent = "Đã lưu trên máy (lỗi mạng khi gửi online).";
-    }
+  syncEl.textContent = "Đang gửi bài làm lên hệ thống Tutor tlinh...";
+  try {
+    await fetch(DEFAULT_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        id: record.id, submittedAt: record.submittedAt, isoTime: record.isoTime,
+        studentName: record.studentName, studentClass: record.studentClass, setId: record.setId,
+        score: record.score, total: record.total, percent: record.percent,
+        timeUsedText: record.timeUsedText, autoSubmitted: record.autoSubmitted,
+        wrongQuestions: record.wrongQuestions, wrongDetail: record.wrongDetail,
+        studentAnswers: record.studentAnswers
+      })
+    });
+    syncEl.textContent = "✓ Bài làm đã được gửi tới Tutor tlinh.";
+  } catch {
+    syncEl.textContent = "Đã lưu trên máy (lỗi mạng khi gửi online).";
   }
 
   showScreen("screen-result");
 }
 
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, ch => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[ch]));
-}
-
 /* =====================================================================
-   COMPACT A4 PDF REPORT GENERATOR (OPTIMIZED FOR iPAD ZOOM & PENCIL!)
-   mode = "student" -> NO correct answer, NO explanation (highlights + notes + ✓/✗)
-   mode = "teacher" -> WITH correct answer + detailed explanation (for Admin!)
+   COMPACT A4 PDF REPORT (iPAD OPTIMIZED)
    ===================================================================== */
 function buildReportHTML(r, mode) {
   const isTeacher = mode === "teacher";
-  const setObj = SETS.find(s => s.id === r.setId);
+  const setObj = findSetById(r.setId);
   if (!setObj) return "<html><body>Không tìm thấy đề thi.</body></html>";
   const key = decodeKey(setObj.key);
-  const exps = EXPLANATIONS[r.setId] || [];
+  const exps = setObj.explanations || [];
   const stuAns = r.studentAnswers || [];
   const pHtmlArr = r.passageHtml || [];
   const notesArr = r.notes || [];
@@ -2145,10 +1227,8 @@ function buildReportHTML(r, mode) {
     const correctLetter = LETTERS[key[qi]] || "?";
     const isCorrect = picked === correctLetter;
     const isBlank = picked === "-" || picked === "";
-
     const passageToShow = pHtmlArr[qi] || q.passage;
-    const qNotesObj = notesArr[qi] || {};
-    const noteEntries = Object.entries(qNotesObj).filter(([, t]) => t && t.trim());
+    const noteEntries = Object.entries(notesArr[qi] || {}).filter(([, t]) => t && t.trim());
     const notesBlock = noteEntries.length
       ? `<div class="stu-notes"><strong>📝 Note HS:</strong> ${noteEntries.map(([, t]) => escapeHtml(t)).join(" · ")}</div>`
       : "";
@@ -2157,237 +1237,84 @@ function buildReportHTML(r, mode) {
       const letter = LETTERS[oi];
       const isPicked = picked === letter;
       const isRight = correctLetter === letter;
-      let cls = "opt";
-      let badge = "";
-
+      let cls = "opt", badge = "";
       if (isTeacher) {
         if (isPicked && isRight) { cls += " opt-ok"; badge = '<span class="tg tg-ok">✓ HS chọn</span>'; }
         else if (isPicked && !isRight) { cls += " opt-bad"; badge = '<span class="tg tg-bad">✗ HS chọn</span>'; }
         else if (isRight) { cls += " opt-ans"; badge = '<span class="tg tg-ok">✓ Đáp án</span>'; }
       } else {
-        // Student PDF: ONLY highlight what student picked + ✓/✗ (NO revealing correct answer!)
         if (isPicked && isCorrect) { cls += " opt-ok"; badge = '<span class="tg tg-ok">✓</span>'; }
         else if (isPicked && !isCorrect) { cls += " opt-bad"; badge = '<span class="tg tg-bad">✗</span>'; }
       }
-
-      return `<div class="${cls}"><span class="ol">${letter}</span><span>${optText} ${badge}</span></div>`;
+      return `<div class="${cls}"><span class="ol">${letter}</span><div>${optText} ${badge}</div></div>`;
     }).join("");
 
-    const stText = isCorrect
-      ? '<span class="st s-ok">✓ Đúng</span>'
-      : isBlank
-        ? '<span class="st s-bl">✗ Bỏ trống</span>'
-        : '<span class="st s-bd">✗ Sai</span>';
-
-    const expBlock = (isTeacher && (!isCorrect || exps[qi]))
-      ? `<div class="exp-box"><strong>Đáp án đúng: ${correctLetter}.</strong> ${escapeHtml(exps[qi] || "")}</div>`
-      : "";
+    const stText = isCorrect ? '<span class="st s-ok">✓ Đúng</span>' : isBlank ? '<span class="st s-bl">✗ Bỏ trống</span>' : '<span class="st s-bd">✗ Sai</span>';
+    const expRaw = exps[qi] || "";
+    const expHtml = expRaw.trim().startsWith("<") ? sanitizeBasicHtml(expRaw) : escapeHtml(expRaw);
+    const expBlock = (isTeacher && expRaw) ? `<div class="exp-box"><strong>Đáp án đúng: ${correctLetter}.</strong><div class="ai-exp-html">${expHtml}</div></div>` : "";
 
     return `
       <div class="q-card">
-        <div class="q-head">
-          <span><strong>Câu ${qi + 1}</strong></span>
-          ${stText}
-        </div>
+        <div class="q-head"><span><strong>Câu ${qi + 1}</strong></span>${stText}</div>
         <div class="q-cols">
-          <div class="q-left">
-            <div class="passage">${passageToShow}</div>
-            ${notesBlock}
-          </div>
-          <div class="q-right">
-            <div class="prompt">${q.prompt || DEFAULT_PROMPT}</div>
-            <div class="opts">${optsHtml}</div>
-            ${expBlock}
-          </div>
-          <div class="q-pen" title="Chỗ viết tay chữa bài"></div>
+          <div class="q-left"><div class="passage">${passageToShow}</div>${notesBlock}</div>
+          <div class="q-right"><div class="prompt">${q.prompt || DEFAULT_PROMPT}</div><div class="opts">${optsHtml}</div>${expBlock}</div>
+          <div class="q-pen"></div>
         </div>
       </div>
     `;
   }).join("");
 
-  const label = isTeacher ? "BẢN GIÁO VIÊN (ĐÁP ÁN & GIẢI THÍCH)" : "BÀI LÀM HỌC SINH";
+  const label = isTeacher ? "BẢN GIÁO VIÊN" : "BÀI LÀM HỌC SINH";
   return `<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <title>${escapeHtml(`SAT_${r.setId}_${r.studentName || "HS"}_${isTeacher ? "GV" : "HS"}`)}</title>
-  <style>
-    @page { size: A4; margin: 8mm 9mm; }
-    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #111827;
-      background: #e2e8f0;
-      margin: 0;
-      padding: 12px;
-      font-size: 10px;
-    }
-    .toolbar {
-      max-width: 780px;
-      margin: 0 auto 10px;
-      background: #0f172a;
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-    }
-    .btn-print {
-      background: #0077c8;
-      color: #fff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sheet {
-      max-width: 780px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 12px 14px;
-      border-radius: 6px;
-    }
-    .hdr {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1.5px solid #0f172a;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-    .hdr h1 { margin: 0; font-size: 14px; }
-    .hdr-sub { font-size: 10px; color: #475569; margin-top: 2px; }
-    .score-pill {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0077c8;
-      background: #eff6ff;
-      border: 1.5px solid #0077c8;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 16px;
-      font-size: 9.8px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      padding: 5px 10px;
-      margin-bottom: 8px;
-    }
-    .q-card {
-      border: 1px solid #94a3b8;
-      border-radius: 5px;
-      padding: 6px 8px;
-      margin-bottom: 7px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    .q-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      border-bottom: 1px dashed #cbd5e1;
-      padding-bottom: 3px;
-      margin-bottom: 5px;
-    }
-    .st { font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
-    .s-ok { background: #dcfce7; color: #166534; }
-    .s-bd { background: #fee2e2; color: #991b1b; }
-    .s-bl { background: #f1f5f9; color: #475569; }
-    .q-cols {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 0.28fr;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .q-pen {
-      border-left: 1px dashed #cbd5e1;
-      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 15px, #f1f5f9 15px, #f1f5f9 16px);
-      min-height: 40px;
-    }
-    .passage {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 9.8px;
-      line-height: 1.38;
-    }
-    .passage ul { margin: 3px 0; padding-left: 14px; }
-    .passage li { margin-bottom: 2px; }
-    .bb-blank { display: inline-block; min-width: 30px; border-bottom: 1px solid #111; height: 0.85em; }
-    mark.bb-hl { padding: 0 1px; border-radius: 2px; }
-    mark.hl-yellow { background: #fef08a !important; }
-    mark.hl-blue { background: #bae6fd !important; }
-    mark.hl-pink { background: #fbcfe8 !important; }
-    mark.has-note { border-bottom: 1.5px dotted #0f172a; }
-    mark.has-note::after { content: "📝"; font-size: 0.7em; }
-    .stu-notes {
-      margin-top: 4px;
-      padding: 3px 6px;
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 4px;
-      font-size: 8.8px;
-      line-height: 1.3;
-    }
-    .prompt {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 9.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      line-height: 1.3;
-    }
-    .opts { display: flex; flex-direction: column; gap: 3px; }
-    .opt {
-      display: flex;
-      gap: 5px;
-      padding: 2.5px 5px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 9.2px;
-      line-height: 1.3;
-    }
-    .ol { font-family: sans-serif; font-weight: 700; min-width: 11px; }
-    .opt-ok { background: #dcfce7 !important; border-color: #16a34a; }
-    .opt-bad { background: #fee2e2 !important; border-color: #dc2626; }
-    .opt-ans { background: #f0fdf4 !important; border: 1px dashed #16a34a; }
-    .tg { font-family: sans-serif; font-size: 8px; font-weight: 800; padding: 0 4px; border-radius: 99px; margin-left: 3px; }
-    .tg-ok { background: #16a34a; color: #fff; }
-    .tg-bad { background: #dc2626; color: #fff; }
-    .exp-box {
-      margin-top: 4px;
-      padding: 3px 6px;
-      background: #eff6ff;
-      border-left: 2.5px solid #0077c8;
-      font-size: 8.6px;
-      line-height: 1.32;
-      color: #1e293b;
-    }
-    @media print {
-      body { background: #fff; padding: 0; }
-      .toolbar { display: none !important; }
-      .sheet { padding: 0; max-width: none; }
-    }
-  </style>
-</head>
+<html lang="vi"><head><meta charset="UTF-8" /><title>${escapeHtml(`SAT_${r.setId}_${r.studentName || "HS"}`)}</title>
+<style>
+  @page { size: A4; margin: 8mm 9mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; background: #e2e8f0; margin: 0; padding: 10px; font-size: 9.8px; }
+  .toolbar { max-width: 780px; margin: 0 auto 10px; background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; }
+  .btn-print { background: #0077c8; color: #fff; border: none; padding: 7px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+  .sheet { max-width: 780px; margin: 0 auto; background: #fff; padding: 11px 13px; border-radius: 6px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 7px; }
+  .hdr h1 { margin: 0; font-size: 13.5px; }
+  .hdr-sub { font-size: 9.5px; color: #475569; margin-top: 2px; }
+  .score-pill { font-size: 14px; font-weight: 800; color: #0077c8; background: #eff6ff; border: 1.5px solid #0077c8; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+  .meta { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 9.5px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 9px; margin-bottom: 8px; }
+  .q-card { border: 1px solid #94a3b8; border-radius: 5px; padding: 6px 8px; margin-bottom: 6.5px; break-inside: avoid; page-break-inside: avoid; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; font-size: 9.8px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 2px; margin-bottom: 4px; }
+  .st { font-size: 8.8px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+  .s-ok { background: #dcfce7; color: #166534; } .s-bd { background: #fee2e2; color: #991b1b; } .s-bl { background: #f1f5f9; color: #475569; }
+  .q-cols { display: grid; grid-template-columns: 1.15fr 1fr 0.25fr; gap: 7px; }
+  .q-pen { border-left: 1px dashed #cbd5e1; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 14px, #f1f5f9 14px, #f1f5f9 15px); min-height: 36px; }
+  .passage { font-family: Georgia, serif; font-size: 9.5px; line-height: 1.36; }
+  .passage p { margin: 0 0 4px; } .passage p:last-child { margin-bottom: 0; }
+  .passage ul { margin: 3px 0; padding-left: 14px; } .passage li { margin-bottom: 2px; }
+  .bb-blank { display: inline-block; min-width: 28px; border-bottom: 1px solid #111; height: 0.85em; }
+  mark.bb-hl { padding: 0 1px; border-radius: 2px; }
+  mark.hl-yellow { background: #fef08a !important; } mark.hl-blue { background: #bae6fd !important; } mark.hl-pink { background: #fbcfe8 !important; }
+  mark.has-note { border-bottom: 1.5px dotted #0f172a; } mark.has-note::after { content: "📝"; font-size: 0.7em; }
+  .stu-notes { margin-top: 3px; padding: 3px 5px; background: #fefce8; border: 1px solid #fde047; border-radius: 4px; font-size: 8.5px; }
+  .prompt { font-family: Georgia, serif; font-size: 9.2px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+  .prompt p { margin: 0 0 3px; }
+  .opts { display: flex; flex-direction: column; gap: 2.5px; }
+  .opt { display: flex; gap: 5px; padding: 2px 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: Georgia, serif; font-size: 9px; line-height: 1.28; }
+  .opt p { margin: 0; }
+  .ol { font-family: sans-serif; font-weight: 700; min-width: 11px; }
+  .opt-ok { background: #dcfce7 !important; border-color: #16a34a; }
+  .opt-bad { background: #fee2e2 !important; border-color: #dc2626; }
+  .opt-ans { background: #f0fdf4 !important; border: 1px dashed #16a34a; }
+  .tg { font-family: sans-serif; font-size: 7.8px; font-weight: 800; padding: 0 4px; border-radius: 99px; margin-left: 3px; }
+  .tg-ok { background: #16a34a; color: #fff; } .tg-bad { background: #dc2626; color: #fff; }
+  .exp-box { margin-top: 4px; padding: 3px 5px; background: #eff6ff; border-left: 2.5px solid #0077c8; font-size: 8.3px; line-height: 1.3; color: #1e293b; }
+  .ai-exp-html p { margin: 2px 0; }
+  @media print { body { background: #fff; padding: 0; } .toolbar { display: none !important; } .sheet { padding: 0; max-width: none; } }
+</style></head>
 <body>
-  <div class="toolbar">
-    <span>Khổ A4 nén gọn (4–5 câu/trang, dễ zoom chấm Apple Pencil trên iPad).</span>
-    <button class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
-  </div>
+  <div class="toolbar"><span>Khổ A4 nén gọn (nhiều câu/trang, dễ zoom chấm Apple Pencil trên iPad).</span><button class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button></div>
   <div class="sheet">
     <div class="hdr">
-      <div>
-        <h1>SAT Reading &amp; Writing — ${escapeHtml(r.setId || "")} (${label})</h1>
-        <div class="hdr-sub">Tutor tlinh · Cột phải chừa sẵn để viết tay sửa bài</div>
-      </div>
+      <div><h1>${escapeHtml(setObj.title)} — ${label}</h1><div class="hdr-sub">Tutor tlinh · Cột phải chừa sẵn để viết tay sửa bài</div></div>
       <div class="score-pill">${r.score}/${r.total} câu đúng</div>
     </div>
     <div class="meta">
@@ -2399,28 +1326,18 @@ function buildReportHTML(r, mode) {
     </div>
     ${qHtml}
   </div>
-</body>
-</html>`;
+</body></html>`;
 }
 
 function openReportWindow(html) {
   const win = window.open("", "_blank");
-  if (!win) {
-    alert("Trình duyệt đang chặn cửa sổ bật lên (popup). Hãy cho phép popup hoặc dùng nút ⬇ để tải file về máy!");
-    return;
-  }
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
+  if (!win) { alert("Trình duyệt đang chặn popup. Hãy cho phép popup hoặc bấm nút ⬇ để tải file về!"); return; }
+  win.document.open(); win.document.write(html); win.document.close();
 }
-
-function exportCurrentStudentPDF() {
-  if (!state.lastRecord) return;
-  openReportWindow(buildReportHTML(state.lastRecord, "student"));
-}
+function exportCurrentStudentPDF() { if (state.lastRecord) openReportWindow(buildReportHTML(state.lastRecord, "student")); }
 
 /* =====================================================================
-   ADMIN PORTAL (AUTO-SYNCS FROM YOUR GOOGLE APPS SCRIPT /exec URL!)
+   ADMIN PORTAL + IMPORT JSON
    ===================================================================== */
 function getAdminPassword() { return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PW; }
 function openAdminLogin() {
@@ -2430,16 +1347,25 @@ function openAdminLogin() {
   setTimeout(() => document.getElementById("admin-pw-input").focus(), 40);
 }
 function closeAdminLogin() { document.getElementById("admin-login-modal").classList.add("hidden"); }
-
 function verifyAdminLogin() {
   if (document.getElementById("admin-pw-input").value === getAdminPassword()) {
     closeAdminLogin();
     showScreen("screen-admin");
+    switchAdminTab("subs");
     renderAdminTable();
+    renderRemoteSetsTable();
     syncFromWebhook(true);
+    loadRemoteSets(false);
   } else {
     document.getElementById("admin-pw-error").textContent = "Sai mật khẩu Admin!";
   }
+}
+
+function switchAdminTab(tab) {
+  document.getElementById("admin-tab-subs").classList.toggle("hidden", tab !== "subs");
+  document.getElementById("admin-tab-sets").classList.toggle("hidden", tab !== "sets");
+  document.getElementById("tab-btn-subs").classList.toggle("active", tab === "subs");
+  document.getElementById("tab-btn-sets").classList.toggle("active", tab === "sets");
 }
 
 function getFilteredResults() {
@@ -2461,12 +1387,14 @@ function renderAdminTable() {
     document.getElementById("admin-tbody").innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">Chưa có bài nộp nào.</td></tr>`;
     return;
   }
-  const avg = list.reduce((s, r) => s + Number(r.score || 0), 0) / list.length;
-  const max = Math.max(...list.map(r => Number(r.score || 0)));
-  document.getElementById("stat-avg").textContent = `${avg.toFixed(1)}/10`;
-  document.getElementById("stat-max").textContent = `${max}/10`;
+  const avgPct = list.reduce((s, r) => s + Number(r.percent ?? Math.round((r.score / r.total) * 100)), 0) / list.length;
+  const maxItem = list.reduce((best, r) => (r.percent > (best.percent ?? -1) ? r : best), list[0]);
+  document.getElementById("stat-avg").textContent = `${avgPct.toFixed(0)}%`;
+  document.getElementById("stat-max").textContent = `${maxItem.score}/${maxItem.total}`;
 
   document.getElementById("admin-tbody").innerHTML = list.map((r, idx) => {
+    const setObj = findSetById(r.setId);
+    const setTitle = setObj ? setObj.title : (r.setTitle || r.setId);
     const pct = r.percent ?? Math.round((r.score / r.total) * 100);
     const cls = pct >= 80 ? "high" : pct < 50 ? "low" : "";
     return `
@@ -2474,15 +1402,15 @@ function renderAdminTable() {
         <td>${escapeHtml(r.submittedAt || "")}</td>
         <td><strong>${escapeHtml(r.studentName || "")}</strong></td>
         <td>${escapeHtml(r.studentClass || "-")}</td>
-        <td>${escapeHtml(r.setId || "")}</td>
+        <td>${escapeHtml(setTitle || "")}</td>
         <td><span class="badge-score ${cls}">${r.score}/${r.total} (${pct}%)</span></td>
         <td>${escapeHtml(r.timeUsedText || "-")}${r.autoSubmitted ? " ⏰" : ""}</td>
         <td style="color:#991b1b;font-weight:600;">${escapeHtml(r.wrongQuestions || "-")}</td>
         <td style="white-space:nowrap;">
-          <button class="btn-ghost" style="padding:4px 9px;font-size:12px;" onclick="viewSubmissionDetail(${idx})">Xem</button>
-          <button class="btn-ghost" style="padding:4px 9px;font-size:12px;border-color:#0077c8;color:#0077c8;" onclick="openAdminPDF(${idx}, 'teacher')">PDF GV</button>
-          <button class="btn-ghost" style="padding:4px 9px;font-size:12px;" onclick="openAdminPDF(${idx}, 'student')">PDF HS</button>
-          <button class="btn-ghost" style="padding:4px 8px;font-size:12px;" title="Tải file HTML (GV)" onclick="downloadAdminHTML(${idx}, 'teacher')">⬇</button>
+          <button class="btn-ghost" style="padding:4px 8px;font-size:12px;" onclick="viewSubmissionDetail(${idx})">Xem</button>
+          <button class="btn-ghost" style="padding:4px 8px;font-size:12px;border-color:#0077c8;color:#0077c8;" onclick="openAdminPDF(${idx}, 'teacher')">PDF GV</button>
+          <button class="btn-ghost" style="padding:4px 8px;font-size:12px;" onclick="openAdminPDF(${idx}, 'student')">PDF HS</button>
+          <button class="btn-ghost" style="padding:4px 7px;font-size:12px;" onclick="downloadAdminHTML(${idx}, 'teacher')">⬇</button>
         </td>
       </tr>
     `;
@@ -2492,74 +1420,239 @@ function renderAdminTable() {
 function viewSubmissionDetail(filteredIdx) {
   const r = getFilteredResults()[filteredIdx];
   if (!r) return;
-  const setObj = SETS.find(s => s.id === r.setId);
+  const setObj = findSetById(r.setId);
   const key = setObj ? decodeKey(setObj.key) : [];
-  const exps = EXPLANATIONS[r.setId] || [];
+  const exps = (setObj && setObj.explanations) || [];
 
-  document.getElementById("detail-title").textContent = `${r.studentName} — ${r.setId} (${r.score}/${r.total})`;
+  document.getElementById("detail-title").textContent = `${r.studentName} — ${(setObj && setObj.title) || r.setId} (${r.score}/${r.total})`;
   const rows = (r.studentAnswers || []).map((ans, i) => {
     const cleanAns = ans ? String(ans).trim() : "-";
     const correctLetter = key[i] !== undefined ? LETTERS[key[i]] : "?";
     const ok = cleanAns === correctLetter;
+    const rawExp = exps[i] || "";
+    const expHtml = rawExp.trim().startsWith("<") ? sanitizeBasicHtml(rawExp) : escapeHtml(rawExp);
     return `
       <tr>
         <td><strong>Câu ${i + 1}</strong></td>
         <td>${escapeHtml(cleanAns)}</td>
         <td><strong style="color:#166534;">${correctLetter}</strong></td>
         <td style="color:${ok ? "#166534" : "#991b1b"};font-weight:700;">${ok ? "Đúng" : "Sai"}</td>
-        <td style="font-size:12.5px;color:#334155;">${escapeHtml(exps[i] || "")}</td>
+        <td class="ai-exp-html" style="font-size:12px;color:#334155;">${expHtml}</td>
       </tr>
     `;
   }).join("");
 
   document.getElementById("detail-body").innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-      <button class="btn-primary" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'teacher')">🖨 PDF Giáo viên (có đáp án &amp; giải thích)</button>
+      <button class="btn-primary" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'teacher')">🖨 PDF Giáo viên (đáp án &amp; giải thích)</button>
       <button class="btn-outline-blue" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'student')">🖨 PDF Học sinh (ẩn đáp án)</button>
     </div>
-    <p style="font-size:13px;color:#475569;margin-bottom:10px;">
-      Lớp: <strong>${escapeHtml(r.studentClass || "-")}</strong> · Nộp lúc: <strong>${escapeHtml(r.submittedAt)}</strong> · TG làm: <strong>${escapeHtml(r.timeUsedText)}</strong>
-    </p>
-    <table>
-      <thead><tr><th>Câu</th><th>HS chọn</th><th>Đáp án</th><th>KQ</th><th>Giải thích chi tiết</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
+    <table><thead><tr><th>Câu</th><th>HS chọn</th><th>Đáp án</th><th>KQ</th><th>Giải thích</th></tr></thead><tbody>${rows}</tbody></table>
   `;
   document.getElementById("admin-detail-modal").classList.remove("hidden");
 }
-
-function openAdminPDF(filteredIdx, mode) {
-  const r = getFilteredResults()[filteredIdx];
-  if (!r) return;
-  openReportWindow(buildReportHTML(r, mode));
-}
-
-function downloadAdminHTML(filteredIdx, mode) {
-  const r = getFilteredResults()[filteredIdx];
-  if (!r) return;
+function openAdminPDF(idx, mode) { const r = getFilteredResults()[idx]; if (r) openReportWindow(buildReportHTML(r, mode)); }
+function downloadAdminHTML(idx, mode) {
+  const r = getFilteredResults()[idx]; if (!r) return;
   const html = buildReportHTML(r, mode);
   const safeName = (r.studentName || "HocSinh").replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]+/g, "_");
-  const safeSet = (r.setId || "SAT").replace(/\s+/g, "");
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `BaiLam_${safeSet}_${safeName}_${mode === "teacher" ? "GV" : "HS"}.html`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(a.href);
+  a.download = `BaiLam_${safeName}_${mode === "teacher" ? "GV" : "HS"}.html`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
 }
 
+/* ========== JSON IMPORTER ========== */
+function parseImportedJsonObject(raw) {
+  const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
+  if (!obj || !Array.isArray(obj.questions) || !obj.questions.length) {
+    throw new Error("JSON phải có mảng 'questions' chứa ít nhất 1 câu hỏi.");
+  }
+  const questions = [];
+  const keyArr = [];
+  const explanations = [];
+
+  obj.questions.forEach((q, idx) => {
+    const rawAnswers = Array.isArray(q.answers) ? q.answers : [];
+    const options = rawAnswers.map(a => (typeof a === "string" ? a : String(a.content ?? a.text ?? "")));
+    if (options.length < 2) throw new Error(`Câu ${idx + 1} không đủ lựa chọn 'answers'.`);
+
+    let correctIdx = -1;
+    if (typeof q.correctAnswer === "string") {
+      correctIdx = LETTERS.indexOf(q.correctAnswer.trim().toUpperCase());
+    } else if (typeof q.correctAnswer === "number") {
+      correctIdx = q.correctAnswer;
+    }
+    if (correctIdx < 0) correctIdx = rawAnswers.findIndex(a => a && (a.correct === 1 || a.correct === true));
+    if (correctIdx < 0 || correctIdx >= options.length) throw new Error(`Câu ${idx + 1} thiếu 'correctAnswer' hợp lệ.`);
+
+    questions.push({
+      passage: sanitizeBasicHtml(String(q.content || q.passage || "")),
+      prompt: sanitizeBasicHtml(String(q.answerLabel || q.prompt || DEFAULT_PROMPT)),
+      options: options.map(o => sanitizeBasicHtml(o))
+    });
+    keyArr.push(correctIdx);
+    explanations.push(sanitizeBasicHtml(String(q.aiExplanation || q.explanation || "")));
+  });
+
+  return {
+    examName: String(obj.examName || obj.title || "Bài tập SAT mới").trim(),
+    questions,
+    key: encodeKey(keyArr),
+    explanations,
+    previewLetters: keyArr.map(i => LETTERS[i]).join(", ")
+  };
+}
+
+function handleJsonFileUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById("json-paste-input").value = String(reader.result || "");
+    previewImportedJson();
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+function previewImportedJson() {
+  const raw = document.getElementById("json-paste-input").value.trim();
+  const prevEl = document.getElementById("import-preview");
+  const errEl = document.getElementById("import-error");
+  prevEl.classList.add("hidden"); errEl.textContent = ""; pendingParsedSet = null;
+  if (!raw) return;
+
+  try {
+    const parsed = parseImportedJsonObject(raw);
+    pendingParsedSet = parsed;
+    if (!document.getElementById("import-title").value.trim()) {
+      document.getElementById("import-title").value = parsed.examName;
+    }
+    document.getElementById("import-time").value = Math.max(5, Math.ceil(parsed.questions.length * 1.2));
+    prevEl.innerHTML = `✅ Đọc JSON thành công! <strong>${escapeHtml(parsed.examName)}</strong> · <strong>${parsed.questions.length} câu hỏi</strong><br />Đáp án nhận diện: <strong>${parsed.previewLetters}</strong>`;
+    prevEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "⚠ Lỗi JSON: " + err.message;
+  }
+}
+
+async function publishImportedSet() {
+  if (!pendingParsedSet) { previewImportedJson(); }
+  if (!pendingParsedSet) { alert("Hãy dán hoặc chọn file JSON hợp lệ trước khi đăng!"); return; }
+
+  const title = document.getElementById("import-title").value.trim() || pendingParsedSet.examName;
+  const subtitle = document.getElementById("import-subtitle").value.trim() || "Bài tập luyện SAT";
+  const timeMinutes = Math.max(1, Number(document.getElementById("import-time").value) || 10);
+  const setId = "custom_" + Date.now();
+
+  const btn = document.getElementById("btn-publish-set");
+  const statusEl = document.getElementById("publish-status");
+  btn.disabled = true; statusEl.textContent = "⏳ Đang đăng đề lên hệ thống...";
+
+  const body = {
+    action: "saveSet",
+    setId, title, subtitle, timeMinutes,
+    active: true,
+    createdAt: new Date().toISOString(),
+    payload: {
+      questions: pendingParsedSet.questions,
+      key: pendingParsedSet.key,
+      explanations: pendingParsedSet.explanations
+    }
+  };
+
+  try {
+    await fetch(DEFAULT_WEBHOOK_URL, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    });
+    // Optimistically add locally so Admin sees immediately
+    remoteSets.unshift({
+      id: setId, title, subtitle, timeMinutes, active: true,
+      createdAt: body.createdAt,
+      questions: pendingParsedSet.questions,
+      key: pendingParsedSet.key,
+      explanations: pendingParsedSet.explanations,
+      isRemote: true
+    });
+    try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
+    renderSetCards(); renderRemoteSetsTable(); resetImportForm();
+    statusEl.textContent = `✓ Đã đăng "${title}"! Học sinh tải lại web là thấy ngay.`;
+  } catch {
+    statusEl.textContent = "⚠ Lỗi mạng khi đăng đề. Thử lại sau nhé!";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function resetImportForm() {
+  document.getElementById("json-file-input").value = "";
+  document.getElementById("json-paste-input").value = "";
+  document.getElementById("import-title").value = "";
+  document.getElementById("import-subtitle").value = "";
+  document.getElementById("import-preview").classList.add("hidden");
+  document.getElementById("import-error").textContent = "";
+  pendingParsedSet = null;
+}
+
+function renderRemoteSetsTable() {
+  const tbody = document.getElementById("remote-sets-tbody");
+  if (!tbody) return;
+  if (!remoteSets.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px;">Chưa có đề mới nào được đăng online.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = remoteSets.map(s => `
+    <tr>
+      <td><strong>${escapeHtml(s.title)}</strong></td>
+      <td>${escapeHtml(s.subtitle || "-")}</td>
+      <td>${s.questions.length}</td>
+      <td>${s.timeMinutes}p</td>
+      <td><span class="badge-score ${s.active !== false ? "high" : "low"}">${s.active !== false ? "Đang hiện" : "Đang ẩn"}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn-ghost" style="padding:4px 9px;font-size:12px;" onclick="toggleRemoteSet('${escapeHtml(s.id)}', ${s.active === false})">${s.active === false ? "Hiện" : "Ẩn"}</button>
+        <button class="btn-ghost" style="padding:4px 9px;font-size:12px;color:#b91c1c;" onclick="deleteRemoteSet('${escapeHtml(s.id)}')">Xóa</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+async function toggleRemoteSet(setId, makeActive) {
+  await fetch(DEFAULT_WEBHOOK_URL, {
+    method: "POST", mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "toggleSet", setId, active: makeActive })
+  });
+  const target = remoteSets.find(s => s.id === setId);
+  if (target) target.active = makeActive;
+  try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
+  renderSetCards(); renderRemoteSetsTable();
+}
+
+async function deleteRemoteSet(setId) {
+  if (!confirm("Xóa đề này khỏi web?")) return;
+  await fetch(DEFAULT_WEBHOOK_URL, {
+    method: "POST", mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "deleteSet", setId })
+  });
+  remoteSets = remoteSets.filter(s => s.id !== setId);
+  try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
+  renderSetCards(); renderRemoteSetsTable();
+}
+
+/* ========== SYNC RESULTS & CSV ========== */
 async function syncFromWebhook(silent) {
   const statusEl = document.getElementById("admin-sync-status");
-  if (statusEl) statusEl.textContent = "⏳ Đang tải bài nộp của học sinh từ hệ thống...";
+  if (statusEl) statusEl.textContent = "⏳ Đang tải bài nộp học sinh...";
   try {
     const res = await fetch(DEFAULT_WEBHOOK_URL);
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error("Invalid format");
     const local = getStoredResults();
     const map = new Map();
-    // Keep local highlights/notes if present for same id
     data.forEach(item => { if (item && item.id) map.set(item.id, item); });
     local.forEach(item => {
       if (item && item.id) {
@@ -2567,27 +1660,26 @@ async function syncFromWebhook(silent) {
         map.set(item.id, remote ? { ...remote, passageHtml: item.passageHtml, notes: item.notes } : item);
       }
     });
-    const merged = Array.from(map.values()).sort((a, b) => (b.isoTime || "").localeCompare(a.isoTime || ""));
-    saveStoredResults(merged);
+    saveStoredResults(Array.from(map.values()).sort((a, b) => (b.isoTime || "").localeCompare(a.isoTime || "")));
     renderAdminTable();
-    if (statusEl) statusEl.textContent = `✓ Đã đồng bộ ${data.length} bài nộp từ hệ thống (${new Date().toLocaleTimeString("vi-VN")}).`;
-    if (!silent) alert(`Đã tải ${data.length} bài nộp của học sinh!`);
-  } catch (err) {
-    if (statusEl) statusEl.textContent = "⚠ Không tải được từ Google Sheet — hãy kiểm tra quyền Deploy là 'Anyone' và đã có hàm doGet.";
-    if (!silent) alert("Không tải được dữ liệu từ Google Sheet. Hãy kiểm tra quyền Web App là 'Anyone' và có hàm doGet.");
+    if (statusEl) statusEl.textContent = `✓ Đã đồng bộ ${data.length} bài nộp (${new Date().toLocaleTimeString("vi-VN")}).`;
+    if (!silent) alert(`Đã tải ${data.length} bài nộp!`);
+  } catch {
+    if (statusEl) statusEl.textContent = "⚠ Không tải được từ Google Sheet — kiểm tra quyền Deploy là 'Anyone'.";
+    if (!silent) alert("Không tải được dữ liệu từ Google Sheet. Kiểm tra quyền Deploy Web App là 'Anyone' và version mới nhất.");
   }
 }
 
 function exportCSV() {
   const list = getFilteredResults();
   if (!list.length) { alert("Không có dữ liệu."); return; }
-  const headers = ["Thời gian nộp", "Họ và tên", "Lớp", "Set", "Điểm", "Tổng câu", "%", "TG làm", "Câu sai", "Chi tiết sai", "Q1..Q10"];
+  const headers = ["Thời gian nộp", "Họ và tên", "Lớp", "Bài thi", "Điểm", "Tổng câu", "%", "TG làm", "Câu sai", "Chi tiết sai", "Đáp án HS"];
   const lines = [headers.join(",")];
   list.forEach(r => {
+    const setObj = findSetById(r.setId);
     const cols = [
-      r.submittedAt, r.studentName, r.studentClass, r.setId,
-      r.score, r.total, r.percent, r.timeUsedText,
-      r.wrongQuestions || "", r.wrongDetail || "",
+      r.submittedAt, r.studentName, r.studentClass, (setObj && setObj.title) || r.setId,
+      r.score, r.total, r.percent, r.timeUsedText, r.wrongQuestions || "", r.wrongDetail || "",
       (r.studentAnswers || []).join(" ")
     ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
     lines.push(cols.join(","));
@@ -2600,13 +1692,14 @@ function exportCSV() {
 }
 
 function clearAllResults() {
-  if (confirm("Xóa dữ liệu lưu tạm trên máy này? (Dữ liệu trên Google Sheet vẫn còn nguyên.)")) {
-    saveStoredResults([]);
-    renderAdminTable();
+  if (confirm("Xóa dữ liệu tạm trên máy này? (Dữ liệu trên Google Sheet vẫn còn nguyên.)")) {
+    saveStoredResults([]); renderAdminTable();
   }
 }
 
+/* INIT */
 renderSetCards();
+loadRemoteSets(false);
 </script>
 </body>
 </html>
