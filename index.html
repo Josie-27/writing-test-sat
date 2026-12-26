@@ -733,7 +733,7 @@
       background: #f1f5f9;
     }
     .admin-container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 28px 24px 60px;
     }
@@ -1118,7 +1118,7 @@
               <th>Điểm</th>
               <th>Thời gian làm</th>
               <th>Câu sai</th>
-              <th>Chi tiết</th>
+              <th>Chi tiết / Tải bài</th>
             </tr>
           </thead>
           <tbody id="admin-tbody"></tbody>
@@ -2003,7 +2003,11 @@ function renderAdminTable() {
         <td><span class="badge-score ${cls}">${r.score}/${r.total} (${pct}%)</span></td>
         <td>${escapeHtml(r.timeUsedText || "-")}${r.autoSubmitted ? " ⏰" : ""}</td>
         <td style="color:#991b1b;font-weight:600;font-size:13px;">${escapeHtml(r.wrongQuestions || "-")}</td>
-        <td><button class="btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="viewSubmissionDetail(${idx})">Xem</button></td>
+        <td style="white-space:nowrap;">
+          <button class="btn-ghost" style="padding:4px 10px;font-size:12px;" onclick="viewSubmissionDetail(${idx})">Xem</button>
+          <button class="btn-ghost" style="padding:4px 10px;font-size:12px;border-color:#0077c8;color:#0077c8;" onclick="openPrintableReport(${idx})">PDF</button>
+          <button class="btn-ghost" style="padding:4px 10px;font-size:12px;" title="Tải file bài làm (.html)" onclick="downloadReportHTML(${idx})">⬇</button>
+        </td>
       </tr>
     `;
   }).join("");
@@ -2023,12 +2027,13 @@ function viewSubmissionDetail(filteredIdx) {
 
   document.getElementById("detail-title").textContent = `${r.studentName} — ${r.setId} (${r.score}/${r.total})`;
   const rows = (r.studentAnswers || []).map((ans, i) => {
+    const cleanAns = ans ? String(ans).trim() : "-";
     const correctLetter = key[i] !== undefined ? LETTERS[key[i]] : "?";
-    const ok = ans === correctLetter;
+    const ok = cleanAns === correctLetter;
     return `
       <tr>
         <td>Câu ${i + 1}</td>
-        <td><strong>${ans}</strong></td>
+        <td><strong>${escapeHtml(cleanAns)}</strong></td>
         <td>${correctLetter}</td>
         <td style="color:${ok ? "#166534" : "#991b1b"};font-weight:700;">${ok ? "Đúng" : "Sai"}</td>
       </tr>
@@ -2036,6 +2041,10 @@ function viewSubmissionDetail(filteredIdx) {
   }).join("");
 
   document.getElementById("detail-body").innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <button class="btn-primary" style="padding:8px 14px;font-size:13px;" onclick="openPrintableReport(${filteredIdx})">🖨 In / Lưu PDF (sửa trên iPad)</button>
+      <button class="btn-outline-blue" style="padding:8px 14px;font-size:13px;" onclick="downloadReportHTML(${filteredIdx})">⬇ Tải file bài làm (.html)</button>
+    </div>
     <p style="font-size:13px;color:#475569;margin-bottom:12px;">
       Lớp: <strong>${escapeHtml(r.studentClass || "-")}</strong> · Nộp lúc: <strong>${escapeHtml(r.submittedAt)}</strong> · Thời gian làm: <strong>${escapeHtml(r.timeUsedText)}</strong>
     </p>
@@ -2101,6 +2110,300 @@ async function syncFromWebhook() {
   } catch (err) {
     alert("Không thể tải dữ liệu từ Webhook. Hãy kiểm tra quyền truy cập Web App là 'Anyone' và có hàm doGet.");
   }
+}
+
+/* =====================================================================
+   EXPORT BÀI LÀM CHI TIẾT (ĐỀ + ĐÁP ÁN HS + ĐÁP ÁN ĐÚNG) ĐỂ SỬA TRÊN iPAD
+   ===================================================================== */
+function buildStudentReportHTML(r) {
+  const setObj = SETS.find(s => s.id === r.setId);
+  if (!setObj) return "<html><body><p>Không tìm thấy đề thi.</p></body></html>";
+  const key = decodeKey(setObj.key);
+  const stuAns = r.studentAnswers || [];
+
+  const qHtml = setObj.questions.map((q, qi) => {
+    const picked = stuAns[qi] ? String(stuAns[qi]).trim() : "-";
+    const correctLetter = LETTERS[key[qi]] || "?";
+    const isCorrect = picked === correctLetter;
+    const isBlank = picked === "-" || picked === "";
+
+    const optsHtml = q.options.map((optText, oi) => {
+      const letter = LETTERS[oi];
+      const isPicked = picked === letter;
+      const isRight = correctLetter === letter;
+      let cls = "opt";
+      let tag = "";
+      if (isPicked && isRight) {
+        cls += " opt-right-picked";
+        tag = '<span class="tag tag-green">✓ HS chọn (Đúng)</span>';
+      } else if (isPicked && !isRight) {
+        cls += " opt-wrong";
+        tag = '<span class="tag tag-red">✗ HS chọn (Sai)</span>';
+      } else if (isRight) {
+        cls += " opt-right";
+        tag = '<span class="tag tag-green">✓ Đáp án đúng</span>';
+      }
+      return `
+        <div class="${cls}">
+          <span class="opt-letter">${letter}</span>
+          <div class="opt-content">${optText} ${tag}</div>
+        </div>
+      `;
+    }).join("");
+
+    const statusBadge = isCorrect
+      ? '<span class="status s-ok">ĐÚNG</span>'
+      : isBlank
+        ? '<span class="status s-blank">BỎ TRỐNG</span>'
+        : '<span class="status s-bad">SAI</span>';
+
+    return `
+      <div class="q-card">
+        <div class="q-head">
+          <strong>Câu ${qi + 1}</strong>
+          ${statusBadge}
+        </div>
+        <div class="passage">${q.passage}</div>
+        <div class="prompt">${q.prompt || DEFAULT_PROMPT}</div>
+        <div class="opts">${optsHtml}</div>
+        <div class="note-box">
+          <div class="note-label">Ghi chú / Sửa bài của Tutor tlinh:</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const title = `BaiLam_${r.setId}_${r.studentName || "HocSinh"}`;
+  return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #111827;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 18px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .btn-print {
+      background: #0077c8;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .report-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .report-header h1 { margin: 0 0 4px; font-size: 20px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .q-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 14px;
+    }
+    .status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .s-ok { background: #dcfce7; color: #166534; }
+    .s-bad { background: #fee2e2; color: #991b1b; }
+    .s-blank { background: #fef3c7; color: #92400e; }
+    .passage {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .passage ul { margin: 6px 0; padding-left: 20px; }
+    .passage li { margin-bottom: 4px; }
+    .bb-blank {
+      display: inline-block;
+      min-width: 52px;
+      border-bottom: 1.5px solid #111827;
+      height: 0.9em;
+      vertical-align: baseline;
+    }
+    .prompt {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+    .opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .opt-letter { font-family: sans-serif; font-weight: 700; min-width: 18px; }
+    .opt-right-picked { background: #dcfce7; border: 1.8px solid #16a34a; }
+    .opt-right { background: #f0fdf4; border: 1.5px dashed #16a34a; }
+    .opt-wrong { background: #fee2e2; border: 1.8px solid #dc2626; }
+    .tag {
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .tag-green { background: #16a34a; color: #fff; }
+    .tag-red { background: #dc2626; color: #fff; }
+    .note-box {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 6px;
+      min-height: 68px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 21px,
+        #e2e8f0 21px,
+        #e2e8f0 22px
+      );
+    }
+    .note-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      background: #fff;
+      display: inline-block;
+      padding-right: 6px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { box-shadow: none; padding: 0; max-width: none; }
+    }
+    @media (max-width: 600px) {
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Mẹo iPad: Bấm <strong>Lưu PDF / In</strong> (hoặc Share → In → zoom 2 ngón → Lưu PDF vào GoodNotes).</span>
+    <button class="btn-print" onclick="window.print()">🖨 Lưu PDF / In</button>
+  </div>
+  <div class="sheet">
+    <div class="report-header">
+      <div>
+        <h1>SAT Reading &amp; Writing — Bài làm học sinh</h1>
+        <div style="font-size:13px;color:#475569;">Tutor tlinh</div>
+      </div>
+      <div style="font-size:24px;font-weight:800;color:#0077c8;">${r.score}/${r.total} (${r.percent ?? Math.round((r.score / r.total) * 100)}%)</div>
+    </div>
+    <div class="meta-grid">
+      <div><strong>Học sinh:</strong> ${escapeHtml(r.studentName || "-")}</div>
+      <div><strong>Lớp:</strong> ${escapeHtml(r.studentClass || "-")}</div>
+      <div><strong>Bài thi:</strong> ${escapeHtml(r.setId || "-")}</div>
+      <div><strong>Nộp lúc:</strong> ${escapeHtml(r.submittedAt || "-")}</div>
+      <div><strong>Thời gian làm:</strong> ${escapeHtml(r.timeUsedText || "-")}</div>
+      <div><strong>Câu sai:</strong> <span style="color:#991b1b;font-weight:700;">${escapeHtml(r.wrongQuestions || "-")}</span></div>
+    </div>
+    ${qHtml}
+  </div>
+</body>
+</html>`;
+}
+
+function openPrintableReport(filteredIdx) {
+  const r = getFilteredResults()[filteredIdx];
+  if (!r) return;
+  const html = buildStudentReportHTML(r);
+  const win = window.open("", "_blank");
+  if (!win) {
+    alert("Trình duyệt đang chặn popup. Hãy bấm nút ⬇ để tải file bài làm về máy nhé!");
+    return;
+  }
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+}
+
+function downloadReportHTML(filteredIdx) {
+  const r = getFilteredResults()[filteredIdx];
+  if (!r) return;
+  const html = buildStudentReportHTML(r);
+  const safeName = (r.studentName || "HocSinh").replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]+/g, "_");
+  const safeSet = (r.setId || "SAT").replace(/\s+/g, "");
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `BaiLam_${safeSet}_${safeName}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
 }
 
 renderSetCards();
