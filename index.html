@@ -40,27 +40,18 @@
     mark.has-note { border-bottom: 2px dotted #0f172a; }
     mark.has-note::after { content: "📝"; font-size: 0.75em; margin-left: 2px; vertical-align: super; }
 
-    #hl-toolbar {
-      position: fixed; z-index: 200; background: #0f172a; color: #fff;
-      padding: 6px 10px; border-radius: 999px; display: flex; align-items: center; gap: 7px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.28); transform: translate(-50%, -100%);
-    }
+    #hl-toolbar { position: fixed; z-index: 200; background: #0f172a; color: #fff; padding: 6px 10px; border-radius: 999px; display: flex; align-items: center; gap: 7px; box-shadow: 0 10px 26px rgba(0,0,0,0.28); transform: translate(-50%, -100%); }
     .hl-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); cursor: pointer; }
-    .sw-yellow { background: #fef08a; }
-    .sw-blue { background: #bae6fd; }
-    .sw-pink { background: #fbcfe8; }
+    .sw-yellow { background: #fef08a; } .sw-blue { background: #bae6fd; } .sw-pink { background: #fbcfe8; }
     .hl-tb-btn { background: #1e293b; color: #fff; border: 1px solid #475569; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .hl-tb-del { color: #fca5a5; border-color: #7f1d1d; }
 
-    #note-popover {
-      position: fixed; z-index: 210; width: 290px; background: #fff; border: 1.5px solid #cbd5e1;
-      border-radius: 12px; padding: 12px; box-shadow: 0 16px 38px rgba(0,0,0,0.22);
-    }
+    #note-popover { position: fixed; z-index: 210; width: 290px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; box-shadow: 0 16px 38px rgba(0,0,0,0.22); }
     #note-popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
     #note-textarea { width: 100%; height: 82px; padding: 8px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-family: var(--bb-sans); font-size: 13px; resize: vertical; outline: none; margin-bottom: 8px; }
     .note-pop-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 
-    /* ========== BUTTONS / HEADER ========== */
+    /* ========== COMMON UI ========== */
     .home-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; border-bottom: 1px solid var(--bb-border); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #0f172a; }
     .brand-badge { background: #111827; color: #fff; padding: 4px 9px; border-radius: 6px; font-size: 13px; letter-spacing: 0.5px; }
@@ -76,37 +67,58 @@
 
     /* ========== HOME ========== */
     #screen-home { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(180deg, #eff4fb 0%, #ffffff 45%); }
-    .home-container { max-width: 980px; width: 100%; margin: 32px auto; padding: 0 22px 60px; }
-    .home-hero { text-align: center; margin-bottom: 24px; }
+    .home-container { max-width: 1040px; width: 100%; margin: 30px auto; padding: 0 22px 60px; }
+    .home-hero { text-align: center; margin-bottom: 22px; }
     .home-hero h1 { font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-    .home-hero p { color: #475569; font-size: 15px; }
+    .home-hero p { color: #475569; font-size: 14.5px; }
 
-    .student-form-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04); display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
-    .field input, .field textarea, .field select { width: 100%; padding: 10px 13px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; background: #fff; }
+    .student-form-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04); display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .field input, .field textarea, .field select { width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; background: #fff; }
     .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--bb-blue); }
     .field input:disabled { background: #f1f5f9; color: #64748b; }
 
-    .home-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
-    .home-tab { padding: 9px 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 13.5px; color: #334155; cursor: pointer; transition: all 0.15s; }
+    .student-greeting { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 9px 14px; font-size: 13.5px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .home-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .home-tab { padding: 8px 15px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 13px; color: #334155; cursor: pointer; }
     .home-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .home-tab.btvn.active { background: var(--bb-teal); border-color: var(--bb-teal); }
     .home-tab.test.active { background: var(--bb-blue); border-color: var(--bb-blue); }
+    .home-selects { display: flex; gap: 8px; flex-wrap: wrap; }
+    .home-selects select { padding: 7px 11px; border: 1.5px solid #cbd5e1; border-radius: 999px; font-size: 13px; font-weight: 600; color: #334155; background: #fff; cursor: pointer; }
 
-    .section-heading { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: #0f172a; margin: 18px 0 12px; }
+    .section-heading { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; color: #0f172a; margin: 18px 0 12px; }
     .section-pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
     .pill-btvn { background: #ccfbf1; color: #0f766e; }
     .pill-test { background: #dbeafe; color: #1d4ed8; }
 
-    .sets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; margin-bottom: 18px; }
-    .set-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, border-color 0.15s; }
+    .sets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 15px; margin-bottom: 18px; }
+    .set-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, border-color 0.15s; }
     .set-card:hover { transform: translateY(-2px); border-color: var(--bb-blue); }
     .set-card.is-btvn:hover { border-color: var(--bb-teal); }
-    .set-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; background: #dbeafe; color: #1d4ed8; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
-    .set-tag.btvn { background: #ccfbf1; color: #0f766e; }
-    .set-card h3 { font-size: 18px; margin-bottom: 5px; line-height: 1.3; }
-    .set-meta { font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5; }
-    .empty-box { background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 22px; text-align: center; font-size: 14px; color: #64748b; margin-bottom: 18px; }
+    .set-card.is-done { border-color: #86efac; background: #f0fdf4; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .mini-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .t-btvn { background: #ccfbf1; color: #0f766e; text-transform: uppercase; }
+    .t-test { background: #dbeafe; color: #1d4ed8; text-transform: uppercase; }
+    .t-session { background: #f1f5f9; color: #334155; }
+    .t-reading { background: #ede9fe; color: #6d28d9; }
+    .t-writing { background: #fef3c7; color: #b45309; }
+    .t-math { background: #fce7f3; color: #be185d; }
+    .t-private { background: #fee2e2; color: #991b1b; }
+    .t-done { background: #dcfce7; color: #166534; }
+
+    .set-card h3 { font-size: 17.5px; margin-bottom: 5px; line-height: 1.3; }
+    .set-meta { font-size: 12.8px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
+    .dl-badge { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; margin-bottom: 12px; display: inline-block; }
+    .dl-ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .dl-soon { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .dl-late { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .empty-box { background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 20px; text-align: center; font-size: 13.5px; color: #64748b; margin-bottom: 16px; }
 
     /* ========== EXAM SCREEN ========== */
     #screen-exam { display: flex; flex-direction: column; height: 100vh; background: #fff; overflow: hidden; }
@@ -116,7 +128,7 @@
     .bb-timer-box { display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .bb-timer-value { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .bb-timer-value.urgent { color: var(--bb-red); }
-    .bb-timer-value.practice { font-size: 15px; color: var(--bb-teal); background: #ccfbf1; padding: 3px 12px; border-radius: 999px; }
+    .bb-timer-value.practice { font-size: 14px; color: var(--bb-teal); background: #ccfbf1; padding: 3px 12px; border-radius: 999px; }
     .bb-timer-toggle { background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 11px; cursor: pointer; }
     .bb-top-tools { display: flex; justify-content: flex-end; }
     .bb-tool-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
@@ -127,10 +139,8 @@
     .hl-hint { font-size: 12px; color: #475569; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 6px 10px; margin: 0 auto 14px; max-width: 620px; }
 
     .bb-passage { font-family: var(--bb-serif); font-size: 16.5px; line-height: 1.75; color: #111827; max-width: 620px; margin: 0 auto; }
-    .bb-passage p { margin-bottom: 12px; }
-    .bb-passage p:last-child { margin-bottom: 0; }
-    .bb-passage ul { margin-top: 10px; padding-left: 22px; }
-    .bb-passage li { margin-bottom: 8px; }
+    .bb-passage p { margin-bottom: 12px; } .bb-passage p:last-child { margin-bottom: 0; }
+    .bb-passage ul { margin-top: 10px; padding-left: 22px; } .bb-passage li { margin-bottom: 8px; }
     .bb-blank { display: inline-block; min-width: 66px; border-bottom: 1.8px solid #111827; height: 1em; vertical-align: baseline; margin: 0 2px; }
 
     .q-notes-panel { max-width: 620px; margin: 18px auto 0; border-top: 1px solid #e2e8f0; padding-top: 10px; font-size: 13px; }
@@ -158,7 +168,6 @@
     .bb-opt.selected .bb-opt-letter { background: var(--bb-blue); border-color: var(--bb-blue); color: #fff; }
     .bb-opt-text { font-family: var(--bb-serif); font-size: 15.5px; line-height: 1.48; }
     .bb-opt-text p { margin: 0; }
-
     .bb-elim-btn { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #64748b; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: line-through; display: none; align-items: center; justify-content: center; }
     .elim-mode .bb-elim-btn { display: inline-flex; }
     .bb-elim-btn.active { background: #1e293b; color: #fff; text-decoration: none; }
@@ -172,8 +181,7 @@
     .bb-popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .bb-legend { display: flex; justify-content: center; gap: 16px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 7px 0; margin-bottom: 14px; font-size: 12px; }
     .legend-dot { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
-    .dot-answered { background: var(--bb-blue); }
-    .dot-unanswered { border: 1.5px dashed #334155; }
+    .dot-answered { background: var(--bb-blue); } .dot-unanswered { border: 1.5px dashed #334155; }
     .dot-review { background: var(--bb-red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
 
     .bb-q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 16px; }
@@ -205,7 +213,7 @@
 
     /* ========== ADMIN ========== */
     #screen-admin { min-height: 100vh; background: #f1f5f9; }
-    .admin-container { max-width: 1240px; margin: 0 auto; padding: 20px 20px 60px; }
+    .admin-container { max-width: 1260px; margin: 0 auto; padding: 20px 20px 60px; }
     .admin-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .admin-tab { padding: 9px 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 13.5px; color: #334155; cursor: pointer; }
     .admin-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
@@ -220,24 +228,20 @@
     .admin-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .admin-filters input, .admin-filters select { padding: 7px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
     .admin-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-    th { background: #f8fafc; font-size: 11.5px; text-transform: uppercase; color: #475569; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; font-size: 11px; text-transform: uppercase; color: #475569; font-weight: 700; }
     .badge-score { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; background: #e0f2fe; color: #0369a1; }
-    .badge-score.high { background: #dcfce7; color: #166534; }
-    .badge-score.low { background: #fee2e2; color: #991b1b; }
-    .badge-btvn { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; background: #ccfbf1; color: #0f766e; }
-    .badge-test { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; background: #dbeafe; color: #1d4ed8; }
-    .import-grid { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 120px; gap: 12px; margin-bottom: 12px; }
+    .badge-score.high { background: #dcfce7; color: #166534; } .badge-score.low { background: #fee2e2; color: #991b1b; }
+    .import-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
     .preview-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 13px; color: #166534; }
-    .ai-exp-html p { margin-bottom: 5px; }
-    .ai-exp-html p:last-child { margin-bottom: 0; }
+    .ai-exp-html p { margin-bottom: 5px; } .ai-exp-html p:last-child { margin-bottom: 0; }
 
     @media (max-width: 900px) {
       .bb-main { grid-template-columns: 1fr; overflow-y: auto; }
       .bb-pane-left { border-right: none; border-bottom: 3px solid #cbd5e1; overflow-y: visible; }
       .bb-pane { padding: 20px 16px; overflow-y: visible; }
-      .student-form-card, .import-grid { grid-template-columns: 1fr; }
+      .student-form-card, .import-grid-3 { grid-template-columns: 1fr; }
       .bb-topbar, .bb-bottombar { padding: 10px 12px; }
     }
   </style>
@@ -263,19 +267,41 @@
 
     <div class="student-form-card">
       <div class="field">
-        <label for="input-name">Họ và tên học sinh *</label>
-        <input type="text" id="input-name" placeholder="VD: Nguyễn Minh Anh" />
+        <label for="input-name">Họ và tên học sinh * (nhập để lọc bài được giao riêng)</label>
+        <input type="text" id="input-name" placeholder="VD: Nguyễn Minh Anh" oninput="onStudentIdentityChange()" />
       </div>
       <div class="field">
         <label for="input-class">Lớp / Nhóm (không bắt buộc)</label>
-        <input type="text" id="input-class" placeholder="VD: SAT 1400 - K12" />
+        <input type="text" id="input-class" placeholder="VD: SAT 1400 - K12" oninput="onStudentIdentityChange()" />
       </div>
     </div>
 
-    <div class="home-tabs">
-      <button class="home-tab active" id="home-tab-all" onclick="setHomeFilter('all')">Tất cả</button>
-      <button class="home-tab btvn" id="home-tab-btvn" onclick="setHomeFilter('btvn')">📝 BTVN (Không tính giờ)</button>
-      <button class="home-tab test" id="home-tab-test" onclick="setHomeFilter('test')">⏱ Bài Test (Tính giờ)</button>
+    <div class="student-greeting" id="student-greeting">
+      <span>👋 Nhập <strong>Họ và tên</strong> ở trên để xem bài tập được giao riêng cho bạn &amp; theo dõi bài đã nộp.</span>
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+        <input type="checkbox" id="chk-show-only-mine" checked onchange="renderSetCards()" />
+        Chỉ hiện bài giao cho tôi / chung
+      </label>
+    </div>
+
+    <div class="home-filter-bar">
+      <div class="home-tabs">
+        <button class="home-tab active" id="home-tab-all" onclick="setHomeFilter('all')">Tất cả</button>
+        <button class="home-tab btvn" id="home-tab-btvn" onclick="setHomeFilter('btvn')">📝 BTVN</button>
+        <button class="home-tab test" id="home-tab-test" onclick="setHomeFilter('test')">⏱ Bài Test</button>
+      </div>
+      <div class="home-selects">
+        <select id="home-filter-session" onchange="renderSetCards()">
+          <option value="all">Tất cả buổi</option>
+        </select>
+        <select id="home-filter-skill" onchange="renderSetCards()">
+          <option value="all">Tất cả kỹ năng</option>
+          <option value="Reading">Reading</option>
+          <option value="Writing">Writing</option>
+          <option value="R&W">R&amp;W</option>
+          <option value="Math">Math</option>
+        </select>
+      </div>
     </div>
 
     <div id="sets-loading-note" style="font-size:12.5px;color:#64748b;margin-bottom:10px;text-align:center;" class="hidden">⏳ Đang tải thêm bài tập mới...</div>
@@ -291,7 +317,7 @@
 <div id="screen-exam" class="hidden">
   <header class="bb-topbar">
     <div class="bb-section-info">
-      <h2 id="exam-title">Section 1: Reading and Writing</h2>
+      <h2 id="exam-title">Section 1</h2>
       <button class="bb-directions-btn" onclick="openDirections()">Directions ▾</button>
     </div>
     <div class="bb-timer-box">
@@ -306,7 +332,7 @@
 
   <main class="bb-main">
     <section class="bb-pane bb-pane-left">
-      <div class="hl-hint">💡 <strong>Mẹo:</strong> Bôi đen đoạn văn để tô màu <strong>Highlight</strong> hoặc bấm <strong>+ Add Note</strong> ghi chú. Bấm vào chỗ đã tô để xem/sửa/xóa.</div>
+      <div class="hl-hint">💡 <strong>Mẹo:</strong> Bôi đen đoạn văn để tô màu <strong>Highlight</strong> hoặc <strong>+ Add Note</strong>. Bấm vào chỗ đã tô để xem/sửa/xóa.</div>
       <div class="bb-passage" id="q-passage"></div>
       <div class="q-notes-panel hidden" id="q-notes-panel">
         <strong style="font-size:12px;color:#475569;">📝 Ghi chú của bạn ở câu này:</strong>
@@ -396,7 +422,7 @@
 <div class="modal-backdrop hidden" id="directions-modal" onclick="if(event.target===this) closeDirections()">
   <div class="modal-box">
     <h3>Section Directions</h3>
-    <p>Read each passage and question carefully, and choose the single best answer. Select any text in the passage to <strong>highlight</strong> (yellow, blue, or pink) or add a <strong>note</strong>. Use <strong>ABC</strong> to cross out choices and <strong>Mark for Review</strong> to flag questions.</p>
+    <p>Read each passage and question carefully, and choose the single best answer. Select any text in the passage to <strong>highlight</strong> or add a <strong>note</strong>. Use <strong>ABC</strong> to cross out options and <strong>Mark for Review</strong> to flag questions.</p>
     <div style="text-align:right;"><button class="btn-primary" onclick="closeDirections()">Close</button></div>
   </div>
 </div>
@@ -465,7 +491,7 @@
 <div class="modal-backdrop hidden" id="admin-login-modal" onclick="if(event.target===this) closeAdminLogin()">
   <div class="modal-box" style="max-width:390px;">
     <h3>Admin / Giáo viên</h3>
-    <p>Nhập mật khẩu để xem bài nộp, giải thích &amp; đăng BTVN / Bài Test mới.</p>
+    <p>Nhập mật khẩu để xem bài nộp, giải thích &amp; giao bài tập.</p>
     <div class="field" style="margin-bottom:12px;">
       <input type="password" id="admin-pw-input" placeholder="Mật khẩu Admin" onkeydown="if(event.key==='Enter') verifyAdminLogin()" />
     </div>
@@ -494,7 +520,7 @@
   <div class="admin-container">
     <div class="admin-tabs">
       <button class="admin-tab active" id="tab-btn-subs" onclick="switchAdminTab('subs')">📋 Bài nộp học sinh</button>
-      <button class="admin-tab" id="tab-btn-sets" onclick="switchAdminTab('sets')">➕ Quản lý đề thi (Đăng JSON)</button>
+      <button class="admin-tab" id="tab-btn-sets" onclick="switchAdminTab('sets')">➕ Quản lý đề thi (Giao bài &amp; Deadline)</button>
     </div>
 
     <!-- TAB A: SUBMISSIONS -->
@@ -538,32 +564,40 @@
       </div>
     </div>
 
-    <!-- TAB B: MANAGE SETS / IMPORT JSON -->
+    <!-- TAB B: MANAGE SETS -->
     <div id="admin-tab-sets" class="hidden">
       <div class="admin-panel">
-        <h3 style="font-size:17px;margin-bottom:6px;">➕ Đăng BTVN hoặc Bài Test mới từ JSON</h3>
-        <p style="font-size:13px;color:#475569;margin-bottom:14px;">
-          Chọn file <strong>.json</strong> hoặc dán trực tiếp JSON (format <code>examName</code>, <code>questions</code>, <code>content</code>, <code>answerLabel</code>, <code>correctAnswer</code>, <code>answers</code>, <code>aiExplanation</code>). Chọn <strong>BTVN</strong> sẽ tự động tắt giới hạn thời gian!
+        <h3 style="font-size:17px;margin-bottom:6px;">➕ Đăng bài mới (BTVN / Test · Buổi · Kỹ năng · Giao riêng · Deadline)</h3>
+        <p style="font-size:13px;color:#475569;margin-bottom:12px;">
+          Chọn file <strong>.json</strong> hoặc dán nội dung JSON. Mục <strong>Giao cho</strong> để trống sẽ hiện cho tất cả học sinh.
         </p>
 
-        <div class="field" style="margin-bottom:12px;">
+        <div class="field" style="margin-bottom:10px;">
           <label for="json-file-input">Tải file .json từ máy (tùy chọn):</label>
           <input type="file" id="json-file-input" accept=".json,application/json" onchange="handleJsonFileUpload(event)" />
         </div>
-
         <div class="field" style="margin-bottom:12px;">
           <label for="json-paste-input">Hoặc dán nội dung JSON vào đây:</label>
-          <textarea id="json-paste-input" rows="8" placeholder='{"examName": "...", "questions": [ ... ]}' oninput="previewImportedJson()"></textarea>
+          <textarea id="json-paste-input" rows="6" placeholder='{"examName": "...", "questions": [ ... ]}' oninput="previewImportedJson()"></textarea>
         </div>
 
-        <div class="import-grid">
+        <div class="import-grid-3">
           <div class="field">
             <label for="import-title">Tên bài hiển thị cho HS *</label>
             <input type="text" id="import-title" placeholder="Tự lấy từ examName..." />
           </div>
           <div class="field">
-            <label for="import-subtitle">Mô tả ngắn (tùy chọn)</label>
-            <input type="text" id="import-subtitle" placeholder="VD: Buổi 6 · Cross-Text" />
+            <label for="import-session">Buổi học (tùy chọn)</label>
+            <input type="text" id="import-session" placeholder="VD: Buổi 6" />
+          </div>
+          <div class="field">
+            <label for="import-skill">Kỹ năng</label>
+            <select id="import-skill">
+              <option value="Reading">Reading</option>
+              <option value="Writing">Writing</option>
+              <option value="R&W" selected>R&amp;W (Chung)</option>
+              <option value="Math">Math</option>
+            </select>
           </div>
           <div class="field">
             <label for="import-category">Loại bài *</label>
@@ -573,8 +607,23 @@
             </select>
           </div>
           <div class="field">
-            <label for="import-time">Số phút</label>
+            <label for="import-time">Số phút (chỉ Bài Test)</label>
             <input type="number" id="import-time" min="1" max="180" value="10" disabled />
+          </div>
+          <div class="field">
+            <label for="import-deadline">Hạn nộp / Deadline (tùy chọn)</label>
+            <input type="datetime-local" id="import-deadline" />
+          </div>
+        </div>
+
+        <div class="import-grid-3" style="grid-template-columns:1.4fr 1fr;">
+          <div class="field">
+            <label for="import-assigned">Giao riêng cho HS / Lớp (ngăn cách dấu phẩy, để trống = TẤT CẢ)</label>
+            <input type="text" id="import-assigned" placeholder="VD: Minh Anh, Gia Huy, SAT 1400" />
+          </div>
+          <div class="field">
+            <label for="import-subtitle">Mô tả ngắn (tùy chọn)</label>
+            <input type="text" id="import-subtitle" placeholder="VD: Cross-Text Connections Easy" />
           </div>
         </div>
 
@@ -590,19 +639,52 @@
 
       <div class="admin-panel">
         <div class="admin-toolbar">
-          <h3 style="font-size:16px;">Danh sách đề đã đăng online (từ tab <code>DeThi</code>)</h3>
+          <h3 style="font-size:16px;">Danh sách đề đã đăng online</h3>
           <button class="btn-ghost" onclick="loadRemoteSets(true)">↻ Tải lại danh sách đề</button>
         </div>
         <div class="admin-table-wrap">
           <table>
             <thead>
-              <tr><th>Loại</th><th>Tên bài</th><th>Mô tả</th><th>Số câu</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr>
+              <tr><th>Loại / KN</th><th>Buổi</th><th>Tên bài</th><th>Giao cho</th><th>Deadline</th><th>Câu</th><th>Trạng thái</th><th>Thao tác</th></tr>
             </thead>
             <tbody id="remote-sets-tbody"></tbody>
           </table>
         </div>
-        <p style="font-size:12px;color:#64748b;margin-top:10px;">* 5 Set mặc định (Set 1 → Set 5) hiện nằm trong mục <strong>Bài Test (12 phút)</strong>.</p>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Set Meta Modal -->
+<div class="modal-backdrop hidden" id="edit-set-modal" onclick="if(event.target===this) closeEditSetModal()">
+  <div class="modal-box" style="max-width:540px;">
+    <h3>Chỉnh sửa thông tin bài tập</h3>
+    <input type="hidden" id="edit-set-id" />
+    <div class="import-grid-3" style="grid-template-columns:1fr 1fr;">
+      <div class="field"><label>Tên bài</label><input type="text" id="edit-set-title" /></div>
+      <div class="field"><label>Buổi học</label><input type="text" id="edit-set-session" placeholder="VD: Buổi 6" /></div>
+      <div class="field">
+        <label>Kỹ năng</label>
+        <select id="edit-set-skill">
+          <option value="Reading">Reading</option><option value="Writing">Writing</option>
+          <option value="R&W">R&amp;W</option><option value="Math">Math</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Loại bài</label>
+        <select id="edit-set-category" onchange="document.getElementById('edit-set-time').disabled = (this.value==='btvn')">
+          <option value="btvn">BTVN (Không tính giờ)</option>
+          <option value="test">Bài Test (Tính giờ)</option>
+        </select>
+      </div>
+      <div class="field"><label>Số phút</label><input type="number" id="edit-set-time" min="1" max="180" /></div>
+      <div class="field"><label>Deadline</label><input type="datetime-local" id="edit-set-deadline" /></div>
+    </div>
+    <div class="field" style="margin-bottom:10px;"><label>Giao riêng cho (ngăn cách dấu phẩy, để trống = tất cả)</label><input type="text" id="edit-set-assigned" /></div>
+    <div class="field" style="margin-bottom:14px;"><label>Mô tả ngắn</label><input type="text" id="edit-set-subtitle" /></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn-ghost" onclick="closeEditSetModal()">Hủy</button>
+      <button class="btn-primary" onclick="saveEditSetMeta()">Lưu thay đổi</button>
     </div>
   </div>
 </div>
@@ -629,47 +711,92 @@ const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxY8LOWC2rG
 const ADMIN_PASS_KEY = "sat_bb_admin_pw";
 const RESULTS_KEY = "sat_bb_results_v2";
 const REMOTE_SETS_CACHE_KEY = "sat_bb_remote_sets_v1";
+const STUDENT_PROFILE_KEY = "sat_bb_student_profile";
 const LETTERS = ["A", "B", "C", "D"];
 const B = '<span class="bb-blank"></span>';
 const DEFAULT_PROMPT = "Which choice completes the text with the most logical and precise word, phrase, or punctuation?";
 
-function decodeKey(encoded) {
-  const raw = atob(encoded);
-  return raw.split("").map((ch, idx) => ch.charCodeAt(0) ^ (0x5a + idx));
+function decodeKey(encoded) { const raw = atob(encoded); return raw.split("").map((ch, idx) => ch.charCodeAt(0) ^ (0x5a + idx)); }
+function encodeKey(arr) { return btoa(arr.map((v, idx) => String.fromCharCode(v ^ (0x5a + idx))).join("")); }
+function escapeHtml(str) { return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+function sanitizeBasicHtml(html) { return String(html || "").replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "").replace(/\son\w+="[^"]*"/gi, "").replace(/\son\w+='[^']*'/gi, ""); }
+
+function normVN(str) {
+  return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
 }
-function encodeKey(arr) {
-  const raw = arr.map((v, idx) => String.fromCharCode(v ^ (0x5a + idx))).join("");
-  return btoa(raw);
+
+function packSubtitle(text, meta) {
+  const clean = String(text || "").replace(/\|\|meta:.*?\|\|/g, "").replace(/^\s*\[BTVN\]\s*/i, "").trim();
+  const compact = {};
+  if (meta.category) compact.c = meta.category;
+  if (meta.session) compact.s = meta.session;
+  if (meta.skill) compact.k = meta.skill;
+  if (meta.assignedTo) compact.a = meta.assignedTo;
+  if (meta.deadline) compact.d = meta.deadline;
+  const prefix = meta.category === "btvn" ? "[BTVN] " : "";
+  return `${prefix}${clean} ||meta:${JSON.stringify(compact)}||`.trim();
 }
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, ch => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[ch]));
+
+function extractSetMeta(s) {
+  const rawSub = String(s.subtitle || "");
+  let meta = {};
+  const m = rawSub.match(/\|\|meta:(.*?)\|\|/);
+  if (m) { try { meta = JSON.parse(m[1]); } catch {} }
+  const cleanSub = rawSub.replace(/\|\|meta:.*?\|\|/g, "").replace(/^\s*\[BTVN\]\s*/i, "").trim();
+  const category = s.category || meta.c || (/^\s*\[BTVN\]/i.test(rawSub) || Number(s.timeMinutes) === 0 ? "btvn" : "test");
+  return {
+    category,
+    session: s.session || meta.s || "",
+    skill: s.skill || meta.k || "R&W",
+    assignedTo: s.assignedTo || meta.a || "",
+    deadline: s.deadline || meta.d || "",
+    cleanSubtitle: cleanSub
+  };
 }
-function sanitizeBasicHtml(html) {
-  return String(html || "")
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/\son\w+="[^"]*"/gi, "")
-    .replace(/\son\w+='[^']*'/gi, "");
+function isBtvnSet(s) { return s ? extractSetMeta(s).category === "btvn" : false; }
+
+function isAssignedToStudent(assignedStr, studentName, studentClass) {
+  const raw = String(assignedStr || "").trim();
+  if (!raw || ["all", "tat ca", "ca lop"].includes(normVN(raw))) return true;
+  const targets = raw.split(",").map(normVN).filter(Boolean);
+  if (!targets.length) return true;
+  const nName = " " + normVN(studentName) + " ";
+  const nCls = " " + normVN(studentClass) + " ";
+  if (nName.trim().length < 2 && nCls.trim().length < 1) return false;
+  return targets.some(t => nName.includes(" " + t + " ") || nCls.includes(" " + t + " ") || normVN(studentName) === t || normVN(studentClass) === t);
 }
-function isBtvnSet(s) {
-  if (!s) return false;
-  if (s.category === "btvn") return true;
-  if (/^\s*\[BTVN\]/i.test(String(s.subtitle || ""))) return true;
-  if (Number(s.timeMinutes) === 0) return true;
-  return false;
+
+function getDeadlineInfo(dlStr) {
+  if (!dlStr) return null;
+  const dt = new Date(dlStr);
+  if (isNaN(dt.getTime())) return null;
+  const diffMs = dt.getTime() - Date.now();
+  const label = dt.toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  if (diffMs < 0) return { label, cls: "dl-late", text: `Quá hạn (${label})`, isLate: true };
+  const diffHrs = diffMs / 3600000;
+  if (diffHrs <= 24) {
+    const h = Math.max(1, Math.floor(diffHrs));
+    return { label, cls: "dl-soon", text: `Sắp hết hạn · còn ${h}h (${label})`, isLate: false };
+  }
+  const d = Math.floor(diffHrs / 24);
+  return { label, cls: "dl-ok", text: `Hạn: ${label} (còn ${d} ngày)`, isLate: false };
 }
-function cleanSubtitle(sub) {
-  return String(sub || "").replace(/^\s*\[BTVN\]\s*/i, "").trim();
+
+function skillTagClass(skill) {
+  const k = normVN(skill);
+  if (k.includes("reading") && !k.includes("writing")) return "t-reading";
+  if (k.includes("writing")) return "t-writing";
+  if (k.includes("math")) return "t-math";
+  return "t-session";
 }
 
 /* =====================================================================
-   5 SET MẶC ĐỊNH (BÀI TEST — ĐỔI category:"btvn" NẾU MUỐN CHUYỂN THÀNH BTVN)
+   5 SET MẶC ĐỊNH
    ===================================================================== */
 const BUILT_IN_SETS = [
   {
     id: "Set 1", title: "Set 1", subtitle: "Transitions, Punctuation, Grammar & Synthesis",
-    category: "test", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
+    category: "test", session: "Buổi 1", skill: "Writing", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
       { passage: `While ancient cities are often imagined to have been more sustainable than modern ones, the tension between urban life and the environment has deep roots. ${B} the development of the ancient city of Akko six thousand years ago transformed dense coastal forests into a dry, shrubby grassland.`, prompt: "Which choice completes the text with the most logical transition?", options: ["However,", "Hence,", "Furthermore,", "For example,"] },
       { passage: `In the eyes of the colonial British administration, Samuel Adams was an outlaw. ${B} he often behaved like one: he erased his fingerprints, refused to copy his letters, and destroyed piles of his papers to prevent them from falling into enemy hands.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Specifically,", "Indeed,", "Nevertheless,", "On the other hand,"] },
@@ -684,20 +811,20 @@ const BUILT_IN_SETS = [
     ],
     explanations: [
       "Câu 2 nêu ví dụ cụ thể (thành phố cổ Akko) minh họa cho nhận định chung ở câu 1 → 'For example,'.",
-      "'Indeed,' nhấn mạnh và củng cố nhận định trước đó: người Anh coi ông là tội phạm và quả thực ông hành xử như vậy.",
-      "Tương phản giữa tổ tiên mèo sống độc lập và quá trình thuần hóa giúp chúng hình thành quan hệ xã hội → 'Still,'.",
-      "Cần dấu gạch ngang dài (—) để đóng cụm giải thích mở đầu bằng 'self-regulation—'.",
-      "Tính từ sở hữu số nhiều 'their' quy chiếu về 'the works' / 'figures'.",
-      "Cụm đồng vị 'a discovery that suggests...' bổ nghĩa cho mệnh đề trước; không dùng ';' và không đặt ',' giữa 'discovery' và 'that'.",
-      "Chủ ngữ chính là 'the role' (số ít) → 'has been'.",
-      "A/B mắc lỗi dangling modifier; C là comma splice; D nối đúng 2 mệnh đề độc lập bằng ', and'.",
-      "Nhấn mạnh cả sự tăng nhanh lẫn giảm mạnh độ phổ biến của game show chỉ trong 1 thập kỷ.",
+      "'Indeed,' nhấn mạnh và củng cố nhận định trước đó.",
+      "Tương phản giữa tổ tiên mèo sống độc lập và quá trình thuần hóa → 'Still,'.",
+      "Cần dấu '—' đóng cụm giải thích mở đầu bằng 'self-regulation—'.",
+      "'their' quy chiếu về 'the works' / 'figures' (số nhiều).",
+      "Cụm đồng vị 'a discovery that suggests...'; không dùng ';' và không đặt ',' giữa 'discovery' và 'that'.",
+      "Chủ ngữ chính 'the role' (số ít) → 'has been'.",
+      "A/B lỗi dangling modifier; C là comma splice; D nối đúng 2 mệnh đề bằng ', and'.",
+      "Nhấn mạnh cả sự tăng nhanh lẫn giảm mạnh độ phổ biến chỉ trong 1 thập kỷ.",
       "Nhấn mạnh công dụng y học của mật ong (trị vấn đề da và giảm dị ứng)."
     ]
   },
   {
     id: "Set 2", title: "Set 2", subtitle: "Transitions, Boundaries, Subject-Verb & Synthesis",
-    category: "test", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
+    category: "test", session: "Buổi 2", skill: "Writing", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
       { passage: `Magnesium, phosphorous, and zinc, which the human body requires to carry out its basic functions, cannot be produced internally. ${B} people must obtain them from food and drink.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Therefore,", "Nevertheless,", "Subsequently,", "To illustrate,"] },
       { passage: `While much of mathematics research focuses on developing proofs for conjectures, it is often impossible to check that a hypothesis is true in all cases. Mathematician Melanie Wood uses statistics to verify these hypotheses. ${B} she develops probabilistic models for natural numbers and integers to see how they behave on average.`, prompt: "Which choice completes the text with the most logical transition?", options: ["However,", "Consequently,", "Meanwhile,", "Specifically,"] },
@@ -711,21 +838,16 @@ const BUILT_IN_SETS = [
       { passage: `While researching a topic, a student has taken the following notes:<ul><li>The ATLAS program uses the Large Hadron Collider (LHC) to obtain precise measurements about the formation of the universe.</li><li>The LHC is five stories tall, weighs 7,000 tons, and has more than 1,500 miles of cable.</li><li>More than 5,000 researchers are involved.</li><li>Monica Dunford is the coordinator for research on the Standard Model in physics.</li><li>Silvia Franchini oversees data collection for the project.</li></ul>`, prompt: "The student wants to introduce the scope and purpose of the ATLAS program. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["The ATLAS experiment was officially funded in 1995; additional countries, universities, and laboratories joined in subsequent years.", "Researchers from dozens of institutions on nearly every continent participate in research at ATLAS.", "The ATLAS program employs thousands of researchers who use complex tools to investigate the origins of the universe.", "As part of the ATLAS program, Monica Dunford coordinates research on the Standard Model, while Silvia Franchini oversees data collection."] }
     ],
     explanations: [
-      "Quan hệ nhân quả: cơ thể không tự sản xuất được → 'Therefore,'.",
-      "'Specifically,' cụ thể hóa cách Melanie Wood dùng thống kê.",
-      "Tương phản giữa glucose và chất tạo ngọt nhân tạo → 'in contrast,'.",
-      "Hai câu độc lập cần tách bằng dấu chấm '.' sau 'supplies'.",
-      "Hai mệnh đề độc lập cần tách bằng dấu chấm '.' sau 'Latin'.",
-      "Không đặt dấu phẩy giữa chức danh + tên riêng và chủ ngữ + động từ.",
-      "Chủ ngữ 'identifying...' là danh động từ số ít → 'has proven'.",
-      "Quy chiếu về 'each robot' (số ít) → 'its'.",
-      "Làm nổi bật nguồn gốc đa dạng của gumbo.",
-      "Kết hợp cả quy mô (thousands of researchers, complex tools) lẫn mục đích (origins of the universe)."
+      "Nhân quả → 'Therefore,'.", "'Specifically,' cụ thể hóa cách Melanie Wood dùng thống kê.",
+      "Tương phản giữa glucose và chất tạo ngọt → 'in contrast,'.", "Hai câu độc lập tách bằng '.' sau 'supplies'.",
+      "Hai câu độc lập tách bằng '.' sau 'Latin'.", "Không đặt ',' giữa chức danh + tên riêng và chủ ngữ + động từ.",
+      "Chủ ngữ 'identifying...' số ít → 'has proven'.", "Quy chiếu 'each robot' (số ít) → 'its'.",
+      "Làm nổi bật nguồn gốc đa dạng.", "Kết hợp quy mô và mục đích của ATLAS."
     ]
   },
   {
     id: "Set 3", title: "Set 3", subtitle: "Transitions, Pronouns, Agreement & Synthesis",
-    category: "test", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
+    category: "test", session: "Buổi 3", skill: "Writing", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
       { passage: `Most organisms that carry out photosynthesis are able to produce food directly from carbon dioxide and water using energy from light. However, not all organisms use carbon dioxide as a source of carbon atoms for this process. ${B} photoheterotrophs use organic compounds rather than carbon dioxide as a source of carbon.`, prompt: "Which choice completes the text with the most logical transition?", options: ["For instance,", "Meanwhile,", "Furthermore,", "Nevertheless,"] },
       { passage: `By the beginning of the 20th century, the sonnet had become an antiquated poetic style. Claude McKay, however, found it an ideal medium to convey his ideas. Many modernists criticized his use of the form. ${B} he persevered and created a significant number of sonnets.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Moreover,", "Likewise,", "Indeed,", "Nevertheless,"] },
@@ -739,21 +861,15 @@ const BUILT_IN_SETS = [
       { passage: `While researching a topic, a student has taken the following notes:<ul><li>Cai Lun, director of the Imperial Workshop in China, is generally credited with having created paper in 105 CE.</li><li>According to a legend that developed centuries later, he was inspired by a nest of paper wasps.</li><li>He soaked and pressed plant fibers until they lay flat.</li><li>In 2006, archaeologists discovered plant-based specimens with Chinese characters dating to 8 CE.</li><li>This suggests that paper was made in China before Cai Lun’s time.</li></ul>`, prompt: "The student wants to point out that Cai Lun was not the true inventor of paper to an audience unfamiliar with him. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["While legend held that Cai Lun was responsible for making the first real paper in 105 C.E., that myth did not develop until hundreds of years later.", "Twenty-first century findings suggest that paper production actually began in China as early as 8 C.E. rather than in 105 C.E. as was previous believed.", "Although the invention of paper is often attributed to Cai Lun, a court official during the Han Dynasty, his main innovation was to soak and press plant fibers until they were flat enough to be written on.", "Cai Lun, a Han Dynasty court official, was said to have been inspired to create paper after examining a nest of paper wasps."] }
     ],
     explanations: [
-      "'For instance,' nêu ví dụ cụ thể (photoheterotrophs).",
-      "'Nevertheless,' chỉ sự tương phản: bị chỉ trích nhưng vẫn kiên trì.",
-      "'however,' đối lập 15–20 Hz với >50 Hz.",
-      "'Therefore,' nhân quả: tăng sản lượng → nuôi thêm 10 triệu người.",
-      "Hai câu độc lập cần tách bằng '.' trước 'However,'.",
-      "Chủ ngữ 'Jane and Maria Porter' số nhiều → 'They were'.",
-      "Mệnh đề 'Although ...' cần 1 dấu phẩy trước mệnh đề chính, không thêm 'but'.",
-      "Chủ ngữ 'the silk' số ít; không tách dấu phẩy sau 'silkworms' → 'has'.",
-      "Chủ ngữ ghép số nhiều → 'give'.",
-      "Giới thiệu Cai Lun và chỉ rõ đóng góp chính chỉ là cải tiến ngâm/ép sợi."
+      "'For instance,' nêu ví dụ cụ thể.", "'Nevertheless,' chỉ tương phản.", "'however,' đối lập 15–20 Hz với >50 Hz.",
+      "'Therefore,' nhân quả.", "Tách 2 câu bằng '.' trước 'However,'.", "'They were' (số nhiều).",
+      "Mệnh đề 'Although...' cần 1 dấu phẩy, không thêm 'but'.", "Chủ ngữ 'the silk' số ít → 'has'.",
+      "Chủ ngữ ghép số nhiều → 'give'.", "Giới thiệu Cai Lun và chỉ rõ đóng góp chính của ông."
     ]
   },
   {
     id: "Set 4", title: "Set 4", subtitle: "Transitions, Punctuation, Modifiers & Synthesis",
-    category: "test", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
+    category: "test", session: "Buổi 4", skill: "Writing", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
       { passage: `One criticism that is commonly leveled against remote work is that employees, who work from home, have difficulty controlling the boundary between their personal and professional lives. ${B} in a recent survey, remote workers reported a fairly good fit—5.3 on a 7-point scale—between their work and non-work lives.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Therefore,", "Similarly,", "However,", "Moreover,"] },
       { passage: `As a college student at Mt. Holyoke, the playwright Suzanne-Lori Parks was steered toward writing plays rather than fiction because of her penchant for drama. ${B} she had a tendency to act out all the characters’ voices when she read her short stories aloud in class.`, prompt: "Which choice completes the text with the most logical transition?", options: ["As such,", "Specifically,", "In addition,", "Consequently,"] },
@@ -767,21 +883,15 @@ const BUILT_IN_SETS = [
       { passage: `While researching a topic, a student has taken the following notes:<ul><li>The “colossal heads” are the most famous artworks produced by the Olmecs, the first Mesoamerican civilization (1200 BCE – 400 CE).</li><li>Scholars theorize that the heads depicted Olmec rulers.</li><li>They were carved from boulders weighing between 6 and almost 50 tons.</li><li>Each one wears a headdress whose meaning is unclear.</li><li>The monument at Takalik Abaj in Guatemala is the only sculpture outside the Olmec heartland.</li></ul>`, prompt: "The student wants to emphasize the mystery surrounding the sculptures. Which choice most effectively uses relevant information from the notes to achieve this goal?", options: ["The faces, which scholars believe may represent Olmec rulers, sit below headdresses of unknown significance.", "Only one of the heads is located outside the Olmec heartland.", "While all of the heads are immense, they do vary in size: the smallest weigh six tons, whereas the largest ones weigh 50.", "The Olmecs, who created the first civilization in Mesoamerica, carved a series of enormous stone heads."] }
     ],
     explanations: [
-      "'However,' tương phản giữa lời chỉ trích và khảo sát tích cực.",
-      "'Specifically,' nêu ví dụ cụ thể về 'penchant for drama'.",
-      "Dấu ':' giới thiệu nhân tố khác là gì.",
-      "Dấu ',' đúng trước cụm phân từ 'dispersing...'.",
-      "Hai câu độc lập cần tách bằng '.' sau 'cold'.",
-      "Dấu '—' nối cụm đồng vị chú thích rõ nghĩa.",
-      "Quy chiếu về 'The poles' số nhiều → 'they'.",
-      "Cần chủ ngữ chủ động 'the cyclists' khớp với 'their 41-day journey'.",
-      "Nêu rõ khác biệt giữa giáp sớm (che ngực) và giáp tấm (toàn thân).",
-      "Nhấn mạnh sự bí ẩn qua 'may represent' và 'unknown significance'."
+      "'However,' tương phản.", "'Specifically,' nêu chi tiết cụ thể.", "Dấu ':' giới thiệu lời giải thích.",
+      "Dấu ',' trước cụm phân từ.", "Tách 2 câu bằng '.' sau 'cold'.", "Dấu '—' nối cụm đồng vị.",
+      "'they' quy chiếu 'The poles'.", "Chủ ngữ chủ động 'the cyclists'.",
+      "Nêu rõ khác biệt giữa giáp sớm và giáp tấm.", "Nhấn mạnh yếu tố bí ẩn."
     ]
   },
   {
     id: "Set 5", title: "Set 5", subtitle: "Transitions, Punctuation, Parallelism & Synthesis",
-    category: "test", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
+    category: "test", session: "Buổi 5", skill: "Writing", timeMinutes: TIME_LIMIT_MINUTES, active: true, key: "",
     questions: [
       { passage: `Advocates of space exploration often hope for a fully developed space economy driven by widespread demand. ${B} a path toward this future remains unclear. Space tourism, zero-gravity manufacturing, and asteroid mining all show promise, but none of them is commercially viable yet.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Indeed,", "Consequently,", "However,", "Furthermore,"] },
       { passage: `The Triassic reptile <em>Scleromochlus</em> measured only about seven inches long. Its bones were light and delicate, preventing them from being physically removed from rock without damage. ${B} paleontologist Davide Foffa and his colleagues took CT scans of <em>Scleromochlus</em> fossils still embedded in the ground in order to obtain a detailed look at the animal’s skeleton.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Nevertheless,", "To illustrate,", "Besides,", "Thus,"] },
@@ -795,43 +905,37 @@ const BUILT_IN_SETS = [
       { passage: `The Komodo dragon, a reptile with ancestors that date back more than 100 million years, is the largest lizard in the world. The yellow color of its long, forked tongue is indeed reminiscent of a fire-spitting dragon. ${B} its heavy, scaly body recalls that of the mythical creature.`, prompt: "Which choice completes the text with the most logical transition?", options: ["Consequently,", "Specifically,", "In contrast,", "Likewise,"] }
     ],
     explanations: [
-      "'However,' tương phản giữa kỳ vọng và thực tế chưa rõ ràng.",
-      "'Thus,' nhân quả: không thể bóc tách → phải quét CT.",
-      "'moreover,' bổ sung ý cùng chiều (đi cùng 'also').",
-      "'In fact,' củng cố nhận định bằng bằng chứng mạnh hơn.",
-      "Nhấn mạnh quy mô lớn: hàng chục tấm tranh.",
-      "Cần dấu gạch ngang mở 'words—' khớp với 'collaged—'.",
-      "Quy chiếu về 'The Romans' số nhiều → 'they'.",
-      "Dùng nhất quán ';' ngăn cách các cụm động từ song song.",
-      "'in which' chuẩn cho hệ thống trừu tượng + '—' định nghĩa 'white dwarf'.",
-      "'Likewise,' nối hai đặc điểm tương đồng giống rồng."
+      "'However,' tương phản.", "'Thus,' nhân quả.", "'moreover,' bổ sung cùng chiều.", "'In fact,' củng cố ý.",
+      "Nhấn mạnh quy mô lớn.", "Dấu '—' mở khớp với 'collaged—'.", "'they' quy chiếu 'The Romans'.",
+      "Dùng nhất quán ';' cho 3 cụm song song.", "'in which' + '—' định nghĩa.", "'Likewise,' ý tương đồng."
     ]
   }
 ];
-
 const BUILT_IN_KEYS = {
-  "Set 1": [3, 1, 3, 2, 0, 1, 2, 3, 2, 3],
-  "Set 2": [0, 3, 2, 2, 2, 3, 1, 0, 0, 2],
-  "Set 3": [0, 3, 2, 2, 1, 1, 0, 1, 3, 2],
-  "Set 4": [2, 1, 3, 3, 2, 3, 1, 3, 2, 0],
+  "Set 1": [3, 1, 3, 2, 0, 1, 2, 3, 2, 3], "Set 2": [0, 3, 2, 2, 2, 3, 1, 0, 0, 2],
+  "Set 3": [0, 3, 2, 2, 1, 1, 0, 1, 3, 2], "Set 4": [2, 1, 3, 3, 2, 3, 1, 3, 2, 0],
   "Set 5": [2, 3, 1, 0, 2, 0, 3, 2, 0, 3]
 };
 BUILT_IN_SETS.forEach(s => { s.key = encodeKey(BUILT_IN_KEYS[s.id]); });
 
 /* =====================================================================
-   REMOTE SETS + STATE
+   REMOTE SETS (WITH SAFE FILTER!) + STATE
    ===================================================================== */
 let remoteSets = [];
 try {
   const cached = JSON.parse(localStorage.getItem(REMOTE_SETS_CACHE_KEY) || "[]");
   remoteSets = Array.isArray(cached) ? cached.filter(s => s && Array.isArray(s.questions) && s.questions.length > 0) : [];
   localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets));
-} catch { remoteSets = []; }let homeFilter = "all";
+} catch { remoteSets = []; }
 
-function getAllSets() { return [...remoteSets, ...BUILT_IN_SETS]; }
-function getVisibleSets() { return getAllSets().filter(s => s.active !== false); }
-function findSetById(id) { return getAllSets().find(s => s.id === id); }
+// Restore last typed student name/class
+try {
+  const prof = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY) || "{}");
+  if (prof.name) document.getElementById("input-name").value = prof.name;
+  if (prof.cls) document.getElementById("input-class").value = prof.cls;
+} catch {}
 
+let homeFilter = "all";
 let state = {
   studentName: "", studentClass: "", set: null, isBtvn: false, currentIndex: 0,
   answers: [], flagged: [], eliminated: [], passageHtml: [], notes: [],
@@ -842,50 +946,119 @@ let savedRange = null;
 let activeMarkEl = null;
 let pendingParsedSet = null;
 
+function getAllSets() { return [...remoteSets, ...BUILT_IN_SETS]; }
+function getVisibleSets() { return getAllSets().filter(s => s && Array.isArray(s.questions) && s.active !== false); }
+function findSetById(id) { return getAllSets().find(s => s.id === id); }
+function getStoredResults() { try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); } catch { return []; } }
+function saveStoredResults(arr) { localStorage.setItem(RESULTS_KEY, JSON.stringify(arr)); }
+
 function showScreen(id) {
   ["screen-home", "screen-exam", "screen-review", "screen-result", "screen-admin"].forEach(s => {
     document.getElementById(s).classList.toggle("hidden", s !== id);
   });
-  toggleNavigator(false);
-  hideHighlightToolbar();
-  closeNotePopover();
+  toggleNavigator(false); hideHighlightToolbar(); closeNotePopover();
 }
 function goHome() {
-  clearInterval(state.timerInterval);
-  state.timerInterval = null;
+  clearInterval(state.timerInterval); state.timerInterval = null;
+  renderSetCards(); showScreen("screen-home");
+}
+
+function onStudentIdentityChange() {
+  const name = document.getElementById("input-name").value.trim();
+  const cls = document.getElementById("input-class").value.trim();
+  try { localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify({ name, cls })); } catch {}
   renderSetCards();
-  showScreen("screen-home");
 }
 
 function setHomeFilter(filter) {
   homeFilter = filter;
-  ["all", "btvn", "test"].forEach(f => {
-    document.getElementById(`home-tab-${f}`).classList.toggle("active", f === filter);
-  });
+  ["all", "btvn", "test"].forEach(f => document.getElementById(`home-tab-${f}`).classList.toggle("active", f === filter));
   renderSetCards();
 }
 
-function cardHtml(s) {
-  const btvn = isBtvnSet(s);
-  const sub = cleanSubtitle(s.subtitle) || (btvn ? "Luyện tập tự do" : "Bài kiểm tra tính giờ");
-  const timeTxt = btvn ? "<strong>Không giới hạn giờ</strong>" : `<strong>${s.timeMinutes} phút</strong> (tính giờ)`;
+function refreshSessionDropdown() {
+  const sel = document.getElementById("home-filter-session");
+  if (!sel) return;
+  const cur = sel.value || "all";
+  const sessions = [...new Set(getVisibleSets().map(s => extractSetMeta(s).session).filter(Boolean))];
+  sel.innerHTML = `<option value="all">Tất cả buổi</option>` + sessions.map(ss => `<option value="${escapeHtml(ss)}">${escapeHtml(ss)}</option>`).join("");
+  sel.value = sessions.includes(cur) ? cur : "all";
+}
+
+function hasStudentSubmitted(setId, studentName) {
+  if (!studentName) return false;
+  const nn = normVN(studentName);
+  return getStoredResults().some(r => r.setId === setId && normVN(r.studentName) === nn);
+}
+
+function cardHtml(s, studentName) {
+  const m = extractSetMeta(s);
+  const btvn = m.category === "btvn";
+  const dl = getDeadlineInfo(m.deadline);
+  const isPrivate = !!m.assignedTo && !["all", "tat ca", "ca lop"].includes(normVN(m.assignedTo));
+  const done = hasStudentSubmitted(s.id, studentName);
+  const sub = m.cleanSubtitle || (btvn ? "Luyện tập tự do" : "Bài kiểm tra tính giờ");
+  const timeTxt = btvn ? "<strong>Không giới hạn giờ</strong>" : `<strong>${s.timeMinutes} phút</strong>`;
+  const qCount = (s.questions || []).length;
+
   return `
-    <div class="set-card ${btvn ? "is-btvn" : ""}">
+    <div class="set-card ${btvn ? "is-btvn" : ""} ${done ? "is-done" : ""}">
       <div>
-        <span class="set-tag ${btvn ? "btvn" : ""}">${btvn ? "📝 BTVN · Tự do" : "⏱ Bài Test"}</span>
+        <div class="tag-row">
+          <span class="mini-tag ${btvn ? "t-btvn" : "t-test"}">${btvn ? "📝 BTVN" : "⏱ TEST"}</span>
+          ${m.session ? `<span class="mini-tag t-session">${escapeHtml(m.session)}</span>` : ""}
+          ${m.skill ? `<span class="mini-tag ${skillTagClass(m.skill)}">${escapeHtml(m.skill)}</span>` : ""}
+          ${isPrivate ? `<span class="mini-tag t-private">🔒 Giao riêng</span>` : ""}
+          ${done ? `<span class="mini-tag t-done">✓ Đã nộp</span>` : ""}
+        </div>
         <h3>${escapeHtml(s.title)}</h3>
         <div class="set-meta">
           ${escapeHtml(sub)}<br />
-          <strong>${s.questions.length} câu hỏi</strong> · ${timeTxt}
+          <strong>${qCount} câu hỏi</strong> · ${timeTxt}
         </div>
+        ${dl ? `<div class="dl-badge ${dl.cls}">📅 ${escapeHtml(dl.text)}</div>` : ""}
       </div>
-      <button class="${btvn ? "btn-teal" : "btn-primary"}" onclick="startSet('${escapeHtml(s.id).replace(/'/g, "\\'")}')">${btvn ? "Bắt đầu luyện tập" : "Bắt đầu làm Test"}</button>
+      <button class="${btvn ? "btn-teal" : "btn-primary"}" onclick="startSet('${escapeHtml(s.id).replace(/'/g, "\\'")}')">${done ? "Làm lại" : (btvn ? "Bắt đầu luyện tập" : "Bắt đầu làm Test")}</button>
     </div>
   `;
 }
 
 function renderSetCards() {
-  const visible = getVisibleSets();
+  refreshSessionDropdown();
+  const name = document.getElementById("input-name").value.trim();
+  const cls = document.getElementById("input-class").value.trim();
+  const onlyMine = document.getElementById("chk-show-only-mine").checked;
+  const fSession = document.getElementById("home-filter-session").value;
+  const fSkill = document.getElementById("home-filter-skill").value;
+
+  let visible = getVisibleSets();
+  let privateCount = 0;
+  visible.forEach(s => {
+    const m = extractSetMeta(s);
+    if (m.assignedTo && !["all", "tat ca", "ca lop"].includes(normVN(m.assignedTo)) && isAssignedToStudent(m.assignedTo, name, cls)) {
+      privateCount++;
+    }
+  });
+
+  // Update greeting bar
+  const greetEl = document.getElementById("student-greeting");
+  const greetSpan = greetEl.querySelector("span");
+  if (name) {
+    greetSpan.innerHTML = privateCount > 0
+      ? `👋 Xin chào <strong>${escapeHtml(name)}</strong>! Bạn có <strong style="color:#b91c1c;">${privateCount} bài được giao riêng</strong>.`
+      : `👋 Xin chào <strong>${escapeHtml(name)}</strong>! Đang hiển thị các bài tập dành cho bạn.`;
+  } else {
+    greetSpan.innerHTML = `👋 Nhập <strong>Họ và tên</strong> ở trên để xem bài tập được giao riêng cho bạn &amp; theo dõi bài đã nộp.`;
+  }
+
+  visible = visible.filter(s => {
+    const m = extractSetMeta(s);
+    if (onlyMine && !isAssignedToStudent(m.assignedTo, name, cls)) return false;
+    if (fSession !== "all" && m.session !== fSession) return false;
+    if (fSkill !== "all" && m.skill !== fSkill) return false;
+    return true;
+  });
+
   const btvnList = visible.filter(isBtvnSet);
   const testList = visible.filter(s => !isBtvnSet(s));
   let html = "";
@@ -893,14 +1066,14 @@ function renderSetCards() {
   if (homeFilter === "all" || homeFilter === "btvn") {
     html += `<div class="section-heading">📝 Bài tập về nhà (BTVN) <span class="section-pill pill-btvn">Không tính giờ</span></div>`;
     html += btvnList.length
-      ? `<div class="sets-grid">${btvnList.map(cardHtml).join("")}</div>`
-      : `<div class="empty-box">Chưa có BTVN nào được đăng. (Admin vào <strong>Quản lý đề thi</strong> chọn loại <strong>BTVN</strong> để đăng nhé!)</div>`;
+      ? `<div class="sets-grid">${btvnList.map(s => cardHtml(s, name)).join("")}</div>`
+      : `<div class="empty-box">Chưa có BTVN phù hợp bộ lọc.</div>`;
   }
   if (homeFilter === "all" || homeFilter === "test") {
     html += `<div class="section-heading">⏱ Bài Test <span class="section-pill pill-test">Có tính giờ</span></div>`;
     html += testList.length
-      ? `<div class="sets-grid">${testList.map(cardHtml).join("")}</div>`
-      : `<div class="empty-box">Chưa có bài Test nào.</div>`;
+      ? `<div class="sets-grid">${testList.map(s => cardHtml(s, name)).join("")}</div>`
+      : `<div class="empty-box">Chưa có bài Test phù hợp bộ lọc.</div>`;
   }
 
   document.getElementById("sets-sections").innerHTML = html;
@@ -924,113 +1097,80 @@ async function loadRemoteSets(showAlert) {
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error("Invalid format");
     remoteSets = data
-          .filter(s => s && Array.isArray(s.questions) && s.questions.length > 0)
-          .map(s => ({ ...s, isRemote: true }));    
+      .filter(s => s && Array.isArray(s.questions) && s.questions.length > 0)
+      .map(s => ({ ...s, isRemote: true }));
     try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
-    renderSetCards();
-    renderRemoteSetsTable();
+    renderSetCards(); renderRemoteSetsTable();
     if (showAlert) alert(`Đã tải ${remoteSets.length} đề thi online!`);
   } catch {
-    if (showAlert) alert("Chưa tải được danh sách đề từ tab DeThi. Kiểm tra đã Deploy Apps Script mới chưa nhé!");
+    if (showAlert) alert("Chưa tải được danh sách đề từ tab DeThi.");
   } finally {
     if (noteEl) noteEl.classList.add("hidden");
   }
 }
 
 /* =====================================================================
-   EXAM FLOW (BTVN = NO TIMER LIMIT, TEST = COUNTDOWN)
+   EXAM FLOW
    ===================================================================== */
 function startSet(setId) {
   const name = document.getElementById("input-name").value.trim();
   const cls = document.getElementById("input-class").value.trim();
   if (!name) { alert("Vui lòng nhập họ và tên trước khi bắt đầu!"); document.getElementById("input-name").focus(); return; }
   const setObj = findSetById(setId);
-  if (!setObj || !setObj.questions || !setObj.questions.length) { alert("Đề thi trống hoặc không tìm thấy."); return; }
+  if (!setObj || !Array.isArray(setObj.questions) || !setObj.questions.length) { alert("Đề thi trống hoặc không tìm thấy."); return; }
 
-  const btvn = isBtvnSet(setObj);
-  state.studentName = name;
-  state.studentClass = cls || "-";
-  state.set = setObj;
-  state.isBtvn = btvn;
+  const m = extractSetMeta(setObj);
+  const btvn = m.category === "btvn";
+  state.studentName = name; state.studentClass = cls || "-"; state.set = setObj; state.isBtvn = btvn;
   state.currentIndex = 0;
   state.answers = new Array(setObj.questions.length).fill(null);
   state.flagged = new Array(setObj.questions.length).fill(false);
   state.eliminated = Array.from({ length: setObj.questions.length }, () => []);
   state.passageHtml = setObj.questions.map(q => q.passage);
   state.notes = Array.from({ length: setObj.questions.length }, () => ({}));
-  state.elimMode = false;
-  state.timerHidden = false;
-  state.elapsedSec = 0;
+  state.elimMode = false; state.timerHidden = false; state.elapsedSec = 0;
   state.totalSeconds = btvn ? 0 : (Number(setObj.timeMinutes) || 12) * 60;
-  state.secondsLeft = state.totalSeconds;
-  state.submitted = false;
-  state.lastRecord = null;
+  state.secondsLeft = state.totalSeconds; state.submitted = false; state.lastRecord = null;
 
-  document.getElementById("exam-title").textContent = `${btvn ? "[BTVN] " : "[TEST] "}${setObj.title}`;
-  document.getElementById("review-title").textContent = `${btvn ? "[BTVN] " : "[TEST] "}${setObj.title}`;
-  document.getElementById("review-subtitle").textContent = btvn
-    ? "Đây là BTVN (không giới hạn thời gian) — hãy kiểm tra kỹ trước khi nộp."
-    : "Kiểm tra lại câu chưa làm hoặc đang gắn cờ. Khi hết giờ, bài sẽ tự động nộp.";
+  const prefix = `${btvn ? "[BTVN]" : "[TEST]"} ${m.session ? m.session + " · " : ""}`;
+  document.getElementById("exam-title").textContent = `${prefix}${setObj.title}`;
+  document.getElementById("review-title").textContent = `${prefix}${setObj.title}`;
+  document.getElementById("review-subtitle").textContent = btvn ? "BTVN không giới hạn thời gian — hãy kiểm tra kỹ trước khi nộp." : "Kiểm tra lại câu chưa làm hoặc đang gắn cờ. Hết giờ bài tự nộp.";
   document.getElementById("popover-title").textContent = `${setObj.title} (${setObj.questions.length} câu)`;
   document.getElementById("exam-student-label").textContent = name;
   document.getElementById("elim-mode-btn").classList.remove("active");
   document.getElementById("q-wrap").classList.remove("elim-mode");
   document.getElementById("exam-timer").style.visibility = "visible";
-
-  // Toggle timer button only relevant for timed Test
   document.getElementById("timer-toggle-btn").classList.toggle("hidden", btvn);
   document.getElementById("timer-toggle-btn").textContent = "Hide";
 
-  showScreen("screen-exam");
-  renderQuestion();
-  startTimer();
+  showScreen("screen-exam"); renderQuestion(); startTimer();
 }
 
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
+function formatTime(sec) { const m = Math.floor(sec / 60), s = sec % 60; return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; }
 function updateTimerDisplay() {
-  const examEl = document.getElementById("exam-timer");
-  const revEl = document.getElementById("review-timer");
-
+  const examEl = document.getElementById("exam-timer"), revEl = document.getElementById("review-timer");
   if (state.isBtvn) {
-    examEl.textContent = `BTVN · Không tính giờ`;
-    examEl.classList.remove("urgent");
-    examEl.classList.add("practice");
-    revEl.textContent = `BTVN · Không tính giờ`;
-    revEl.classList.remove("urgent");
-    revEl.classList.add("practice");
+    examEl.textContent = "BTVN · Không tính giờ"; examEl.classList.remove("urgent"); examEl.classList.add("practice");
+    revEl.textContent = "BTVN · Không tính giờ"; revEl.classList.remove("urgent"); revEl.classList.add("practice");
   } else {
     const txt = formatTime(Math.max(0, state.secondsLeft));
-    examEl.textContent = txt;
-    revEl.textContent = txt;
-    examEl.classList.remove("practice");
-    revEl.classList.remove("practice");
+    examEl.textContent = txt; revEl.textContent = txt;
+    examEl.classList.remove("practice"); revEl.classList.remove("practice");
     const urgent = state.secondsLeft <= 120;
-    examEl.classList.toggle("urgent", urgent);
-    revEl.classList.toggle("urgent", urgent);
+    examEl.classList.toggle("urgent", urgent); revEl.classList.toggle("urgent", urgent);
   }
 }
-
 function startTimer() {
-  clearInterval(state.timerInterval);
-  updateTimerDisplay();
+  clearInterval(state.timerInterval); updateTimerDisplay();
   state.timerInterval = setInterval(() => {
     state.elapsedSec++;
     if (!state.isBtvn) {
-      state.secondsLeft--;
-      updateTimerDisplay();
-      if (state.secondsLeft <= 0) {
-        clearInterval(state.timerInterval);
-        submitExam(true);
-      }
+      state.secondsLeft--; updateTimerDisplay();
+      if (state.secondsLeft <= 0) { clearInterval(state.timerInterval); submitExam(true); }
     }
   }, 1000);
 }
-
 function toggleTimerVisibility() {
   if (state.isBtvn) return;
   state.timerHidden = !state.timerHidden;
@@ -1039,12 +1179,8 @@ function toggleTimerVisibility() {
 }
 
 function renderQuestion() {
-  hideHighlightToolbar();
-  closeNotePopover();
-  const i = state.currentIndex;
-  const q = state.set.questions[i];
-  const total = state.set.questions.length;
-
+  hideHighlightToolbar(); closeNotePopover();
+  const i = state.currentIndex, q = state.set.questions[i], total = state.set.questions.length;
   document.getElementById("q-num").textContent = i + 1;
   document.getElementById("q-passage").innerHTML = state.passageHtml[i];
   document.getElementById("q-prompt").innerHTML = q.prompt || DEFAULT_PROMPT;
@@ -1056,8 +1192,7 @@ function renderQuestion() {
 
   const elimArr = state.eliminated[i];
   document.getElementById("q-options").innerHTML = q.options.map((text, idx) => {
-    const isSel = state.answers[i] === idx;
-    const isElim = elimArr.includes(idx);
+    const isSel = state.answers[i] === idx, isElim = elimArr.includes(idx);
     return `
       <div class="bb-opt-row">
         <button type="button" class="bb-opt ${isSel ? "selected" : ""} ${isElim ? "eliminated" : ""}" onclick="selectOption(${idx})">
@@ -1068,7 +1203,6 @@ function renderQuestion() {
       </div>
     `;
   }).join("");
-
   document.getElementById("btn-back").style.visibility = i === 0 ? "hidden" : "visible";
   document.getElementById("btn-next").textContent = i === total - 1 ? "Xem lại & Nộp bài" : "Next";
   renderQuestionNotesList();
@@ -1082,8 +1216,7 @@ function renderQuestion() {
 function renderQuestionNotesList() {
   const i = state.currentIndex;
   const entries = Object.entries(state.notes[i] || {}).filter(([, txt]) => txt && txt.trim());
-  const panel = document.getElementById("q-notes-panel");
-  const listEl = document.getElementById("q-notes-list");
+  const panel = document.getElementById("q-notes-panel"), listEl = document.getElementById("q-notes-list");
   if (!entries.length) { panel.classList.add("hidden"); listEl.innerHTML = ""; return; }
   panel.classList.remove("hidden");
   const passageEl = document.getElementById("q-passage");
@@ -1093,10 +1226,7 @@ function renderQuestionNotesList() {
     return `<div class="q-note-chip" onclick="focusMarkById('${hid}')"><div><strong>"${escapeHtml(snippet)}${snippet.length >= 38 ? "…" : ""}":</strong> ${escapeHtml(txt)}</div><span style="font-size:11px;color:#64748b;">Sửa</span></div>`;
   }).join("");
 }
-function focusMarkById(hid) {
-  const mark = document.querySelector(`#q-passage mark[data-hid="${hid}"]`);
-  if (mark) { mark.scrollIntoView({ behavior: "smooth", block: "center" }); openNotePopoverForMark(mark); }
-}
+function focusMarkById(hid) { const m = document.querySelector(`#q-passage mark[data-hid="${hid}"]`); if (m) { m.scrollIntoView({ behavior: "smooth", block: "center" }); openNotePopoverForMark(m); } }
 function hideHighlightToolbar() { document.getElementById("hl-toolbar").classList.add("hidden"); document.getElementById("hl-tb-remove").classList.add("hidden"); }
 function closeNotePopover() { document.getElementById("note-popover").classList.add("hidden"); activeMarkEl = null; }
 function positionToolbarAtRect(rect, showRemove) {
@@ -1116,70 +1246,51 @@ function applyHighlight(colorClass, openNoteAfter) {
   try {
     const content = savedRange.extractContents();
     if (!content.textContent.trim()) return;
-    if (content.querySelector && content.querySelector("li, ul, p")) {
-      savedRange.insertNode(content);
-      alert("Vui lòng bôi đen trong cùng 1 đoạn văn nhé!");
-      hideHighlightToolbar(); return;
-    }
-    mark.appendChild(content);
-    savedRange.insertNode(mark);
+    if (content.querySelector && content.querySelector("li, ul, p")) { savedRange.insertNode(content); alert("Vui lòng bôi đen trong cùng 1 đoạn văn nhé!"); hideHighlightToolbar(); return; }
+    mark.appendChild(content); savedRange.insertNode(mark);
   } catch { alert("Hãy bôi đen gọn trong cùng một dòng văn bản nhé!"); hideHighlightToolbar(); return; }
-  window.getSelection().removeAllRanges();
-  savedRange = null; hideHighlightToolbar(); savePassageState();
+  window.getSelection().removeAllRanges(); savedRange = null; hideHighlightToolbar(); savePassageState();
   if (openNoteAfter) openNotePopoverForMark(mark);
 }
 function openNotePopoverForMark(mark) {
   activeMarkEl = mark; hideHighlightToolbar();
   document.getElementById("note-textarea").value = (state.notes[state.currentIndex] || {})[mark.dataset.hid] || "";
-  const rect = mark.getBoundingClientRect();
-  const pop = document.getElementById("note-popover");
+  const rect = mark.getBoundingClientRect(), pop = document.getElementById("note-popover");
   pop.style.left = `${Math.min(window.innerWidth - 306, Math.max(12, rect.left))}px`;
   pop.style.top = `${Math.min(window.innerHeight - 210, Math.max(60, rect.bottom + 8))}px`;
   pop.classList.remove("hidden");
   setTimeout(() => document.getElementById("note-textarea").focus(), 40);
 }
-function recolorActiveMark(colorClass) {
-  if (!activeMarkEl) return;
-  activeMarkEl.classList.remove("hl-yellow", "hl-blue", "hl-pink");
-  activeMarkEl.classList.add(colorClass); savePassageState();
-}
+function recolorActiveMark(c) { if (!activeMarkEl) return; activeMarkEl.classList.remove("hl-yellow", "hl-blue", "hl-pink"); activeMarkEl.classList.add(c); savePassageState(); }
 function saveActiveNote() {
   if (!activeMarkEl) return;
-  const hid = activeMarkEl.dataset.hid;
-  const txt = document.getElementById("note-textarea").value.trim();
+  const hid = activeMarkEl.dataset.hid, txt = document.getElementById("note-textarea").value.trim();
   if (txt) { state.notes[state.currentIndex][hid] = txt; activeMarkEl.classList.add("has-note"); }
   else { delete state.notes[state.currentIndex][hid]; activeMarkEl.classList.remove("has-note"); }
   savePassageState(); closeNotePopover();
 }
-function deleteActiveNote() {
-  if (!activeMarkEl) return;
-  delete state.notes[state.currentIndex][activeMarkEl.dataset.hid];
-  activeMarkEl.classList.remove("has-note"); savePassageState(); closeNotePopover();
-}
+function deleteActiveNote() { if (!activeMarkEl) return; delete state.notes[state.currentIndex][activeMarkEl.dataset.hid]; activeMarkEl.classList.remove("has-note"); savePassageState(); closeNotePopover(); }
 function removeActiveHighlight() {
   if (!activeMarkEl) return;
   delete state.notes[state.currentIndex][activeMarkEl.dataset.hid];
-  const parent = activeMarkEl.parentNode;
-  while (activeMarkEl.firstChild) parent.insertBefore(activeMarkEl.firstChild, activeMarkEl);
-  parent.removeChild(activeMarkEl); parent.normalize();
+  const p = activeMarkEl.parentNode;
+  while (activeMarkEl.firstChild) p.insertBefore(activeMarkEl.firstChild, activeMarkEl);
+  p.removeChild(activeMarkEl); p.normalize();
   activeMarkEl = null; hideHighlightToolbar(); closeNotePopover(); savePassageState();
 }
 function handlePassageSelection() {
-  const passageEl = document.getElementById("q-passage");
-  const sel = window.getSelection();
+  const el = document.getElementById("q-passage"), sel = window.getSelection();
   if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
-  const range = sel.getRangeAt(0);
-  if (!passageEl.contains(range.commonAncestorContainer) || !sel.toString().trim()) return;
-  savedRange = range.cloneRange(); activeMarkEl = null;
-  positionToolbarAtRect(range.getBoundingClientRect(), false);
+  const r = sel.getRangeAt(0);
+  if (!el.contains(r.commonAncestorContainer) || !sel.toString().trim()) return;
+  savedRange = r.cloneRange(); activeMarkEl = null;
+  positionToolbarAtRect(r.getBoundingClientRect(), false);
 }
 document.getElementById("q-passage").addEventListener("mouseup", () => setTimeout(handlePassageSelection, 10));
 document.getElementById("q-passage").addEventListener("touchend", () => setTimeout(handlePassageSelection, 60));
 document.getElementById("q-passage").addEventListener("click", (e) => {
-  const mark = e.target.closest("mark.bb-hl");
-  if (!mark) return;
-  const sel = window.getSelection();
-  if (sel && !sel.isCollapsed) return;
+  const mark = e.target.closest("mark.bb-hl"); if (!mark) return;
+  const sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
   savedRange = null; openNotePopoverForMark(mark);
 });
 document.addEventListener("mousedown", (e) => {
@@ -1222,8 +1333,7 @@ function closeDirections() { document.getElementById("directions-modal").classLi
 function confirmQuit() { if (confirm("Thoát bài hiện tại? Bài chưa nộp sẽ không được lưu.")) goHome(); }
 function goToReviewScreen() {
   toggleNavigator(false); renderGrid("review-grid", false);
-  const unans = state.answers.filter(a => a === null).length;
-  const flg = state.flagged.filter(Boolean).length;
+  const unans = state.answers.filter(a => a === null).length, flg = state.flagged.filter(Boolean).length;
   const parts = [];
   if (unans > 0) parts.push(`Còn ${unans} câu chưa trả lời.`);
   if (flg > 0) parts.push(`Có ${flg} câu đang gắn cờ xem lại.`);
@@ -1232,63 +1342,49 @@ function goToReviewScreen() {
 }
 function returnToExam() { showScreen("screen-exam"); renderQuestion(); }
 
-function getStoredResults() { try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); } catch { return []; } }
-function saveStoredResults(arr) { localStorage.setItem(RESULTS_KEY, JSON.stringify(arr)); }
-
 async function submitExam(autoSubmitted) {
   if (state.submitted) return;
   if (!autoSubmitted) {
     const unans = state.answers.filter(a => a === null).length;
     if (!confirm(unans > 0 ? `Bạn còn ${unans} câu chưa làm. Nộp bài?` : "Xác nhận nộp bài?")) return;
   }
-  state.submitted = true;
-  clearInterval(state.timerInterval);
+  state.submitted = true; clearInterval(state.timerInterval);
 
   const key = decodeKey(state.set.key);
+  const meta = extractSetMeta(state.set);
+  const dlInfo = getDeadlineInfo(meta.deadline);
+  const isLate = !!(dlInfo && dlInfo.isLate);
+
   let score = 0;
   const wrongNums = [], wrongDetails = [], statusList = [];
   for (let i = 0; i < key.length; i++) {
     const ans = state.answers[i];
-    if (ans === null) {
-      statusList.push({ num: i + 1, status: "blank" });
-      wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: -→${LETTERS[key[i]]}`);
-    } else if (ans === key[i]) {
-      score++; statusList.push({ num: i + 1, status: "ok" });
-    } else {
-      statusList.push({ num: i + 1, status: "bad" });
-      wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: ${LETTERS[ans]}→${LETTERS[key[i]]}`);
-    }
+    if (ans === null) { statusList.push({ num: i + 1, status: "blank" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: -→${LETTERS[key[i]]}`); }
+    else if (ans === key[i]) { score++; statusList.push({ num: i + 1, status: "ok" }); }
+    else { statusList.push({ num: i + 1, status: "bad" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: ${LETTERS[ans]}→${LETTERS[key[i]]}`); }
   }
 
   const total = state.set.questions.length;
-  const timeUsedSec = state.isBtvn
-    ? state.elapsedSec
-    : Math.max(0, state.totalSeconds - Math.max(0, state.secondsLeft));
+  const timeUsedSec = state.isBtvn ? state.elapsedSec : Math.max(0, state.totalSeconds - Math.max(0, state.secondsLeft));
   const percent = Math.round((score / total) * 100);
+  const timeUsedLabel = formatTime(timeUsedSec) + (isLate ? " (Nộp trễ)" : "");
 
   const record = {
     id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-    submittedAt: new Date().toLocaleString("vi-VN"),
-    isoTime: new Date().toISOString(),
-    studentName: state.studentName,
-    studentClass: state.studentClass,
-    setId: state.set.id,
-    setTitle: state.set.title,
-    category: state.isBtvn ? "btvn" : "test",
-    score, total, percent,
-    timeUsedSec, timeUsedText: formatTime(timeUsedSec),
-    autoSubmitted: !!autoSubmitted,
+    submittedAt: new Date().toLocaleString("vi-VN"), isoTime: new Date().toISOString(),
+    studentName: state.studentName, studentClass: state.studentClass,
+    setId: state.set.id, setTitle: state.set.title, category: state.isBtvn ? "btvn" : "test",
+    score, total, percent, timeUsedSec, timeUsedText: timeUsedLabel,
+    autoSubmitted: !!autoSubmitted, isLate,
     wrongQuestions: wrongNums.length ? wrongNums.join(", ") : "Không sai",
     wrongDetail: wrongDetails.length ? wrongDetails.join(" | ") : "Đúng hết!",
     studentAnswers: state.answers.map(a => (a === null ? "-" : LETTERS[a])),
-    passageHtml: state.passageHtml.slice(),
-    notes: state.notes.map(o => ({ ...o }))
+    passageHtml: state.passageHtml.slice(), notes: state.notes.map(o => ({ ...o }))
   };
   state.lastRecord = record;
 
   const localCopy = { ...record };
-  const list = getStoredResults();
-  list.unshift(localCopy);
+  const list = getStoredResults(); list.unshift(localCopy);
   try { saveStoredResults(list); } catch { delete localCopy.passageHtml; delete localCopy.notes; saveStoredResults(list); }
 
   document.getElementById("res-score").textContent = `${score} / ${total}`;
@@ -1296,10 +1392,7 @@ async function submitExam(autoSubmitted) {
   document.getElementById("res-name").textContent = record.studentName;
   document.getElementById("res-class").textContent = record.studentClass;
   document.getElementById("res-set").textContent = `${state.isBtvn ? "[BTVN] " : "[TEST] "}${state.set.title}`;
-  document.getElementById("res-time").textContent = state.isBtvn
-    ? `${record.timeUsedText} (Không giới hạn)`
-    : record.timeUsedText + (autoSubmitted ? " (Hết giờ)" : "");
-
+  document.getElementById("res-time").textContent = timeUsedLabel + (state.isBtvn ? " · Tự do" : autoSubmitted ? " · Hết giờ" : "");
   document.getElementById("res-status-grid").innerHTML = statusList.map(st => {
     const cls = st.status === "ok" ? "st-ok" : st.status === "bad" ? "st-bad" : "st-blank";
     const lbl = st.status === "ok" ? "Đúng" : st.status === "bad" ? "Sai" : "Bỏ trống";
@@ -1321,11 +1414,10 @@ async function submitExam(autoSubmitted) {
         studentAnswers: record.studentAnswers
       })
     });
-    syncEl.textContent = "✓ Bài làm đã được gửi tới Tutor tlinh.";
+    syncEl.textContent = isLate ? "✓ Đã nộp (sau hạn nộp) tới Tutor tlinh." : "✓ Bài làm đã được gửi tới Tutor tlinh.";
   } catch {
     syncEl.textContent = "Đã lưu trên máy (lỗi mạng khi gửi online).";
   }
-
   showScreen("screen-result");
 }
 
@@ -1336,28 +1428,21 @@ function buildReportHTML(r, mode) {
   const isTeacher = mode === "teacher";
   const setObj = findSetById(r.setId);
   if (!setObj) return "<html><body>Không tìm thấy đề thi.</body></html>";
-  const btvn = isBtvnSet(setObj);
+  const meta = extractSetMeta(setObj);
+  const btvn = meta.category === "btvn";
   const key = decodeKey(setObj.key);
   const exps = setObj.explanations || [];
-  const stuAns = r.studentAnswers || [];
-  const pHtmlArr = r.passageHtml || [];
-  const notesArr = r.notes || [];
+  const stuAns = r.studentAnswers || [], pHtmlArr = r.passageHtml || [], notesArr = r.notes || [];
 
   const qHtml = setObj.questions.map((q, qi) => {
     const picked = stuAns[qi] ? String(stuAns[qi]).trim() : "-";
     const correctLetter = LETTERS[key[qi]] || "?";
-    const isCorrect = picked === correctLetter;
-    const isBlank = picked === "-" || picked === "";
+    const isCorrect = picked === correctLetter, isBlank = picked === "-" || picked === "";
     const passageToShow = pHtmlArr[qi] || q.passage;
     const noteEntries = Object.entries(notesArr[qi] || {}).filter(([, t]) => t && t.trim());
-    const notesBlock = noteEntries.length
-      ? `<div class="stu-notes"><strong>📝 Note HS:</strong> ${noteEntries.map(([, t]) => escapeHtml(t)).join(" · ")}</div>`
-      : "";
-
+    const notesBlock = noteEntries.length ? `<div class="stu-notes"><strong>📝 Note HS:</strong> ${noteEntries.map(([, t]) => escapeHtml(t)).join(" · ")}</div>` : "";
     const optsHtml = q.options.map((optText, oi) => {
-      const letter = LETTERS[oi];
-      const isPicked = picked === letter;
-      const isRight = correctLetter === letter;
+      const letter = LETTERS[oi], isPicked = picked === letter, isRight = correctLetter === letter;
       let cls = "opt", badge = "";
       if (isTeacher) {
         if (isPicked && isRight) { cls += " opt-ok"; badge = '<span class="tg tg-ok">✓ HS chọn</span>'; }
@@ -1369,12 +1454,10 @@ function buildReportHTML(r, mode) {
       }
       return `<div class="${cls}"><span class="ol">${letter}</span><div>${optText} ${badge}</div></div>`;
     }).join("");
-
     const stText = isCorrect ? '<span class="st s-ok">✓ Đúng</span>' : isBlank ? '<span class="st s-bl">✗ Bỏ trống</span>' : '<span class="st s-bd">✗ Sai</span>';
     const expRaw = exps[qi] || "";
     const expHtml = expRaw.trim().startsWith("<") ? sanitizeBasicHtml(expRaw) : escapeHtml(expRaw);
     const expBlock = (isTeacher && expRaw) ? `<div class="exp-box"><strong>Đáp án đúng: ${correctLetter}.</strong><div class="ai-exp-html">${expHtml}</div></div>` : "";
-
     return `
       <div class="q-card">
         <div class="q-head"><span><strong>Câu ${qi + 1}</strong></span>${stText}</div>
@@ -1383,13 +1466,11 @@ function buildReportHTML(r, mode) {
           <div class="q-right"><div class="prompt">${q.prompt || DEFAULT_PROMPT}</div><div class="opts">${optsHtml}</div>${expBlock}</div>
           <div class="q-pen"></div>
         </div>
-      </div>
-    `;
+      </div>`;
   }).join("");
 
   const label = isTeacher ? "BẢN GIÁO VIÊN" : "BÀI LÀM HỌC SINH";
-  return `<!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8" /><title>${escapeHtml(`SAT_${r.setId}_${r.studentName || "HS"}`)}</title>
+  return `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8" /><title>${escapeHtml(`SAT_${setObj.title}_${r.studentName || "HS"}`)}</title>
 <style>
   @page { size: A4; margin: 8mm 9mm; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1398,8 +1479,7 @@ function buildReportHTML(r, mode) {
   .btn-print { background: #0077c8; color: #fff; border: none; padding: 7px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
   .sheet { max-width: 780px; margin: 0 auto; background: #fff; padding: 11px 13px; border-radius: 6px; }
   .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 7px; }
-  .hdr h1 { margin: 0; font-size: 13.5px; }
-  .hdr-sub { font-size: 9.5px; color: #475569; margin-top: 2px; }
+  .hdr h1 { margin: 0; font-size: 13.5px; } .hdr-sub { font-size: 9.5px; color: #475569; margin-top: 2px; }
   .score-pill { font-size: 14px; font-weight: 800; color: #0077c8; background: #eff6ff; border: 1.5px solid #0077c8; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
   .meta { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 9.5px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 9px; margin-bottom: 8px; }
   .q-card { border: 1px solid #94a3b8; border-radius: 5px; padding: 6px 8px; margin-bottom: 6.5px; break-inside: avoid; page-break-inside: avoid; }
@@ -1408,145 +1488,98 @@ function buildReportHTML(r, mode) {
   .s-ok { background: #dcfce7; color: #166534; } .s-bd { background: #fee2e2; color: #991b1b; } .s-bl { background: #f1f5f9; color: #475569; }
   .q-cols { display: grid; grid-template-columns: 1.15fr 1fr 0.25fr; gap: 7px; }
   .q-pen { border-left: 1px dashed #cbd5e1; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 14px, #f1f5f9 14px, #f1f5f9 15px); min-height: 36px; }
-  .passage { font-family: Georgia, serif; font-size: 9.5px; line-height: 1.36; }
-  .passage p { margin: 0 0 4px; } .passage p:last-child { margin-bottom: 0; }
-  .passage ul { margin: 3px 0; padding-left: 14px; } .passage li { margin-bottom: 2px; }
+  .passage { font-family: Georgia, serif; font-size: 9.5px; line-height: 1.36; } .passage p { margin: 0 0 4px; } .passage ul { margin: 3px 0; padding-left: 14px; }
   .bb-blank { display: inline-block; min-width: 28px; border-bottom: 1px solid #111; height: 0.85em; }
-  mark.bb-hl { padding: 0 1px; border-radius: 2px; }
-  mark.hl-yellow { background: #fef08a !important; } mark.hl-blue { background: #bae6fd !important; } mark.hl-pink { background: #fbcfe8 !important; }
+  mark.bb-hl { padding: 0 1px; border-radius: 2px; } mark.hl-yellow { background: #fef08a !important; } mark.hl-blue { background: #bae6fd !important; } mark.hl-pink { background: #fbcfe8 !important; }
   mark.has-note { border-bottom: 1.5px dotted #0f172a; } mark.has-note::after { content: "📝"; font-size: 0.7em; }
   .stu-notes { margin-top: 3px; padding: 3px 5px; background: #fefce8; border: 1px solid #fde047; border-radius: 4px; font-size: 8.5px; }
-  .prompt { font-family: Georgia, serif; font-size: 9.2px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
-  .prompt p { margin: 0 0 3px; }
+  .prompt { font-family: Georgia, serif; font-size: 9.2px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; } .prompt p { margin: 0 0 3px; }
   .opts { display: flex; flex-direction: column; gap: 2.5px; }
-  .opt { display: flex; gap: 5px; padding: 2px 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: Georgia, serif; font-size: 9px; line-height: 1.28; }
-  .opt p { margin: 0; }
+  .opt { display: flex; gap: 5px; padding: 2px 5px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: Georgia, serif; font-size: 9px; line-height: 1.28; } .opt p { margin: 0; }
   .ol { font-family: sans-serif; font-weight: 700; min-width: 11px; }
-  .opt-ok { background: #dcfce7 !important; border-color: #16a34a; }
-  .opt-bad { background: #fee2e2 !important; border-color: #dc2626; }
-  .opt-ans { background: #f0fdf4 !important; border: 1px dashed #16a34a; }
-  .tg { font-family: sans-serif; font-size: 7.8px; font-weight: 800; padding: 0 4px; border-radius: 99px; margin-left: 3px; }
-  .tg-ok { background: #16a34a; color: #fff; } .tg-bad { background: #dc2626; color: #fff; }
-  .exp-box { margin-top: 4px; padding: 3px 5px; background: #eff6ff; border-left: 2.5px solid #0077c8; font-size: 8.3px; line-height: 1.3; color: #1e293b; }
-  .ai-exp-html p { margin: 2px 0; }
+  .opt-ok { background: #dcfce7 !important; border-color: #16a34a; } .opt-bad { background: #fee2e2 !important; border-color: #dc2626; } .opt-ans { background: #f0fdf4 !important; border: 1px dashed #16a34a; }
+  .tg { font-family: sans-serif; font-size: 7.8px; font-weight: 800; padding: 0 4px; border-radius: 99px; margin-left: 3px; } .tg-ok { background: #16a34a; color: #fff; } .tg-bad { background: #dc2626; color: #fff; }
+  .exp-box { margin-top: 4px; padding: 3px 5px; background: #eff6ff; border-left: 2.5px solid #0077c8; font-size: 8.3px; line-height: 1.3; } .ai-exp-html p { margin: 2px 0; }
   @media print { body { background: #fff; padding: 0; } .toolbar { display: none !important; } .sheet { padding: 0; max-width: none; } }
-</style></head>
-<body>
+</style></head><body>
   <div class="toolbar"><span>Khổ A4 nén gọn (nhiều câu/trang, dễ zoom chấm Apple Pencil trên iPad).</span><button class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button></div>
   <div class="sheet">
     <div class="hdr">
-      <div><h1>${btvn ? "[BTVN] " : "[TEST] "}${escapeHtml(setObj.title)} — ${label}</h1><div class="hdr-sub">Tutor tlinh · Cột phải chừa sẵn để viết tay sửa bài</div></div>
+      <div><h1>${btvn ? "[BTVN] " : "[TEST] "}${meta.session ? escapeHtml(meta.session) + " · " : ""}${escapeHtml(setObj.title)} — ${label}</h1><div class="hdr-sub">Tutor tlinh · ${escapeHtml(meta.skill)} · Cột phải chừa sẵn để viết tay</div></div>
       <div class="score-pill">${r.score}/${r.total} câu đúng</div>
     </div>
     <div class="meta">
       <div><strong>Học sinh:</strong> ${escapeHtml(r.studentName || "-")}</div>
       <div><strong>Lớp:</strong> ${escapeHtml(r.studentClass || "-")}</div>
       <div><strong>Ngày nộp:</strong> ${escapeHtml(r.submittedAt || "-")}</div>
-      <div><strong>TG làm:</strong> ${escapeHtml(r.timeUsedText || "-")}${btvn ? " (Tự do)" : ""}</div>
+      <div><strong>TG làm:</strong> ${escapeHtml(r.timeUsedText || "-")}</div>
       ${isTeacher ? `<div><strong>Câu sai:</strong> <span style="color:#991b1b;font-weight:700;">${escapeHtml(r.wrongQuestions || "-")}</span></div>` : ""}
     </div>
     ${qHtml}
   </div>
 </body></html>`;
 }
-
 function openReportWindow(html) {
   const win = window.open("", "_blank");
-  if (!win) { alert("Trình duyệt đang chặn popup. Hãy cho phép popup hoặc bấm nút ⬇ để tải file về!"); return; }
+  if (!win) { alert("Trình duyệt đang chặn popup. Cho phép popup hoặc bấm ⬇ để tải file!"); return; }
   win.document.open(); win.document.write(html); win.document.close();
 }
 function exportCurrentStudentPDF() { if (state.lastRecord) openReportWindow(buildReportHTML(state.lastRecord, "student")); }
 
 /* =====================================================================
-   ADMIN PORTAL + IMPORT JSON
+   ADMIN PORTAL + EDIT META + IMPORT JSON
    ===================================================================== */
 function getAdminPassword() { return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PW; }
-function openAdminLogin() {
-  document.getElementById("admin-pw-input").value = "";
-  document.getElementById("admin-pw-error").textContent = "";
-  document.getElementById("admin-login-modal").classList.remove("hidden");
-  setTimeout(() => document.getElementById("admin-pw-input").focus(), 40);
-}
+function openAdminLogin() { document.getElementById("admin-pw-input").value = ""; document.getElementById("admin-pw-error").textContent = ""; document.getElementById("admin-login-modal").classList.remove("hidden"); setTimeout(() => document.getElementById("admin-pw-input").focus(), 40); }
 function closeAdminLogin() { document.getElementById("admin-login-modal").classList.add("hidden"); }
 function verifyAdminLogin() {
   if (document.getElementById("admin-pw-input").value === getAdminPassword()) {
-    closeAdminLogin();
-    showScreen("screen-admin");
-    switchAdminTab("subs");
-    renderAdminTable();
-    renderRemoteSetsTable();
-    syncFromWebhook(true);
-    loadRemoteSets(false);
-  } else {
-    document.getElementById("admin-pw-error").textContent = "Sai mật khẩu Admin!";
-  }
+    closeAdminLogin(); showScreen("screen-admin"); switchAdminTab("subs");
+    renderAdminTable(); renderRemoteSetsTable(); syncFromWebhook(true); loadRemoteSets(false);
+  } else document.getElementById("admin-pw-error").textContent = "Sai mật khẩu Admin!";
 }
-
 function switchAdminTab(tab) {
   document.getElementById("admin-tab-subs").classList.toggle("hidden", tab !== "subs");
   document.getElementById("admin-tab-sets").classList.toggle("hidden", tab !== "sets");
   document.getElementById("tab-btn-subs").classList.toggle("active", tab === "subs");
   document.getElementById("tab-btn-sets").classList.toggle("active", tab === "sets");
 }
-
 function handleCategoryChange() {
-  const cat = document.getElementById("import-category").value;
-  const timeInput = document.getElementById("import-time");
-  if (cat === "btvn") {
-    timeInput.disabled = true;
-    timeInput.placeholder = "Không giới hạn";
-  } else {
-    timeInput.disabled = false;
-    if (!timeInput.value || Number(timeInput.value) < 1) {
-      timeInput.value = pendingParsedSet ? Math.max(5, Math.ceil(pendingParsedSet.questions.length * 1.2)) : 12;
-    }
-  }
+  const isBtvn = document.getElementById("import-category").value === "btvn";
+  const t = document.getElementById("import-time");
+  t.disabled = isBtvn;
+  if (!isBtvn && (!t.value || Number(t.value) < 1)) t.value = pendingParsedSet ? Math.max(5, Math.ceil(pendingParsedSet.questions.length * 1.2)) : 12;
 }
-
-function getRecordCategory(r) {
-  const setObj = findSetById(r.setId);
-  if (setObj) return isBtvnSet(setObj) ? "btvn" : "test";
-  return r.category === "btvn" ? "btvn" : "test";
-}
-
+function getRecordCategory(r) { const s = findSetById(r.setId); return s ? (isBtvnSet(s) ? "btvn" : "test") : (r.category === "btvn" ? "btvn" : "test"); }
 function getFilteredResults() {
   const q = document.getElementById("admin-search").value.trim().toLowerCase();
   const fCat = document.getElementById("admin-filter-cat").value;
   const fSet = document.getElementById("admin-filter-set").value;
   return getStoredResults().filter(r => {
     const matchName = !q || (r.studentName || "").toLowerCase().includes(q) || (r.studentClass || "").toLowerCase().includes(q);
-    const matchCat = fCat === "all" || getRecordCategory(r) === fCat;
-    const matchSet = fSet === "all" || r.setId === fSet;
-    return matchName && matchCat && matchSet;
+    return matchName && (fCat === "all" || getRecordCategory(r) === fCat) && (fSet === "all" || r.setId === fSet);
   });
 }
-
 function renderAdminTable() {
   const list = getFilteredResults();
   document.getElementById("stat-total").textContent = list.length;
   if (!list.length) {
-    document.getElementById("stat-avg").textContent = "-";
-    document.getElementById("stat-max").textContent = "-";
-    document.getElementById("admin-tbody").innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;padding:24px;">Chưa có bài nộp nào.</td></tr>`;
-    return;
+    document.getElementById("stat-avg").textContent = "-"; document.getElementById("stat-max").textContent = "-";
+    document.getElementById("admin-tbody").innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;padding:24px;">Chưa có bài nộp nào.</td></tr>`; return;
   }
   const avgPct = list.reduce((s, r) => s + Number(r.percent ?? Math.round((r.score / r.total) * 100)), 0) / list.length;
-  const maxItem = list.reduce((best, r) => (r.percent > (best.percent ?? -1) ? r : best), list[0]);
+  const maxItem = list.reduce((b, r) => (r.percent > (b.percent ?? -1) ? r : b), list[0]);
   document.getElementById("stat-avg").textContent = `${avgPct.toFixed(0)}%`;
   document.getElementById("stat-max").textContent = `${maxItem.score}/${maxItem.total}`;
-
   document.getElementById("admin-tbody").innerHTML = list.map((r, idx) => {
-    const setObj = findSetById(r.setId);
-    const setTitle = setObj ? setObj.title : (r.setTitle || r.setId);
-    const cat = getRecordCategory(r);
-    const pct = r.percent ?? Math.round((r.score / r.total) * 100);
-    const cls = pct >= 80 ? "high" : pct < 50 ? "low" : "";
+    const s = findSetById(r.setId), setTitle = s ? s.title : (r.setTitle || r.setId), cat = getRecordCategory(r);
+    const pct = r.percent ?? Math.round((r.score / r.total) * 100), cls = pct >= 80 ? "high" : pct < 50 ? "low" : "";
     return `
       <tr>
         <td>${escapeHtml(r.submittedAt || "")}</td>
         <td><strong>${escapeHtml(r.studentName || "")}</strong></td>
         <td>${escapeHtml(r.studentClass || "-")}</td>
-        <td><span class="${cat === "btvn" ? "badge-btvn" : "badge-test"}">${cat === "btvn" ? "BTVN" : "TEST"}</span></td>
+        <td><span class="mini-tag ${cat === "btvn" ? "t-btvn" : "t-test"}">${cat === "btvn" ? "BTVN" : "TEST"}</span></td>
         <td>${escapeHtml(setTitle || "")}</td>
         <td><span class="badge-score ${cls}">${r.score}/${r.total} (${pct}%)</span></td>
         <td>${escapeHtml(r.timeUsedText || "-")}${r.autoSubmitted ? " ⏰" : ""}</td>
@@ -1557,124 +1590,69 @@ function renderAdminTable() {
           <button class="btn-ghost" style="padding:4px 8px;font-size:12px;" onclick="openAdminPDF(${idx}, 'student')">PDF HS</button>
           <button class="btn-ghost" style="padding:4px 7px;font-size:12px;" onclick="downloadAdminHTML(${idx}, 'teacher')">⬇</button>
         </td>
-      </tr>
-    `;
+      </tr>`;
   }).join("");
 }
-
 function viewSubmissionDetail(filteredIdx) {
-  const r = getFilteredResults()[filteredIdx];
-  if (!r) return;
-  const setObj = findSetById(r.setId);
-  const key = setObj ? decodeKey(setObj.key) : [];
-  const exps = (setObj && setObj.explanations) || [];
-
+  const r = getFilteredResults()[filteredIdx]; if (!r) return;
+  const setObj = findSetById(r.setId), key = setObj ? decodeKey(setObj.key) : [], exps = (setObj && setObj.explanations) || [];
   document.getElementById("detail-title").textContent = `${r.studentName} — ${(setObj && setObj.title) || r.setId} (${r.score}/${r.total})`;
   const rows = (r.studentAnswers || []).map((ans, i) => {
-    const cleanAns = ans ? String(ans).trim() : "-";
-    const correctLetter = key[i] !== undefined ? LETTERS[key[i]] : "?";
-    const ok = cleanAns === correctLetter;
-    const rawExp = exps[i] || "";
-    const expHtml = rawExp.trim().startsWith("<") ? sanitizeBasicHtml(rawExp) : escapeHtml(rawExp);
-    return `
-      <tr>
-        <td><strong>Câu ${i + 1}</strong></td>
-        <td>${escapeHtml(cleanAns)}</td>
-        <td><strong style="color:#166534;">${correctLetter}</strong></td>
-        <td style="color:${ok ? "#166534" : "#991b1b"};font-weight:700;">${ok ? "Đúng" : "Sai"}</td>
-        <td class="ai-exp-html" style="font-size:12px;color:#334155;">${expHtml}</td>
-      </tr>
-    `;
+    const cleanAns = ans ? String(ans).trim() : "-", correctLetter = key[i] !== undefined ? LETTERS[key[i]] : "?", ok = cleanAns === correctLetter;
+    const rawExp = exps[i] || "", expHtml = rawExp.trim().startsWith("<") ? sanitizeBasicHtml(rawExp) : escapeHtml(rawExp);
+    return `<tr><td><strong>Câu ${i + 1}</strong></td><td>${escapeHtml(cleanAns)}</td><td><strong style="color:#166534;">${correctLetter}</strong></td><td style="color:${ok ? "#166534" : "#991b1b"};font-weight:700;">${ok ? "Đúng" : "Sai"}</td><td class="ai-exp-html" style="font-size:12px;color:#334155;">${expHtml}</td></tr>`;
   }).join("");
-
   document.getElementById("detail-body").innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-      <button class="btn-primary" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'teacher')">🖨 PDF Giáo viên (đáp án &amp; giải thích)</button>
-      <button class="btn-outline-blue" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'student')">🖨 PDF Học sinh (ẩn đáp án)</button>
+      <button class="btn-primary" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'teacher')">🖨 PDF Giáo viên</button>
+      <button class="btn-outline-blue" style="padding:7px 14px;font-size:13px;" onclick="openAdminPDF(${filteredIdx}, 'student')">🖨 PDF Học sinh</button>
     </div>
-    <table><thead><tr><th>Câu</th><th>HS chọn</th><th>Đáp án</th><th>KQ</th><th>Giải thích</th></tr></thead><tbody>${rows}</tbody></table>
-  `;
+    <table><thead><tr><th>Câu</th><th>HS chọn</th><th>Đáp án</th><th>KQ</th><th>Giải thích</th></tr></thead><tbody>${rows}</tbody></table>`;
   document.getElementById("admin-detail-modal").classList.remove("hidden");
 }
 function openAdminPDF(idx, mode) { const r = getFilteredResults()[idx]; if (r) openReportWindow(buildReportHTML(r, mode)); }
 function downloadAdminHTML(idx, mode) {
   const r = getFilteredResults()[idx]; if (!r) return;
-  const html = buildReportHTML(r, mode);
-  const safeName = (r.studentName || "HocSinh").replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]+/g, "_");
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `BaiLam_${safeName}_${mode === "teacher" ? "GV" : "HS"}.html`;
+  const html = buildReportHTML(r, mode), safeName = (r.studentName || "HocSinh").replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]+/g, "_");
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `BaiLam_${safeName}_${mode === "teacher" ? "GV" : "HS"}.html`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
 }
 
 /* ========== JSON IMPORTER ========== */
 function parseImportedJsonObject(raw) {
   const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
-  if (!obj || !Array.isArray(obj.questions) || !obj.questions.length) {
-    throw new Error("JSON phải có mảng 'questions' chứa ít nhất 1 câu hỏi.");
-  }
+  if (!obj || !Array.isArray(obj.questions) || !obj.questions.length) throw new Error("JSON phải có mảng 'questions' chứa ít nhất 1 câu hỏi.");
   const questions = [], keyArr = [], explanations = [];
-
   obj.questions.forEach((q, idx) => {
     const rawAnswers = Array.isArray(q.answers) ? q.answers : [];
     const options = rawAnswers.map(a => (typeof a === "string" ? a : String(a.content ?? a.text ?? "")));
     if (options.length < 2) throw new Error(`Câu ${idx + 1} không đủ lựa chọn 'answers'.`);
-
     let correctIdx = -1;
     if (typeof q.correctAnswer === "string") correctIdx = LETTERS.indexOf(q.correctAnswer.trim().toUpperCase());
     else if (typeof q.correctAnswer === "number") correctIdx = q.correctAnswer;
     if (correctIdx < 0) correctIdx = rawAnswers.findIndex(a => a && (a.correct === 1 || a.correct === true));
     if (correctIdx < 0 || correctIdx >= options.length) throw new Error(`Câu ${idx + 1} thiếu 'correctAnswer' hợp lệ.`);
-
-    questions.push({
-      passage: sanitizeBasicHtml(String(q.content || q.passage || "")),
-      prompt: sanitizeBasicHtml(String(q.answerLabel || q.prompt || DEFAULT_PROMPT)),
-      options: options.map(o => sanitizeBasicHtml(o))
-    });
+    questions.push({ passage: sanitizeBasicHtml(String(q.content || q.passage || "")), prompt: sanitizeBasicHtml(String(q.answerLabel || q.prompt || DEFAULT_PROMPT)), options: options.map(o => sanitizeBasicHtml(o)) });
     keyArr.push(correctIdx);
     explanations.push(sanitizeBasicHtml(String(q.aiExplanation || q.explanation || "")));
   });
-
-  return {
-    examName: String(obj.examName || obj.title || "Bài tập SAT mới").trim(),
-    questions, key: encodeKey(keyArr), explanations,
-    previewLetters: keyArr.map(i => LETTERS[i]).join(", ")
-  };
+  return { examName: String(obj.examName || obj.title || "Bài tập SAT mới").trim(), questions, key: encodeKey(keyArr), explanations, previewLetters: keyArr.map(i => LETTERS[i]).join(", ") };
 }
-
 function handleJsonFileUpload(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById("json-paste-input").value = String(reader.result || "");
-    previewImportedJson();
-  };
-  reader.readAsText(file, "UTF-8");
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { document.getElementById("json-paste-input").value = String(r.result || ""); previewImportedJson(); }; r.readAsText(f, "UTF-8");
 }
-
 function previewImportedJson() {
-  const raw = document.getElementById("json-paste-input").value.trim();
-  const prevEl = document.getElementById("import-preview");
-  const errEl = document.getElementById("import-error");
-  prevEl.classList.add("hidden"); errEl.textContent = ""; pendingParsedSet = null;
-  if (!raw) return;
-
+  const raw = document.getElementById("json-paste-input").value.trim(), prevEl = document.getElementById("import-preview"), errEl = document.getElementById("import-error");
+  prevEl.classList.add("hidden"); errEl.textContent = ""; pendingParsedSet = null; if (!raw) return;
   try {
-    const parsed = parseImportedJsonObject(raw);
-    pendingParsedSet = parsed;
-    if (!document.getElementById("import-title").value.trim()) {
-      document.getElementById("import-title").value = parsed.examName;
-    }
-    if (document.getElementById("import-category").value === "test") {
-      document.getElementById("import-time").value = Math.max(5, Math.ceil(parsed.questions.length * 1.2));
-    }
-    prevEl.innerHTML = `✅ Đọc JSON thành công! <strong>${escapeHtml(parsed.examName)}</strong> · <strong>${parsed.questions.length} câu hỏi</strong><br />Đáp án nhận diện: <strong>${parsed.previewLetters}</strong>`;
+    const parsed = parseImportedJsonObject(raw); pendingParsedSet = parsed;
+    if (!document.getElementById("import-title").value.trim()) document.getElementById("import-title").value = parsed.examName;
+    if (document.getElementById("import-category").value === "test") document.getElementById("import-time").value = Math.max(5, Math.ceil(parsed.questions.length * 1.2));
+    prevEl.innerHTML = `✅ Đọc JSON thành công! <strong>${escapeHtml(parsed.examName)}</strong> · <strong>${parsed.questions.length} câu hỏi</strong> · Đáp án: <strong>${parsed.previewLetters}</strong>`;
     prevEl.classList.remove("hidden");
-  } catch (err) {
-    errEl.textContent = "⚠ Lỗi JSON: " + err.message;
-  }
+  } catch (err) { errEl.textContent = "⚠ Lỗi JSON: " + err.message; }
 }
 
 async function publishImportedSet() {
@@ -1682,116 +1660,130 @@ async function publishImportedSet() {
   if (!pendingParsedSet) { alert("Hãy dán hoặc chọn file JSON hợp lệ trước khi đăng!"); return; }
 
   const title = document.getElementById("import-title").value.trim() || pendingParsedSet.examName;
-  const rawSub = cleanSubtitle(document.getElementById("import-subtitle").value);
-  const category = document.getElementById("import-category").value; // "btvn" or "test"
+  const session = document.getElementById("import-session").value.trim();
+  const skill = document.getElementById("import-skill").value;
+  const category = document.getElementById("import-category").value;
+  const assignedTo = document.getElementById("import-assigned").value.trim();
+  const deadline = document.getElementById("import-deadline").value;
+  const rawSub = document.getElementById("import-subtitle").value.trim();
   const isBtvn = category === "btvn";
-  // Prefix subtitle with [BTVN] so even existing Apps Script detects BTVN cleanly without redeployment!
-  const subtitle = isBtvn ? `[BTVN] ${rawSub || "Luyện tập tự do"}` : (rawSub || "Bài kiểm tra SAT");
   const timeMinutes = isBtvn ? 0 : Math.max(1, Number(document.getElementById("import-time").value) || 12);
+  const packedSub = packSubtitle(rawSub, { category, session, skill, assignedTo, deadline });
   const setId = (isBtvn ? "btvn_" : "test_") + Date.now();
 
-  const btn = document.getElementById("btn-publish-set");
-  const statusEl = document.getElementById("publish-status");
+  const btn = document.getElementById("btn-publish-set"), statusEl = document.getElementById("publish-status");
   btn.disabled = true; statusEl.textContent = "⏳ Đang đăng đề lên hệ thống...";
-
   const body = {
-    action: "saveSet", setId, title, subtitle, timeMinutes,
+    action: "saveSet", setId, title, subtitle: packedSub, timeMinutes,
     active: true, createdAt: new Date().toISOString(),
-    payload: {
-      category,
-      questions: pendingParsedSet.questions,
-      key: pendingParsedSet.key,
-      explanations: pendingParsedSet.explanations
-    }
+    payload: { questions: pendingParsedSet.questions, key: pendingParsedSet.key, explanations: pendingParsedSet.explanations }
   };
 
   try {
-    await fetch(DEFAULT_WEBHOOK_URL, {
-      method: "POST", mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(body)
-    });
-    remoteSets.unshift({
-      id: setId, title, subtitle, category, timeMinutes, active: true,
-      createdAt: body.createdAt,
-      questions: pendingParsedSet.questions,
-      key: pendingParsedSet.key,
-      explanations: pendingParsedSet.explanations,
-      isRemote: true
-    });
-    try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
-    renderSetCards(); renderRemoteSetsTable(); resetImportForm();
-    statusEl.textContent = `✓ Đã đăng ${isBtvn ? "BTVN" : "Bài Test"} "${title}"! Học sinh tải lại web là thấy ngay.`;
+    await fetch(DEFAULT_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
   } catch (err) {
-    const kb = Math.round(JSON.stringify(body).length / 1024);
-    console.error("Publish error:", err);
-    statusEl.textContent = `⚠ Lỗi (${kb} KB): ${err && err.message ? err.message : err}`;
-  } finally {
-    btn.disabled = false;
+    statusEl.textContent = `⚠ Lỗi gửi mạng: ${err && err.message ? err.message : err}`;
+    btn.disabled = false; return;
   }
+
+  remoteSets.unshift({
+    id: setId, title, subtitle: packedSub, category, session, skill, assignedTo, deadline, timeMinutes,
+    active: true, createdAt: body.createdAt,
+    questions: pendingParsedSet.questions, key: pendingParsedSet.key, explanations: pendingParsedSet.explanations, isRemote: true
+  });
+  try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
+  renderSetCards(); renderRemoteSetsTable(); resetImportForm();
+  statusEl.textContent = `✓ Đã đăng "${title}"! Học sinh tải lại web là thấy ngay.`;
+  btn.disabled = false;
 }
 
 function resetImportForm() {
-  document.getElementById("json-file-input").value = "";
-  document.getElementById("json-paste-input").value = "";
-  document.getElementById("import-title").value = "";
-  document.getElementById("import-subtitle").value = "";
-  document.getElementById("import-preview").classList.add("hidden");
-  document.getElementById("import-error").textContent = "";
-  pendingParsedSet = null;
+  ["json-file-input", "json-paste-input", "import-title", "import-session", "import-subtitle", "import-assigned", "import-deadline"].forEach(id => { document.getElementById(id).value = ""; });
+  document.getElementById("import-preview").classList.add("hidden"); document.getElementById("import-error").textContent = ""; pendingParsedSet = null;
 }
 
 function renderRemoteSetsTable() {
-  const tbody = document.getElementById("remote-sets-tbody");
-  if (!tbody) return;
-  if (!remoteSets.length) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:18px;">Chưa có đề mới nào được đăng online.</td></tr>`;
-    return;
-  }
+  const tbody = document.getElementById("remote-sets-tbody"); if (!tbody) return;
+  if (!remoteSets.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:18px;">Chưa có đề mới nào được đăng online.</td></tr>`; return; }
   tbody.innerHTML = remoteSets.map(s => {
-    const btvn = isBtvnSet(s);
+    const m = extractSetMeta(s), btvn = m.category === "btvn", dl = getDeadlineInfo(m.deadline);
     return `
       <tr>
-        <td><span class="${btvn ? "badge-btvn" : "badge-test"}">${btvn ? "BTVN" : "TEST"}</span></td>
+        <td><span class="mini-tag ${btvn ? "t-btvn" : "t-test"}">${btvn ? "BTVN" : "TEST"}</span> <span class="mini-tag ${skillTagClass(m.skill)}">${escapeHtml(m.skill)}</span></td>
+        <td>${escapeHtml(m.session || "-")}</td>
         <td><strong>${escapeHtml(s.title)}</strong></td>
-        <td>${escapeHtml(cleanSubtitle(s.subtitle) || "-")}</td>
-        <td>${s.questions.length}</td>
-        <td>${btvn ? "Không giới hạn" : `${s.timeMinutes}p`}</td>
-        <td><span class="badge-score ${s.active !== false ? "high" : "low"}">${s.active !== false ? "Đang hiện" : "Đang ẩn"}</span></td>
+        <td style="font-size:12px;">${m.assignedTo ? escapeHtml(m.assignedTo) : '<span style="color:#64748b;">Tất cả</span>'}</td>
+        <td style="font-size:12px;">${dl ? `<span class="dl-badge ${dl.cls}" style="margin:0;padding:2px 6px;">${escapeHtml(dl.label)}</span>` : "-"}</td>
+        <td>${(s.questions || []).length}</td>
+        <td><span class="badge-score ${s.active !== false ? "high" : "low"}">${s.active !== false ? "Hiện" : "Ẩn"}</span></td>
         <td style="white-space:nowrap;">
-          <button class="btn-ghost" style="padding:4px 9px;font-size:12px;" onclick="toggleRemoteSet('${escapeHtml(s.id)}', ${s.active === false})">${s.active === false ? "Hiện" : "Ẩn"}</button>
-          <button class="btn-ghost" style="padding:4px 9px;font-size:12px;color:#b91c1c;" onclick="deleteRemoteSet('${escapeHtml(s.id)}')">Xóa</button>
+          <button class="btn-ghost" style="padding:3px 8px;font-size:11.5px;" onclick="openEditSetModal('${escapeHtml(s.id)}')">Sửa</button>
+          <button class="btn-ghost" style="padding:3px 8px;font-size:11.5px;" onclick="toggleRemoteSet('${escapeHtml(s.id)}', ${s.active === false})">${s.active === false ? "Hiện" : "Ẩn"}</button>
+          <button class="btn-ghost" style="padding:3px 8px;font-size:11.5px;color:#b91c1c;" onclick="deleteRemoteSet('${escapeHtml(s.id)}')">Xóa</button>
         </td>
-      </tr>
-    `;
+      </tr>`;
   }).join("");
 }
 
-async function toggleRemoteSet(setId, makeActive) {
+function openEditSetModal(setId) {
+  const s = remoteSets.find(x => x.id === setId); if (!s) return;
+  const m = extractSetMeta(s);
+  document.getElementById("edit-set-id").value = s.id;
+  document.getElementById("edit-set-title").value = s.title || "";
+  document.getElementById("edit-set-session").value = m.session || "";
+  document.getElementById("edit-set-skill").value = m.skill || "R&W";
+  document.getElementById("edit-set-category").value = m.category || "btvn";
+  document.getElementById("edit-set-time").value = m.category === "btvn" ? 12 : (s.timeMinutes || 12);
+  document.getElementById("edit-set-time").disabled = (m.category === "btvn");
+  document.getElementById("edit-set-deadline").value = m.deadline || "";
+  document.getElementById("edit-set-assigned").value = m.assignedTo || "";
+  document.getElementById("edit-set-subtitle").value = m.cleanSubtitle || "";
+  document.getElementById("edit-set-modal").classList.remove("hidden");
+}
+function closeEditSetModal() { document.getElementById("edit-set-modal").classList.add("hidden"); }
+
+async function saveEditSetMeta() {
+  const setId = document.getElementById("edit-set-id").value;
+  const s = remoteSets.find(x => x.id === setId); if (!s) return;
+  const title = document.getElementById("edit-set-title").value.trim() || s.title;
+  const session = document.getElementById("edit-set-session").value.trim();
+  const skill = document.getElementById("edit-set-skill").value;
+  const category = document.getElementById("edit-set-category").value;
+  const assignedTo = document.getElementById("edit-set-assigned").value.trim();
+  const deadline = document.getElementById("edit-set-deadline").value;
+  const cleanSub = document.getElementById("edit-set-subtitle").value.trim();
+  const timeMinutes = category === "btvn" ? 0 : Math.max(1, Number(document.getElementById("edit-set-time").value) || 12);
+  const packedSub = packSubtitle(cleanSub, { category, session, skill, assignedTo, deadline });
+
   await fetch(DEFAULT_WEBHOOK_URL, {
-    method: "POST", mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "toggleSet", setId, active: makeActive })
+    method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "saveSet", setId, title, subtitle: packedSub, timeMinutes,
+      active: s.active !== false, createdAt: s.createdAt || new Date().toISOString(),
+      payload: { questions: s.questions, key: s.key, explanations: s.explanations }
+    })
   });
-  const target = remoteSets.find(s => s.id === setId);
-  if (target) target.active = makeActive;
+  Object.assign(s, { title, subtitle: packedSub, category, session, skill, assignedTo, deadline, timeMinutes });
+  try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
+  renderSetCards(); renderRemoteSetsTable(); closeEditSetModal();
+  alert("Đã cập nhật thông tin bài tập!");
+}
+
+async function toggleRemoteSet(setId, makeActive) {
+  await fetch(DEFAULT_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "toggleSet", setId, active: makeActive }) });
+  const t = remoteSets.find(s => s.id === setId); if (t) t.active = makeActive;
   try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
   renderSetCards(); renderRemoteSetsTable();
 }
-
 async function deleteRemoteSet(setId) {
   if (!confirm("Xóa đề này khỏi web?")) return;
-  await fetch(DEFAULT_WEBHOOK_URL, {
-    method: "POST", mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "deleteSet", setId })
-  });
+  await fetch(DEFAULT_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "deleteSet", setId }) });
   remoteSets = remoteSets.filter(s => s.id !== setId);
   try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
   renderSetCards(); renderRemoteSetsTable();
 }
 
-/* ========== SYNC RESULTS & CSV ========== */
+/* ========== SYNC & CSV ========== */
 async function syncFromWebhook(silent) {
   const statusEl = document.getElementById("admin-sync-status");
   if (statusEl) statusEl.textContent = "⏳ Đang tải bài nộp học sinh...";
@@ -1799,52 +1791,32 @@ async function syncFromWebhook(silent) {
     const res = await fetch(DEFAULT_WEBHOOK_URL);
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error("Invalid format");
-    const local = getStoredResults();
-    const map = new Map();
+    const local = getStoredResults(), map = new Map();
     data.forEach(item => { if (item && item.id) map.set(item.id, item); });
-    local.forEach(item => {
-      if (item && item.id) {
-        const remote = map.get(item.id);
-        map.set(item.id, remote ? { ...remote, passageHtml: item.passageHtml, notes: item.notes } : item);
-      }
-    });
+    local.forEach(item => { if (item && item.id) { const rem = map.get(item.id); map.set(item.id, rem ? { ...rem, passageHtml: item.passageHtml, notes: item.notes } : item); } });
     saveStoredResults(Array.from(map.values()).sort((a, b) => (b.isoTime || "").localeCompare(a.isoTime || "")));
     renderAdminTable();
     if (statusEl) statusEl.textContent = `✓ Đã đồng bộ ${data.length} bài nộp (${new Date().toLocaleTimeString("vi-VN")}).`;
     if (!silent) alert(`Đã tải ${data.length} bài nộp!`);
   } catch {
-    if (statusEl) statusEl.textContent = "⚠ Không tải được từ Google Sheet — kiểm tra quyền Deploy là 'Anyone'.";
-    if (!silent) alert("Không tải được dữ liệu từ Google Sheet. Kiểm tra quyền Deploy Web App là 'Anyone'.");
+    if (statusEl) statusEl.textContent = "⚠ Không tải được từ Google Sheet.";
+    if (!silent) alert("Không tải được dữ liệu từ Google Sheet.");
   }
 }
-
 function exportCSV() {
-  const list = getFilteredResults();
-  if (!list.length) { alert("Không có dữ liệu."); return; }
+  const list = getFilteredResults(); if (!list.length) { alert("Không có dữ liệu."); return; }
   const headers = ["Thời gian nộp", "Họ và tên", "Lớp", "Loại", "Bài thi", "Điểm", "Tổng câu", "%", "TG làm", "Câu sai", "Chi tiết sai", "Đáp án HS"];
   const lines = [headers.join(",")];
   list.forEach(r => {
-    const setObj = findSetById(r.setId);
-    const cat = getRecordCategory(r) === "btvn" ? "BTVN" : "TEST";
-    const cols = [
-      r.submittedAt, r.studentName, r.studentClass, cat, (setObj && setObj.title) || r.setId,
-      r.score, r.total, r.percent, r.timeUsedText, r.wrongQuestions || "", r.wrongDetail || "",
-      (r.studentAnswers || []).join(" ")
-    ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+    const s = findSetById(r.setId), cat = getRecordCategory(r) === "btvn" ? "BTVN" : "TEST";
+    const cols = [r.submittedAt, r.studentName, r.studentClass, cat, (s && s.title) || r.setId, r.score, r.total, r.percent, r.timeUsedText, r.wrongQuestions || "", r.wrongDetail || "", (r.studentAnswers || []).join(" ")]
+      .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
     lines.push(cols.join(","));
   });
-  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `SAT_Results_${new Date().toISOString().slice(0, 10)}.csv`;
-  a.click();
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `SAT_Results_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 }
-
-function clearAllResults() {
-  if (confirm("Xóa dữ liệu tạm trên máy này? (Dữ liệu trên Google Sheet vẫn còn nguyên.)")) {
-    saveStoredResults([]); renderAdminTable();
-  }
-}
+function clearAllResults() { if (confirm("Xóa dữ liệu tạm trên máy này? (Dữ liệu trên Google Sheet vẫn còn nguyên.)")) { saveStoredResults([]); renderAdminTable(); } }
 
 /* INIT */
 renderSetCards();
