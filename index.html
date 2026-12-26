@@ -1717,8 +1717,10 @@ async function publishImportedSet() {
     try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
     renderSetCards(); renderRemoteSetsTable(); resetImportForm();
     statusEl.textContent = `✓ Đã đăng ${isBtvn ? "BTVN" : "Bài Test"} "${title}"! Học sinh tải lại web là thấy ngay.`;
-  } catch {
-    statusEl.textContent = "⚠ Lỗi mạng khi đăng đề. Thử lại sau nhé!";
+  } catch (err) {
+    const kb = Math.round(JSON.stringify(body).length / 1024);
+    console.error("Publish error:", err);
+    statusEl.textContent = `⚠ Lỗi (${kb} KB): ${err && err.message ? err.message : err}`;
   } finally {
     btn.disabled = false;
   }
