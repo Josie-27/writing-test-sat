@@ -822,8 +822,11 @@ BUILT_IN_SETS.forEach(s => { s.key = encodeKey(BUILT_IN_KEYS[s.id]); });
    REMOTE SETS + STATE
    ===================================================================== */
 let remoteSets = [];
-try { remoteSets = JSON.parse(localStorage.getItem(REMOTE_SETS_CACHE_KEY) || "[]"); } catch { remoteSets = []; }
-let homeFilter = "all";
+try {
+  const cached = JSON.parse(localStorage.getItem(REMOTE_SETS_CACHE_KEY) || "[]");
+  remoteSets = Array.isArray(cached) ? cached.filter(s => s && Array.isArray(s.questions) && s.questions.length > 0) : [];
+  localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets));
+} catch { remoteSets = []; }let homeFilter = "all";
 
 function getAllSets() { return [...remoteSets, ...BUILT_IN_SETS]; }
 function getVisibleSets() { return getAllSets().filter(s => s.active !== false); }
@@ -920,7 +923,9 @@ async function loadRemoteSets(showAlert) {
     const res = await fetch(`${DEFAULT_WEBHOOK_URL}?type=sets`);
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error("Invalid format");
-    remoteSets = data.map(s => ({ ...s, isRemote: true }));
+    remoteSets = data
+          .filter(s => s && Array.isArray(s.questions) && s.questions.length > 0)
+          .map(s => ({ ...s, isRemote: true }));    
     try { localStorage.setItem(REMOTE_SETS_CACHE_KEY, JSON.stringify(remoteSets)); } catch {}
     renderSetCards();
     renderRemoteSetsTable();
