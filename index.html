@@ -205,8 +205,11 @@
 
     /* SPR Free-Response Input */
     .spr-box { border: 2px solid #0f172a; border-radius: 12px; padding: 20px; background: #f8fafc; }
-    .spr-input { width: 100%; max-width: 240px; padding: 12px 14px; font-size: 20px; font-weight: 700; border: 2px solid var(--bb-blue); border-radius: 8px; outline: none; margin: 10px 0; font-family: monospace; }
-    .spr-tip { font-size: 12.5px; color: #475569; line-height: 1.5; }
+    .spr-input-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+    .spr-input { width: 100%; max-width: 240px; padding: 12px 14px; font-size: 20px; font-weight: 700; border: 2px solid var(--bb-blue); border-radius: 8px; outline: none; font-family: monospace; background: #fff; }
+    .spr-preview { font-size: 13px; font-weight: 700; color: var(--bb-teal); background: #ccfbf1; padding: 4px 10px; border-radius: 8px; }
+    .spr-preview.warn { color: #b91c1c; background: #fee2e2; }
+    .spr-tip { font-size: 12.5px; color: #475569; line-height: 1.55; margin-top: 6px; }
 
     /* Desmos Drawer */
     #desmos-drawer { position: fixed; top: 68px; right: 16px; width: 460px; max-width: calc(100vw - 32px); height: 520px; max-height: calc(100vh - 140px); background: #fff; border: 2px solid #0f172a; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); z-index: 90; display: flex; flex-direction: column; overflow: hidden; }
@@ -455,7 +458,7 @@
 <div class="modal-backdrop hidden" id="directions-modal" onclick="if(event.target===this) closeDirections()">
   <div class="modal-box">
     <h3>Section Directions</h3>
-    <p>Choose the single best answer for multiple-choice questions. For student-produced response (Math grid-in) questions, type a number, negative number, decimal, or fraction like <code>3/4</code>. Progress, highlights, and notes save automatically.</p>
+    <p>Choose the single best answer for multiple-choice questions. For student-produced response (Math grid-in / trả lời ngắn) questions, type an integer, negative number, decimal, or fraction like <code>3/4</code> (do not use mixed numbers like <code>1 1/2</code> or commas). Progress, highlights, and notes save automatically.</p>
     <div style="text-align:right;"><button class="btn-primary" onclick="closeDirections()">Close</button></div>
   </div>
 </div>
@@ -568,8 +571,8 @@
     <!-- TAB C: MANAGE SETS -->
     <div id="admin-tab-sets" class="hidden">
       <div class="admin-panel">
-        <h3 style="font-size:17px;margin-bottom:6px;">➕ Đăng đề mới (Hỗ trợ Reading / Writing / Math + OpenSAT JSON + Fill-in-Blank)</h3>
-        <div class="field" style="margin-bottom:10px;"><label>Tải file .json (tự nhận OpenSAT, base64 ảnh &amp; câu điền số):</label><input type="file" id="json-file-input" accept=".json,application/json" onchange="handleJsonFileUpload(event)" /></div>
+        <h3 style="font-size:17px;margin-bottom:6px;">➕ Đăng đề mới (Hỗ trợ Reading / Writing / Math + OpenSAT JSON + Trả lời ngắn SPR)</h3>
+        <div class="field" style="margin-bottom:10px;"><label>Tải file .json (tự nhận OpenSAT kể cả <code>props.resultDetail.modules[0].questions</code>, base64 ảnh &amp; câu tự điền SPR):</label><input type="file" id="json-file-input" accept=".json,application/json" onchange="handleJsonFileUpload(event)" /></div>
         <div class="field" style="margin-bottom:12px;"><label>Hoặc dán nội dung JSON:</label><textarea id="json-paste-input" rows="5" placeholder='Dán JSON tại đây...' oninput="previewImportedJson()"></textarea></div>
 
         <div class="import-grid-3">
@@ -693,7 +696,6 @@ function decodeKeyData(enc) {
 }
 function escapeHtml(str) { return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 function cleanWordHtml(html) {
-  // Strip MS Word conditional comments, <script>, inline event handlers, and heavy mso-* CSS bloat
   return String(html || "")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
@@ -705,9 +707,36 @@ function cleanWordHtml(html) {
 }
 function normVN(str) { return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim(); }
 
-/* SPR equivalence checker (supports multiple "30||-30", fractions "3/4" === "0.75", NO eval!) */
+/* ========== SPR / SHORT-ANSWER SAT PARSING & GRADING ========== */
+function stripHtmlToPlain(str) {
+  if (str === null || str === undefined) return "";
+  const raw = String(str);
+  if (!/[<>&]/.test(raw)) return raw.replace(/\u00a0/g, " ").trim();
+  const tmp = document.createElement("div");
+  tmp.innerHTML = raw;
+  return (tmp.textContent || tmp.innerText || "").replace(/\u00a0/g, " ").trim();
+}
+
+function normalizeMathToken(str) {
+  let s = stripHtmlToPlain(str).replace(/^\$+|\$+$/g, "").trim();
+  s = s.replace(/\\d?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "$1/$2");
+  s = s.replace(/−/g, "-").replace(/\s+/g, "");
+  return s;
+}
+
+function splitSprAnswers(rawSpec) {
+  if (Array.isArray(rawSpec)) return rawSpec.flatMap(item => splitSprAnswers(item));
+  if (rawSpec === null || rawSpec === undefined) return [];
+  const s = stripHtmlToPlain(rawSpec);
+  if (!s) return [];
+  let parts = s.split(/\s*\|\|\s*|\s*;\s*|\s+(?:or|hoặc)\s+/i);
+  // Split multiple answers separated by comma (avoiding 1,250 thousands)
+  parts = parts.flatMap(p => p.split(/,\s+(?=[+-.\d\\$])|,(?![\d]{3}(?:[^\d]|$))/));
+  return [...new Set(parts.map(normalizeMathToken).filter(Boolean))];
+}
+
 function parseNumericToken(str) {
-  const s = String(str || "").trim().replace(/,/g, "");
+  let s = normalizeMathToken(str).replace(/,/g, "");
   if (!s) return NaN;
   if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(s)) {
     const [a, b] = s.split("/").map(Number);
@@ -716,16 +745,56 @@ function parseNumericToken(str) {
   if (/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(s)) return Number(s);
   return NaN;
 }
+
+function validateSprInputFormat(val) {
+  const s = String(val || "").trim();
+  if (!s) return { ok: true, preview: "" };
+  if (/^\s*[+-]?\d+\s+\d+\/\d+\s*$/.test(s)) {
+    return { ok: false, msg: "⚠ SAT không nhận hỗn số (VD 1 1/2). Hãy đổi thành phân số 3/2 hoặc 1.5." };
+  }
+  if (/,/.test(s)) {
+    return { ok: false, msg: "⚠ Không dùng dấu phẩy (,) khi nhập đáp án." };
+  }
+  const num = parseNumericToken(s);
+  if (isNaN(num)) {
+    return { ok: false, msg: "⚠ Chỉ nhập số nguyên, số âm, thập phân (.75) hoặc phân số (3/4)." };
+  }
+  if (s.includes("/")) {
+    const dec = Number(num.toFixed(4));
+    return { ok: true, preview: `= ${dec}` };
+  }
+  return { ok: true, preview: "" };
+}
+
 function isSprCorrect(userVal, correctSpec) {
-  const u = String(userVal || "").trim();
+  const u = normalizeMathToken(userVal);
   if (!u) return false;
-  const targets = String(correctSpec || "").split("||").map(t => t.trim()).filter(Boolean);
+  const targets = splitSprAnswers(correctSpec);
   const uNum = parseNumericToken(u);
+  const decMatch = u.match(/\.(\d+)$/);
+  const decDigits = decMatch ? decMatch[1].length : 0;
+
   return targets.some(t => {
     if (u.toLowerCase() === t.toLowerCase()) return true;
     const tNum = parseNumericToken(t);
-    return !isNaN(uNum) && !isNaN(tNum) && Math.abs(uNum - tNum) < 1e-4;
+    if (isNaN(uNum) || isNaN(tNum)) return false;
+    if (Math.abs(uNum - tNum) < 1e-6) return true;
+    // Support College Board repeating-decimal truncation/rounding (e.g. 2/3 -> .666, .667, 0.666, 0.667)
+    const isNonTerminating = Math.abs(tNum * 10000 - Math.round(tNum * 10000)) > 1e-6;
+    if (isNonTerminating && decDigits >= 3 && Math.sign(uNum) === Math.sign(tNum)) {
+      const factor = Math.pow(10, decDigits);
+      const rounded = Math.round(tNum * factor) / factor;
+      const truncated = Math.trunc(tNum * factor) / factor;
+      if (Math.abs(uNum - rounded) < 1e-9 || Math.abs(uNum - truncated) < 1e-9) return true;
+    }
+    return false;
   });
+}
+
+function isQuestionSpr(q) {
+  if (!q) return false;
+  const t = String(q.type || "").toLowerCase().trim();
+  return t === "fill_blank" || t === "spr" || t === "short_answer" || t === "grid_in" || t === "numeric";
 }
 
 function packSubtitle(text, meta) {
@@ -999,9 +1068,8 @@ function setHomeCategory(cat) { homeCategory = cat; renderSetCards(); }
 
 function getStudentAttemptsCount(setId, sName) { if (!sName) return 0; const nn = normVN(sName); return getStoredResults().filter(r => r.setId === setId && normVN(r.studentName) === nn).length; }
 function isSetPendingForStudent(s, sName) {
-  const m = extractSetMeta(s); if (!sName) return true;
-  const used = getStudentAttemptsCount(s.id, sName);
-  return used === 0;
+  if (!sName) return true;
+  return getStudentAttemptsCount(s.id, sName) === 0;
 }
 
 function renderSetCards() {
@@ -1012,7 +1080,6 @@ function renderSetCards() {
     return !m.assignedTo || ["all", "tat ca", "ca lop"].includes(normVN(m.assignedTo));
   });
 
-  // Render To-Do Deadline strip (pending sets sorted by earliest deadline first)
   const todoWrap = document.getElementById("todo-panel-wrap");
   if (currentStudent) {
     const todos = forStudent.filter(s => isSetPendingForStudent(s, sName)).map(s => ({ s, m: extractSetMeta(s), dl: getDeadlineInfo(extractSetMeta(s).deadline) }))
@@ -1034,7 +1101,6 @@ function renderSetCards() {
     }
   } else { todoWrap.innerHTML = ""; }
 
-  // Category Cards with pending counts
   const cats = [
     { key: "all", icon: "📂", label: "Tất cả", sub: "Mọi môn" },
     { key: "Reading", icon: "📖", label: "Reading", sub: "Đọc hiểu" },
@@ -1050,7 +1116,6 @@ function renderSetCards() {
     </button>`;
   }).join("");
 
-  // Session dropdown
   const sesSel = document.getElementById("home-filter-session"), curSes = sesSel.value || "all";
   const sessions = [...new Set(forStudent.map(s => extractSetMeta(s).session).filter(Boolean))];
   sesSel.innerHTML = `<option value="all">Tất cả buổi</option>` + sessions.map(ss => `<option value="${escapeHtml(ss)}">${escapeHtml(ss)}</option>`).join("");
@@ -1193,7 +1258,6 @@ function rateVocab(quality) {
   let p = prog[k] || { reps: 0, interval: 0, ease: 2.5, due: 0 };
   if (quality === 1) {
     p.reps = 0; p.interval = 0; p.due = Date.now();
-    // Re-queue card later in this session
     vocabSession.queue.push(card);
   } else if (quality === 3) {
     p.interval = Math.max(1, Math.round((p.interval || 1) * 1.2));
@@ -1365,13 +1429,29 @@ function startTimer() {
 }
 function toggleTimerVisibility() { if (state.isBtvn) return; state.timerHidden = !state.timerHidden; document.getElementById("exam-timer").style.visibility = state.timerHidden ? "hidden" : "visible"; document.getElementById("timer-toggle-btn").textContent = state.timerHidden ? "Show" : "Hide"; }
 
+function updateSprPreviewBadge(val) {
+  const badge = document.getElementById("spr-preview-badge");
+  if (!badge) return;
+  const check = validateSprInputFormat(val);
+  if (!check.ok) {
+    badge.textContent = check.msg;
+    badge.className = "spr-preview warn";
+  } else if (check.preview) {
+    badge.textContent = check.preview;
+    badge.className = "spr-preview";
+  } else {
+    badge.textContent = "";
+    badge.className = "spr-preview hidden";
+  }
+}
+
 function renderQuestion() {
   hideHighlightToolbar(); closeNotePopover();
   const i = state.currentIndex, q = state.set.questions[i], total = state.set.questions.length;
-  const isSpr = q.type === "fill_blank";
+  const isSpr = isQuestionSpr(q);
   document.getElementById("q-num").textContent = i + 1;
   document.getElementById("q-passage").innerHTML = state.passageHtml[i];
-  document.getElementById("q-prompt").innerHTML = q.prompt || (isSpr ? "Enter your answer below:" : "");
+  document.getElementById("q-prompt").innerHTML = q.prompt || (isSpr ? "Nhập đáp án của bạn vào ô bên dưới (Student-Produced Response):" : "");
   document.getElementById("nav-pill-text").textContent = `Question ${i + 1} of ${total}`;
   document.getElementById("q-flag-btn").classList.toggle("flagged", !!state.flagged[i]);
   document.getElementById("q-flag-text").textContent = state.flagged[i] ? "Marked for Review" : "Mark for Review";
@@ -1381,10 +1461,18 @@ function renderQuestion() {
   if (isSpr) {
     const val = state.answers[i] === null ? "" : String(state.answers[i]);
     area.innerHTML = `<div class="spr-box">
-      <label style="font-weight:700;font-size:14px;">Đáp án của bạn (Student-Produced Response):</label><br />
-      <input type="text" class="spr-input" id="spr-answer-input" value="${escapeHtml(val)}" placeholder="VD: 30, -3/4, 0.75" oninput="onSprInput(this.value)" />
-      <div class="spr-tip">• Nhập số nguyên, số âm (VD: <code>-6</code>), số thập phân (<code>0.75</code>) hoặc phân số (<code>3/4</code>).<br />• Không nhập dấu phẩy hàng nghìn hay khoảng trắng.</div>
+      <label for="spr-answer-input" style="font-weight:700;font-size:14px;">Đáp án trả lời ngắn (Student-Produced Response):</label>
+      <div class="spr-input-row">
+        <input type="text" class="spr-input" id="spr-answer-input" value="${escapeHtml(val)}" placeholder="VD: 30, -3/4, 0.75" autocomplete="off" oninput="onSprInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();nextQuestion();}" />
+        <span id="spr-preview-badge" class="spr-preview hidden"></span>
+      </div>
+      <div class="spr-tip">
+        • Nhập số nguyên, số âm (VD: <code>-6</code>), số thập phân (<code>0.75</code> hoặc <code>.75</code>) hoặc phân số tối giản (<code>3/4</code>).<br />
+        • Số thập phân vô hạn (VD <code>2/3</code>): nhập phân số <code>2/3</code> hoặc làm tròn/cắt đủ ký tự (<code>.666</code>, <code>.667</code>, <code>0.667</code>).<br />
+        • <strong>Không</strong> nhập hỗn số (như <code>1 1/2</code> → viết <code>3/2</code>), dấu phẩy hay khoảng trắng.
+      </div>
     </div>`;
+    updateSprPreviewBadge(val);
   } else {
     const elimArr = state.eliminated[i];
     area.innerHTML = `<div class="bb-options">${q.options.map((text, idx) => {
@@ -1399,7 +1487,12 @@ function renderQuestion() {
   document.querySelector(".bb-pane-left").scrollTop = 0;
   document.querySelectorAll(".bb-pane")[1].scrollTop = 0;
 }
-function onSprInput(val) { state.answers[state.currentIndex] = val.trim() ? val.trim() : null; saveCurrentDraft(); }
+function onSprInput(val) {
+  const cleaned = String(val || "").replace(/\s+/g, "");
+  state.answers[state.currentIndex] = cleaned !== "" ? cleaned : null;
+  updateSprPreviewBadge(val);
+  saveCurrentDraft();
+}
 function selectOption(idx) { state.eliminated[state.currentIndex] = state.eliminated[state.currentIndex].filter(x => x !== idx); state.answers[state.currentIndex] = idx; saveCurrentDraft(); renderQuestion(); }
 function toggleElimMode() { state.elimMode = !state.elimMode; document.getElementById("elim-mode-btn").classList.toggle("active", state.elimMode); document.getElementById("q-wrap").classList.toggle("elim-mode", state.elimMode); }
 function toggleEliminate(idx) { const i = state.currentIndex; if (state.eliminated[i].includes(idx)) state.eliminated[i] = state.eliminated[i].filter(x => x !== idx); else { state.eliminated[i].push(idx); if (state.answers[i] === idx) state.answers[i] = null; } saveCurrentDraft(); renderQuestion(); }
@@ -1408,7 +1501,7 @@ function prevQuestion() { if (state.currentIndex > 0) { state.currentIndex--; sa
 function nextQuestion() { if (state.currentIndex < state.set.questions.length - 1) { state.currentIndex++; saveCurrentDraft(); renderQuestion(); } else goToReviewScreen(); }
 function jumpToQuestion(idx) { state.currentIndex = idx; saveCurrentDraft(); showScreen("screen-exam"); renderQuestion(); }
 function toggleNavigator(force) { const p = document.getElementById("nav-popover"), sh = typeof force === "boolean" ? force : p.classList.contains("hidden"); p.classList.toggle("hidden", !sh); if (sh && state.set) renderGrid("popover-grid", true); }
-function isAnswered(val) { return val !== null && String(val).trim() !== ""; }
+function isAnswered(val) { return val !== null && val !== undefined && String(val).trim() !== ""; }
 function renderGrid(elId, hiCur) {
   document.getElementById(elId).innerHTML = state.set.questions.map((_, i) => {
     const cls = ["bb-grid-item"]; if (isAnswered(state.answers[i])) cls.push("answered"); if (state.flagged[i]) cls.push("flagged"); if (hiCur && i === state.currentIndex) cls.push("current");
@@ -1468,15 +1561,16 @@ async function submitExam(autoSubmitted) {
 
   for (let i = 0; i < state.set.questions.length; i++) {
     const q = state.set.questions[i], ans = state.answers[i], correctSpec = key[i];
-    if (q.type === "fill_blank") {
+    if (isQuestionSpr(q)) {
       const uStr = isAnswered(ans) ? String(ans).trim() : "-";
+      const cLabel = (correctSpec !== undefined && correctSpec !== null) ? String(correctSpec).replace(/\|\|/g, " hoặc ") : "?";
       displayAnswers.push(uStr);
-      if (uStr === "-") { statusList.push({ num: i + 1, status: "blank" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: -→${correctSpec}`); }
+      if (uStr === "-") { statusList.push({ num: i + 1, status: "blank" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: -→${cLabel}`); }
       else if (isSprCorrect(uStr, correctSpec)) { score++; statusList.push({ num: i + 1, status: "ok" }); }
-      else { statusList.push({ num: i + 1, status: "bad" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: ${uStr}→${correctSpec}`); }
+      else { statusList.push({ num: i + 1, status: "bad" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: ${uStr}→${cLabel}`); }
     } else {
       const uStr = isAnswered(ans) ? (LETTERS[ans] || String(ans)) : "-";
-      const cStr = typeof correctSpec === "number" ? (LETTERS[correctSpec] || "?") : String(correctSpec);
+      const cStr = typeof correctSpec === "number" ? (LETTERS[correctSpec] || "?") : String(correctSpec ?? "?");
       displayAnswers.push(uStr);
       if (uStr === "-") { statusList.push({ num: i + 1, status: "blank" }); wrongNums.push(`Q${i + 1}`); wrongDetails.push(`Q${i + 1}: -→${cStr}`); }
       else if (ans === correctSpec || uStr === cStr) { score++; statusList.push({ num: i + 1, status: "ok" }); }
@@ -1534,10 +1628,13 @@ function buildReportHTML(r, mode) {
   const stuAns = r.studentAnswers || [], pHtmlArr = r.passageHtml || [], notesArr = r.notes || [];
 
   const qHtml = setObj.questions.map((q, qi) => {
-    const picked = stuAns[qi] ? String(stuAns[qi]).trim() : "-";
-    const isSpr = q.type === "fill_blank";
+    const picked = (stuAns[qi] !== undefined && stuAns[qi] !== null && String(stuAns[qi]).trim() !== "") ? String(stuAns[qi]).trim() : "-";
+    const isSpr = isQuestionSpr(q);
     const correctSpec = key[qi];
-    const correctLabel = isSpr ? String(correctSpec).replace(/\|\|/g, " hoặc ") : (typeof correctSpec === "number" ? (LETTERS[correctSpec] || "?") : String(correctSpec));
+    const hasSpec = correctSpec !== undefined && correctSpec !== null;
+    const correctLabel = isSpr
+      ? (hasSpec ? String(correctSpec).replace(/\|\|/g, " hoặc ") : "?")
+      : (typeof correctSpec === "number" ? (LETTERS[correctSpec] || "?") : String(correctSpec ?? "?"));
     const isBlank = picked === "-" || picked === "";
     const isCorrect = !isBlank && (isSpr ? isSprCorrect(picked, correctSpec) : picked === correctLabel);
 
@@ -1701,9 +1798,12 @@ function viewSubmissionDetail(idx) {
   const setObj = findSetById(r.setId), key = setObj ? decodeKeyData(setObj.key) : [], exps = (setObj && setObj.explanations) || [];
   document.getElementById("detail-title").textContent = `${r.studentName} — ${(setObj && setObj.title) || r.setId} (${r.score}/${r.total})`;
   const rows = (r.studentAnswers || []).map((ans, i) => {
-    const q = setObj && setObj.questions[i], isSpr = q && q.type === "fill_blank";
-    const cleanAns = ans ? String(ans).trim() : "-", cSpec = key[i];
-    const cLabel = isSpr ? String(cSpec).replace(/\|\|/g, " / ") : (typeof cSpec === "number" ? LETTERS[cSpec] : String(cSpec || "?"));
+    const q = setObj && setObj.questions[i], isSpr = isQuestionSpr(q);
+    const cleanAns = (ans !== undefined && ans !== null && String(ans).trim() !== "") ? String(ans).trim() : "-";
+    const cSpec = key[i], hasSpec = cSpec !== undefined && cSpec !== null;
+    const cLabel = isSpr
+      ? (hasSpec ? String(cSpec).replace(/\|\|/g, " / ") : "?")
+      : (typeof cSpec === "number" ? LETTERS[cSpec] : String(cSpec ?? "?"));
     const ok = cleanAns !== "-" && (isSpr ? isSprCorrect(cleanAns, cSpec) : cleanAns === cLabel);
     const re = exps[i] || "", eh = re.trim().startsWith("<") ? cleanWordHtml(re) : escapeHtml(re);
     return `<tr><td><strong>Câu ${i + 1}</strong></td><td>${escapeHtml(cleanAns)}</td><td><strong style="color:#166534;">${escapeHtml(cLabel)}</strong></td><td style="color:${ok ? "#166534" : "#991b1b"};font-weight:700;">${ok ? "Đúng" : "Sai"}</td><td class="ai-exp-html" style="font-size:12px;">${eh}</td></tr>`;
@@ -1713,61 +1813,166 @@ function viewSubmissionDetail(idx) {
 }
 function openAdminPDF(i, m) { const r = getFilteredResults()[i]; if (r) openReportWindow(buildReportHTML(r, m)); }
 function downloadAdminHTML(i, m) { const r = getFilteredResults()[i]; if (!r) return; const b = new Blob([buildReportHTML(r, m)], { type: "text/html;charset=utf-8" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `BaiLam_${(r.studentName || "HS").replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]+/g, "_")}_${m === "teacher" ? "GV" : "HS"}.html`; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+  /* ========== SMART JSON IMPORTER (OPEN-SAT DEEP + FLAT + MATH + SPR) ========== */
+function extractModulesArray(container) {
+  if (!container || typeof container !== "object") return [];
+  if (Array.isArray(container.modules)) return container.modules;
+  if (container.modules && typeof container.modules === "object") return Object.values(container.modules);
+  return [];
+}
 
-/* ========== SMART JSON IMPORTER (OPEN-SAT + FLAT + MATH + FILL_BLANK!) ========== */
+function findExamContainer(root) {
+  if (!root || typeof root !== "object") return null;
+  if (Array.isArray(root)) {
+    const qLooksValid = root.length > 0 && typeof root[0] === "object" && (root[0].content || root[0].passage || root[0].answers || root[0].options);
+    if (qLooksValid) return { questions: root, examName: "Bài tập SAT mới" };
+  }
+  const candidates = [
+    root?.props?.resultDetail,
+    root?.pageProps?.resultDetail,
+    root?.resultDetail,
+    root?.props?.exam,
+    root?.props?.test,
+    root?.props,
+    root?.data?.resultDetail,
+    root?.data,
+    root
+  ];
+  for (const c of candidates) {
+    if (!c || typeof c !== "object") continue;
+    if (Array.isArray(c.questions) && c.questions.length > 0) return c;
+    const mods = extractModulesArray(c);
+    if (mods.some(m => m && Array.isArray(m.questions) && m.questions.length > 0)) return c;
+  }
+  // Deep BFS fallback anywhere inside nested Inertia/API JSON
+  const queue = [root];
+  const seen = new Set();
+  while (queue.length) {
+    const cur = queue.shift();
+    if (!cur || typeof cur !== "object" || seen.has(cur)) continue;
+    seen.add(cur);
+    if (Array.isArray(cur.questions) && cur.questions.length > 0 && typeof cur.questions[0] === "object") return cur;
+    const mods = extractModulesArray(cur);
+    if (mods.some(m => m && Array.isArray(m.questions) && m.questions.length > 0)) return cur;
+    for (const val of Object.values(cur)) {
+      if (val && typeof val === "object") queue.push(val);
+    }
+  }
+  return null;
+}
+
 function parseImportedJsonObject(raw) {
   const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
-  // Auto-unwrap OpenSAT Inertia format: props.resultDetail.modules[0].questions
-  let target = obj;
-  if (obj && obj.props && obj.props.resultDetail) target = obj.props.resultDetail;
-  else if (obj && obj.resultDetail) target = obj.resultDetail;
+  const target = findExamContainer(obj);
+  if (!target) throw new Error("Không tìm thấy mảng 'questions' (kể cả trong props.resultDetail.modules).");
 
-  let rawQuestions = null, detectedSection = "";
-  if (Array.isArray(target.questions)) rawQuestions = target.questions;
-  else if (Array.isArray(target.modules) && target.modules.length) {
-    rawQuestions = target.modules.flatMap(mod => mod.questions || []);
-    detectedSection = String(target.modules[0].section || "");
+  let rawQuestions = [];
+  let detectedSection = String(target.section || "");
+  if (Array.isArray(target.questions) && target.questions.length > 0) {
+    rawQuestions = target.questions;
+  } else {
+    const mods = extractModulesArray(target);
+    rawQuestions = mods.flatMap(mod => (mod && Array.isArray(mod.questions)) ? mod.questions : []);
+    if (!detectedSection && mods[0] && mods[0].section) detectedSection = String(mods[0].section);
   }
-  if (!rawQuestions || !rawQuestions.length) throw new Error("Không tìm thấy mảng 'questions' trong JSON.");
+  if (!rawQuestions.length) throw new Error("Danh sách câu hỏi bị rỗng.");
 
   const questions = [], keyArr = [], explanations = [];
   let sprCount = 0;
 
   rawQuestions.forEach((q, idx) => {
-    const qSection = String(q.section || detectedSection || "").toLowerCase();
+    const qSection = String(q.section || q.subject || detectedSection || "").toLowerCase();
     if (!detectedSection && qSection) detectedSection = qSection;
-    const isSpr = q.type === "fill_blank" || (Array.isArray(q.answers) && q.answers.length === 1 && (!q.options));
+
+    const qType = String(q.type || q.questionType || q.format || "").toLowerCase().trim();
+    const rawAns = Array.isArray(q.answers) ? q.answers : (Array.isArray(q.options) ? q.options : []);
+    const hasExplicitCorrectVal = q.correctAnswer !== undefined && q.correctAnswer !== null && String(q.correctAnswer).trim() !== "";
+    const isExplicitSpr = ["fill_blank", "spr", "short_answer", "short-answer", "grid_in", "grid-in", "numeric", "input", "free_response"].includes(qType);
+    const allAnsMarkedCorrect = rawAns.length > 0 && rawAns.every(a => a && typeof a === "object" && (a.correct === 1 || a.correct === true || a.isCorrect === true || a.is_correct === 1 || a.is_correct === true));
+    const isSpr = isExplicitSpr || (rawAns.length === 0 && hasExplicitCorrectVal) || (rawAns.length === 1 && !q.options) || (allAnsMarkedCorrect && !["mcq", "multiple_choice", "single_choice"].includes(qType));
 
     if (isSpr) {
       sprCount++;
-      const cSpec = String(q.correctAnswer || (q.answers && q.answers[0] && q.answers[0].content) || "").trim();
-      if (!cSpec) throw new Error(`Câu tự điền ${idx + 1} thiếu 'correctAnswer'.`);
-      questions.push({ type: "fill_blank", passage: cleanWordHtml(q.content || q.passage || ""), prompt: cleanWordHtml(q.answerLabel || q.prompt || ""), options: [] });
+      const sprTokens = [];
+      if (q.correctAnswer !== undefined && q.correctAnswer !== null) {
+        sprTokens.push(...splitSprAnswers(q.correctAnswer));
+      }
+      if (Array.isArray(q.acceptedAnswers)) {
+        sprTokens.push(...splitSprAnswers(q.acceptedAnswers));
+      }
+      if (q.answer !== undefined && q.answer !== null) {
+        sprTokens.push(...splitSprAnswers(q.answer));
+      }
+      rawAns.forEach(a => {
+        if (typeof a === "string" || typeof a === "number") {
+          sprTokens.push(...splitSprAnswers(a));
+        } else if (a && typeof a === "object") {
+          const isMarked = a.correct === 1 || a.correct === true || a.isCorrect === true || a.is_correct === 1 || a.is_correct === true || rawAns.length === 1;
+          if (isMarked && a.content !== undefined && a.content !== null) {
+            sprTokens.push(...splitSprAnswers(a.content));
+          } else if (isMarked && a.text !== undefined && a.text !== null) {
+            sprTokens.push(...splitSprAnswers(a.text));
+          }
+        }
+      });
+      const uniqueSpr = [...new Set(sprTokens.filter(t => t !== ""))];
+      if (!uniqueSpr.length) throw new Error(`Câu tự điền ${idx + 1} thiếu 'correctAnswer'.`);
+      const cSpec = uniqueSpr.join("||");
+      questions.push({
+        type: "fill_blank",
+        passage: cleanWordHtml(q.content || q.passage || ""),
+        prompt: cleanWordHtml(q.answerLabel || q.prompt || ""),
+        options: []
+      });
       keyArr.push(cSpec);
       explanations.push(cleanWordHtml(q.aiExplanation || q.explanation || ""));
     } else {
-      const rawAns = Array.isArray(q.answers) ? q.answers : [];
       const opts = rawAns.map(a => cleanWordHtml(typeof a === "string" ? a : String(a.content ?? a.text ?? "")));
       if (opts.length < 2) throw new Error(`Câu ${idx + 1} không đủ đáp án.`);
       let ci = -1;
       if (typeof q.correctAnswer === "string") ci = LETTERS.indexOf(q.correctAnswer.trim().toUpperCase());
       else if (typeof q.correctAnswer === "number") ci = q.correctAnswer;
-      if (ci < 0) ci = rawAns.findIndex(a => a && (a.correct === 1 || a.correct === true));
+      if (ci < 0) ci = rawAns.findIndex(a => a && typeof a === "object" && (a.correct === 1 || a.correct === true || a.isCorrect === true || a.is_correct === 1 || a.is_correct === true));
+      if (ci < 0 && typeof q.correctAnswer === "string") {
+        const normCorrect = stripHtmlToPlain(q.correctAnswer);
+        ci = opts.findIndex(o => stripHtmlToPlain(o) === normCorrect);
+      }
       if (ci < 0 || ci >= opts.length) throw new Error(`Câu ${idx + 1} thiếu 'correctAnswer' hợp lệ.`);
-      questions.push({ type: "mcq", passage: cleanWordHtml(q.content || q.passage || ""), prompt: cleanWordHtml(q.answerLabel || q.prompt || ""), options: opts });
+      questions.push({
+        type: "mcq",
+        passage: cleanWordHtml(q.content || q.passage || ""),
+        prompt: cleanWordHtml(q.answerLabel || q.prompt || ""),
+        options: opts
+      });
       keyArr.push(ci);
       explanations.push(cleanWordHtml(q.aiExplanation || q.explanation || ""));
     }
   });
 
-  const isMath = /toan|math/.test(normVN(detectedSection + " " + (target.examName || "")));
+  const examName = String(
+    target.examName || target.title || target.name ||
+    obj?.props?.resultDetail?.examName || obj?.examName || obj?.title || "Bài tập SAT mới"
+  ).trim();
+  const isMath = /toan|math/.test(normVN(detectedSection + " " + examName));
   return {
-    examName: String(target.examName || obj.examName || obj.title || "Bài tập SAT mới").trim(),
-    questions, key: encodeKeyData(keyArr), explanations, sprCount, isMath,
-    previewLetters: keyArr.map(v => typeof v === "number" ? LETTERS[v] : `[${v}]`).join(", ")
+    examName,
+    questions,
+    key: encodeKeyData(keyArr),
+    explanations,
+    sprCount,
+    isMath,
+    previewLetters: keyArr.map(v => typeof v === "number" ? LETTERS[v] : `[${String(v).replace(/\|\|/g, "/")}]`).join(", ")
   };
 }
-function handleJsonFileUpload(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { document.getElementById("json-paste-input").value = String(r.result || ""); previewImportedJson(); }; r.readAsText(f, "UTF-8"); }
+
+function handleJsonFileUpload(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { document.getElementById("json-paste-input").value = String(r.result || ""); previewImportedJson(); };
+  r.readAsText(f, "UTF-8");
+}
+
 function previewImportedJson() {
   const raw = document.getElementById("json-paste-input").value.trim(), prevEl = document.getElementById("import-preview"), errEl = document.getElementById("import-error");
   prevEl.classList.add("hidden"); errEl.textContent = ""; pendingParsedSet = null; if (!raw) return;
@@ -1776,10 +1981,11 @@ function previewImportedJson() {
     if (!document.getElementById("import-title").value.trim()) document.getElementById("import-title").value = p.examName;
     if (p.isMath) document.getElementById("import-skill").value = "Math";
     const kb = Math.round(JSON.stringify(p.questions).length / 1024);
-    prevEl.innerHTML = `✅ Đọc JSON thành công! <strong>${escapeHtml(p.examName)}</strong> · <strong>${p.questions.length} câu</strong> (${p.sprCount} tự điền, ${p.questions.length - p.sprCount} trắc nghiệm) · ~${kb} KB sau khi làm sạch<br />Đáp án: <strong>${escapeHtml(p.previewLetters.slice(0, 120))}</strong>`;
+    prevEl.innerHTML = `✅ Đọc JSON thành công! <strong>${escapeHtml(p.examName)}</strong> · <strong>${p.questions.length} câu</strong> (${p.sprCount} tự điền SPR, ${p.questions.length - p.sprCount} trắc nghiệm) · ~${kb} KB sau khi làm sạch<br />Đáp án: <strong>${escapeHtml(p.previewLetters.slice(0, 140))}</strong>`;
     prevEl.classList.remove("hidden");
   } catch (err) { errEl.textContent = "⚠ Lỗi JSON: " + err.message; }
 }
+
 async function publishImportedSet() {
   if (!pendingParsedSet) previewImportedJson();
   if (!pendingParsedSet) { alert("Hãy chọn/dán file JSON hợp lệ!"); return; }
